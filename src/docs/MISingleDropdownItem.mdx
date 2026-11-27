@@ -83,9 +83,11 @@ import * as MISingleDropdownItemStories from '../components/MISingleDropdownItem
   description="Queste configurazioni sono supportate dall'API corrente."
 >
   <SubSection title="Selezionato">
-    La prop <code>selected</code> applica lo stato selezionato e mostra il checkbox decorativo.
-    Nel frame Figma il checkbox è disponibile anche nello stato non selezionato, ma il componente
-    corrente non lo espone in tale configurazione.
+    La prop <code>selected</code> applica lo stato selezionato e mostra un'icona decorativa a
+    forma di checkbox spuntato (non un controllo: dentro un'opzione non ci sono campi
+    interattivi). Nel frame Figma il riquadro è disponibile anche nello stato non selezionato:
+    il componente non lo disegna, e chi lo vuole lo aggiunge con <code>rightSlot</code> come icona
+    decorativa (<code>aria-hidden</code>), mai con una checkbox vera.
 
     <Story of={MISingleDropdownItemStories.Selected} />
 
@@ -122,7 +124,12 @@ import * as MISingleDropdownItemStories from '../components/MISingleDropdownItem
       <code>leftSlot</code> e <code>rightSlot</code> sono opzionali.
     </li>
     <li>
-      <code>selected</code> controlla la resa selezionata e il checkbox decorativo.
+      Gli slot sono elementi <code>span</code>: accettano solo contenuto inline (testo,
+      <code>span</code>, icone, chip con <code>component="span"</code>), non <code>div</code>,
+      paragrafi o titoli.
+    </li>
+    <li>
+      <code>selected</code> controlla la resa selezionata e l'icona decorativa.
     </li>
     <li>
       <code>disabled</code> disabilita l’elemento.
@@ -149,9 +156,40 @@ import * as MISingleDropdownItemStories from '../components/MISingleDropdownItem
   description="Il ruolo e gli attributi di selezione dipendono dal contenitore in cui viene usato il componente."
 >
   <SubSection title="Contenuti decorativi">
-    <code>leftSlot</code> e il checkbox sono nascosti alle tecnologie assistive dal componente.
-    Non inserire nello slot sinistro informazioni essenziali che non siano disponibili anche nel
-    contenuto centrale.
+    <code>leftSlot</code> e l'icona della selezione sono nascosti alle tecnologie assistive dal
+    componente. Non inserire nello slot sinistro informazioni essenziali che non siano
+    disponibili anche nel contenuto centrale.
+  </SubSection>
+
+<SubSection title="Nessun controllo dentro l'opzione">
+  Non inserire checkbox, bottoni o link negli slot: un elemento interattivo dentro
+  <code>role="option"</code> non è raggiungibile in modo affidabile e axe lo segnala (
+  <code>nested-interactive</code>). Lo stato selezionato arriva allo screen reader da
+  <code>aria-selected</code>; le icone della selezione vanno nascoste con
+  <code>aria-hidden</code>.
+</SubSection>
+
+  <SubSection title="Opzioni con più testi">
+    Lo screen reader legge l'opzione come un'unica frase. Quando ci sono più testi (nome, ente,
+    badge), separali con un punto letto solo dallo screen reader, così si sentono le pause:
+    «Direzione Mobilità. Comune di Milano. Da verificare».
+    ```tsx
+    import { visuallyHidden } from '@mui/utils';
+
+    <MISingleDropdownItem
+      value={option.value}
+      centralSlot={
+        <>
+          <span>{option.name}</span>
+          <Box component="span" sx={visuallyHidden}>
+            .{' '}
+          </Box>
+          <span>{option.organization}</span>
+        </>
+      }
+    />;
+    ```
+
   </SubSection>
 
   <SubSection title="Uso in una listbox">

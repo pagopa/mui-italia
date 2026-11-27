@@ -3,12 +3,13 @@ import { MIChip } from '@components/MIChip';
 import { MISingleDropdownItem } from '@components/MISingleDropdownItem';
 import {
   AccountBalance as AccountBalanceIcon,
+  CheckBoxOutlineBlank as CheckBoxOutlineBlankIcon,
   LocationOn as LocationOnIcon,
 } from '@mui/icons-material';
+import { visuallyHidden } from '@mui/utils';
 import { Box, InputAdornment, MenuItem, Stack, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState } from 'react';
-import { MICheckbox } from '@components/MICheckbox';
 import { breakpointsChromaticValues } from '@theme';
 
 type MISelectStoryArgs = React.ComponentProps<typeof MISelect> & {
@@ -516,6 +517,13 @@ export const WithSingleDropdownItems: Story = {
                     {organization?.label}
                   </Typography>
                   {organization?.description && (
+                    // A full stop read only by screen readers separates name and organization:
+                    // "Direzione Mobilità. Comune di Milano"
+                    <Box component="span" sx={visuallyHidden}>
+                      .{' '}
+                    </Box>
+                  )}
+                  {organization?.description && (
                     <Typography
                       component="span"
                       variant="subtitle2"
@@ -547,15 +555,11 @@ export const WithSingleDropdownItems: Story = {
                   <AccountBalanceIcon fontSize="small" />
                 </Box>
               }
+              // Decorative empty box for the unselected options: no form control inside an
+              // option (aria-selected already tells screen readers the state)
               rightSlot={
                 isSelected ? undefined : (
-                  <MICheckbox
-                    checked={false}
-                    disableRipple
-                    inputProps={{ 'aria-hidden': true }}
-                    tabIndex={-1}
-                    sx={{ p: 0, pointerEvents: 'none' }}
-                  />
+                  <CheckBoxOutlineBlankIcon aria-hidden="true" sx={{ color: 'text.primary' }} />
                 )
               }
             />

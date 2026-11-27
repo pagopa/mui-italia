@@ -2,8 +2,7 @@
 
 import type { SxProps, Theme } from '@mui/material/styles';
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-import { MICheckbox } from '../MICheckbox';
-import { CentralSlot, LeftSlot, RightSlot, Root } from './styles';
+import { CentralSlot, LeftSlot, RightSlot, Root, SelectedIcon } from './styles';
 
 export type MISingleDropdownItemProps = Omit<HTMLAttributes<HTMLLIElement>, 'children'> & {
   value: string | number;
@@ -50,15 +49,10 @@ const MISingleDropdownItem = forwardRef<HTMLLIElement, MISingleDropdownItemProps
           <CentralSlot>{centralSlot}</CentralSlot>
           {rightContent}
         </>
-        {selected && (
-          <MICheckbox
-            checked={selected}
-            disableRipple
-            inputProps={{ 'aria-hidden': true }}
-            sx={{ display: 'inline-flex', flex: '0 0 auto', pointerEvents: 'none' }}
-            tabIndex={-1}
-          />
-        )}
+        {/* A decorative icon, not a form control: an <input> inside role="option" is a nested
+            interactive element (axe nested-interactive), and aria-selected already tells
+            screen readers that the option is selected */}
+        {selected && <SelectedIcon aria-hidden="true" />}
       </Root>
     );
   }

@@ -1,5 +1,6 @@
 'use client';
 
+import { CheckBox as CheckBoxIcon } from '@mui/icons-material';
 import { MenuItem as MuiMenuItem } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
@@ -59,3 +60,10 @@ export const RightSlot = styled('span')({
   display: 'inline-flex',
   flex: '0 0 auto',
 });
+
+// Same look as the checked MICheckbox (24px, primary), but decorative
+export const SelectedIcon = styled(CheckBoxIcon)(({ theme }) => ({
+  color: theme.palette.primary.main,
+  flex: '0 0 auto',
+  fontSize: theme.typography.pxToRem(24),
+}));

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '../../../test-utils';
+import { fireEvent, render, screen, within } from '../../../test-utils';
 import { MISelect } from '../../MISelect';
 import { MISingleDropdownItem } from '..';
 
@@ -78,7 +78,7 @@ describe('MISingleDropdownItem', () => {
     expect(screen.getByRole('menuitem', { name: 'PagoPA' })).toHaveClass('Mui-selected');
   });
 
-  it('shows the decorative checkbox only for a selected option', () => {
+  it('shows a decorative icon, not a form control, only for a selected option', () => {
     const { rerender } = render(
       <MISingleDropdownItem
         value="pagopa"
@@ -89,22 +89,20 @@ describe('MISingleDropdownItem', () => {
     );
 
     const item = screen.getByTestId('dropdown-item');
-    const checkedInput = item.querySelector<HTMLInputElement>('input[type="checkbox"]');
-    expect(checkedInput).toBeChecked();
-    expect(checkedInput).toHaveAttribute('aria-hidden', 'true');
+    expect(item.querySelector('input')).not.toBeInTheDocument();
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(screen.getByTestId('CheckBoxIcon')).toHaveAttribute('aria-hidden', 'true');
+    expect(item).toHaveAccessibleName('PagoPA');
 
     rerender(
       <MISingleDropdownItem value="pagopa" centralSlot="PagoPA" data-testid="dropdown-item" />
     );
 
-    expect(
-      screen.getByTestId('dropdown-item').querySelector('input[type="checkbox"]')
-    ).not.toBeInTheDocument();
+    expect(screen.queryByTestId('CheckBoxIcon')).not.toBeInTheDocument();
     expect(screen.getByTestId('dropdown-item')).toHaveStyle({ alignItems: 'center' });
   });
 
-  it('uses selection state injected by MISelect for multiple option checkboxes', () => {
+  it('uses selection state injected by MISelect, with no input inside the options', () => {
     const onChange = vi.fn();
     render(
       <MISelect
@@ -126,11 +124,13 @@ describe('MISingleDropdownItem', () => {
     const selectedOption = screen.getByRole('option', { name: 'PagoPA' });
     const unselectedOption = screen.getByRole('option', { name: 'Agenzia delle Entrate' });
     expect(selectedOption).toHaveAttribute('aria-selected', 'true');
-    expect(selectedOption.querySelector<HTMLInputElement>('input[type="checkbox"]')).toBeChecked();
+    expect(within(selectedOption).getByTestId('CheckBoxIcon')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
     expect(unselectedOption).toHaveAttribute('aria-selected', 'false');
-    expect(
-      unselectedOption.querySelector<HTMLInputElement>('input[type="checkbox"]')
-    ).not.toBeInTheDocument();
+    expect(within(unselectedOption).queryByTestId('CheckBoxIcon')).not.toBeInTheDocument();
+    expect(screen.getByRole('listbox').querySelector('input')).not.toBeInTheDocument();
 
     fireEvent.click(unselectedOption);
     expect(onChange.mock.calls[0][0].target.value).toEqual(['pagopa', 'agency']);
