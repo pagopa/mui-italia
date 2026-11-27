@@ -76,14 +76,14 @@ import * as MIPaginationStories from '../stories/MIPagination.stories';
 >
   <ul>
     <li>
-      La prop <code>itemsPerPageOptions</code> e opzionale e abilita il selettore righe per pagina.
+      La prop <code>itemsPerPageOptions</code> è opzionale e abilita il selettore righe per pagina.
     </li>
     <li>
-      Se <code>itemsPerPageOptions.limit</code> non e presente nelle opzioni, il componente richiama
+      Se <code>itemsPerPageOptions.limit</code> non è presente nelle opzioni, il componente richiama
       <code>onLimitChange</code> con la prima opzione disponibile.
     </li>
     <li>
-      Il componente puo essere usato in modalita controllata tramite <code>page</code> e
+      Il componente può essere usato in modalità controllata tramite <code>page</code> e
       <code>onChange</code>.
     </li>
     <li>
@@ -120,15 +120,41 @@ import * as MIPaginationStories from '../stories/MIPagination.stories';
         <code>itemsPerPageOptions.inputProps</code> vengono ignorati.
       </li>
       <li>
-        La pagina corrente e marcata con <code>aria-current="true"</code> (comportamento
+        La pagina corrente è marcata con <code>aria-current="true"</code> (comportamento
         verificato dai test).
+      </li>
+      <li>
+        <strong>aria-label</strong>: il nome della nav. Il valore predefinito di MUI è in inglese,
+        «pagination navigation»: traducilo, e con più paginazioni nella stessa pagina dai a ognuna
+        un nome diverso (per esempio «Paginazione delle notifiche»).
+      </li>
+      <li>
+        <strong>getItemAriaLabel</strong>: i nomi dei bottoni di pagina. Quelli predefiniti di MUI
+        sono in inglese («Go to next page», «page 1»): traducili con questa prop, che MIPagination
+        passa al componente Pagination di MUI. Alla pagina corrente basta il numero: lo screen
+        reader annuncia già <code>aria-current</code>.
       </li>
     </ul>
   </SubSection>
 
   <SubSection title="Esempio accessibile">
     ```tsx
+    const itemLabels = {
+      first: 'Vai alla prima pagina',
+      last: 'Vai all’ultima pagina',
+      next: 'Vai alla pagina successiva',
+      previous: 'Vai alla pagina precedente',
+    };
+
     <MIPagination
+      aria-label="Paginazione delle notifiche"
+      getItemAriaLabel={(type, page, selected) =>
+        type === 'page'
+          ? selected
+            ? `Pagina ${page}`
+            : `Vai alla pagina ${page}`
+          : itemLabels[type] ?? ''
+      }
       count={20}
       page={2}
       onChange={handlePageChange}
@@ -139,5 +165,6 @@ import * as MIPaginationStories from '../stories/MIPagination.stories';
       }}
     />
     ```
+
   </SubSection>
 </Section>

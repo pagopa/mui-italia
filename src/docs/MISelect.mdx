@@ -10,7 +10,7 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 <Title />
 
 <Overview>
-  <strong>MISelect</strong> e il wrapper del componente Select di MUI usato nel design system MUI
+  <strong>MISelect</strong> è il wrapper del componente Select di MUI usato nel design system MUI
   Italia. Include MIFormControl e InputLabel, mantiene il comportamento funzionale del Select MUI e
   applica personalizzazioni visive su bordo e icona, con gestione dedicata degli stati focus ed
   errore.
@@ -32,7 +32,7 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 
 <Section
   title="Stati"
-  description="Panoramica degli stati piu comuni del componente: default, errore, disabilitato e sola lettura."
+  description="Panoramica degli stati più comuni del componente: default, errore, disabilitato e sola lettura."
 >
   <Canvas of={MISelectStories.States} />
 </Section>
@@ -69,8 +69,8 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 </Section>
 
 <Section
-  title="Modalita di selezione"
-  description="MISelect supporta selezione singola e multipla tramite la prop multiple. In modalita multipla, i valori selezionati vengono mostrati automaticamente come MIChip."
+  title="Modalità di selezione"
+  description="MISelect supporta selezione singola e multipla tramite la prop multiple. In modalità multipla, i valori selezionati vengono mostrati automaticamente come MIChip."
 >
   <Canvas of={MISelectStories.SingleAndMultiple} />
 </Section>
@@ -89,7 +89,7 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 </Section>
 
 <Section
-  title="Accessibilita"
+  title="Accessibilità"
   description="MISelect associa automaticamente la label al campo e mantiene la semantica combobox/listbox di MUI Select."
 >
   <SubSection title="Props rilevanti">
@@ -100,7 +100,7 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
         personalizzato alla label.
       </li>
       <li>
-        <strong>name</strong> e <strong>required</strong>: vengono inoltrate all input nativo
+        <strong>name</strong> e <strong>required</strong>: vengono inoltrate all'input nativo
         interno e supportano integrazione con form e validazione. Con <code>required</code> il
         campo letto dallo screen reader (il combobox) ha <code>aria-required="true"</code>.
       </li>
@@ -110,9 +110,9 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
       </li>
       <li>
         <strong>helperText</strong>: testo o contenuto React di supporto, renderizzato da
-        MISelect tramite MIFormHelperText dentro MIFormControl. E associato automaticamente
+        MISelect tramite MIFormHelperText dentro MIFormControl. È associato automaticamente
         al campo tramite aria-describedby e ne eredita gli stati error e disabled.
-        Quando <code>error</code> e attivo, MISelect antepone un'icona decorativa al contenuto.
+        Quando <code>error</code> è attivo, MISelect antepone un'icona decorativa al contenuto.
         Gli eventuali riferimenti aria-describedby esterni vengono mantenuti.
       </li>
       <li>
@@ -120,7 +120,7 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
         menu secondo il comportamento verificato dai test.
       </li>
       <li>
-        <strong>renderValue</strong>: consente di personalizzare la visualizzazione. In modalita
+        <strong>renderValue</strong>: consente di personalizzare la visualizzazione. In modalità
         multipla, MISelect mostra per impostazione predefinita i valori selezionati come
         <strong>MIChip</strong> rimovibili.
       </li>
@@ -139,11 +139,11 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 <SubSection title="Prop non disponibili">
   <ul>
     <li>
-      <strong>native</strong>: non e esposta. MISelect resta su implementazione non nativa con menu
+      <strong>native</strong>: non è esposta. MISelect resta su implementazione non nativa con menu
       MUI.
     </li>
     <li>
-      <strong>MenuProps</strong>: non e esposta nelle props pubbliche del wrapper.
+      <strong>MenuProps</strong>: non è esposta nelle props pubbliche del wrapper.
     </li>
     <li>
       <strong>variant</strong> e <strong>size</strong>: non sono configurabili via API pubblica del
@@ -195,8 +195,8 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 </SubSection>
 
 <SubSection title="Focus da tastiera">
-  Lo stato di focus e visibile: il bordo e l icona passano a una colorazione dedicata quando il
-  componente riceve focus. Dai test risulta inoltre che il menu puo essere aperto da tastiera con
+  Lo stato di focus è visibile: il bordo e l'icona passano a una colorazione dedicata quando il
+  componente riceve focus. Dai test risulta inoltre che il menu può essere aperto da tastiera con
   ArrowDown, ArrowUp, Enter e Space.
   <br />
   Nel menu, l'opzione con il focus da tastiera ha un bordo blu di 2px (contrasto di almeno 3:1), sia
@@ -210,13 +210,13 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
   ```tsx
   <MISelect
     fullWidth
-    label="Citta"
+    label="Città"
     name="city"
     value={city}
     required
     error={hasError}
     onChange={handleCityChange}
-    helperText={hasError ? 'Seleziona una citta valida' : 'Campo obbligatorio'}
+    helperText={hasError ? 'Seleziona una città valida' : 'Campo obbligatorio'}
     options={[
       { value: 'rome', label: 'Roma' },
       { value: 'milan', label: 'Milano' },
@@ -227,8 +227,8 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 
 <SubSection title="Opzioni con icona">
   Le opzioni sono dati passati a <strong>options</strong>. La proprieta opzionale
-  <strong>startIcon</strong> consente di associare un icona a un singolo elemento o di ripeterla su
-  piu elementi.
+  <strong>startIcon</strong> consente di associare un'icona a un singolo elemento o di ripeterla su
+  più elementi.
   ```tsx
   <MISelect
     label="Indirizzo"
@@ -246,16 +246,16 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 
 <Section
   title="Note per gli sviluppatori"
-  description="L API usa dati invece di children JSX per definire le opzioni."
+  description="L'API usa dati invece di children JSX per definire le opzioni."
 >
   <ul>
     <li>
       <strong>sx</strong> personalizza il Select interno, non MIFormControl o la label.
-      Supporta oggetti di stile, callback del tema e array secondo l API MUI.
+      Supporta oggetti di stile, callback del tema e array secondo l'API MUI.
     </li>
     <li>
       <strong>defaultValue</strong> imposta il valore iniziale della selezione non controllata:
-      un singolo valore oppure un array quando <code>multiple</code> e attivo.
+      un singolo valore oppure un array quando <code>multiple</code> è attivo.
     </li>
     <li>
       Con <code>label={null}</code> non viene renderizzata una InputLabel. Usa
@@ -269,14 +269,14 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
       un elemento di supporto.
     </li>
     <li>
-      <strong>options</strong> e obbligatoria e accetta un array readonly di
+      <strong>options</strong> è obbligatoria e accetta un array readonly di
       <strong>MISelectOption</strong>: value (string o number univoco), label (ReactNode),
       disabled e startIcon opzionali. Le label possono essere tradotte dal consumatore.
     </li>
     <li>
-      <strong>renderOptions(option)</strong> e facoltativa e restituisce un elemento React per
+      <strong>renderOptions(option)</strong> è facoltativa e restituisce un elemento React per
       ciascuna opzione. La chiave viene assegnata da MISelect usando option.value.
-      Passa value e disabled all elemento restituito e usa option.label come contenuto.
+      Passa value e disabled all'elemento restituito e usa option.label come contenuto.
       Se usi un componente
       personalizzato, deve inoltrare ref, props ARIA ed event handler di MUI al MenuItem
       sottostante. Non restituire fragment o wrapper intorno alle opzioni.
@@ -288,7 +288,7 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
       precedenza per personalizzare i valori selezionati.
     </li>
     <li>
-      <strong>Migrazione:</strong> children non e piu supportata. Sostituisci i figli MISelectItem
+      <strong>Migrazione:</strong> children non è più supportata. Sostituisci i figli MISelectItem
       con oggetti in options e usa renderOptions solo quando serve un componente diverso.
     </li>
     <li>
@@ -313,7 +313,7 @@ const options: Array<MISelectOption> = [
 ];
 
 <MISelect
-  label="Disponibilita"
+  label="Disponibilità"
   options={options}
   value={value}
   onChange={handleChange}
@@ -331,7 +331,7 @@ const options: Array<MISelectOption> = [
   title="Note per i designer"
   description="Gli esempi esistenti mantengono MISelectItem come opzione predefinita; la story Opzioni personalizzate mostra la sostituzione con MenuItem MUI."
 >
-  Le icone restano configurabili nei dati tramite startIcon. renderOptions controlla l aspetto delle
+  Le icone restano configurabili nei dati tramite startIcon. renderOptions controlla l'aspetto delle
   opzioni nel menu, mentre renderValue controlla il contenuto del campo selezionato.
   <ul>
     <li>Il campo è alto 48px, come nel componente Select del Figma.</li>

@@ -101,7 +101,7 @@ const meta: Meta<MISelectStoryArgs> = {
     },
     selectedValue: {
       control: { type: 'text' },
-      description: 'Controllo Storybook: valore selezionato in modalita singola.',
+      description: 'Controllo Storybook: valore selezionato in modalità singola.',
       if: { arg: 'multiple', eq: false },
       table: {
         category: 'Storybook controls',
@@ -109,7 +109,7 @@ const meta: Meta<MISelectStoryArgs> = {
     },
     selectedValues: {
       control: { type: 'object' },
-      description: 'Controllo Storybook: valori selezionati in modalita multipla.',
+      description: 'Controllo Storybook: valori selezionati in modalità multipla.',
       if: { arg: 'multiple', eq: true },
       table: {
         category: 'Storybook controls',
@@ -145,7 +145,7 @@ const meta: Meta<MISelectStoryArgs> = {
     },
     name: {
       control: { type: 'text' },
-      description: 'Nome inoltrato all input nativo nascosto.',
+      description: 'Nome inoltrato all’input nativo nascosto.',
       table: {
         category: 'MISelect',
       },
@@ -407,7 +407,7 @@ export const SingleAndMultiple: Story = {
     docs: {
       description: {
         story:
-          'Confronto tra selezione singola e multipla. In modalita multipla, i valori selezionati vengono mostrati come MIChip.',
+          'Confronto tra selezione singola e multipla. In modalità multipla, i valori selezionati vengono mostrati come MIChip.',
       },
     },
   },
@@ -446,7 +446,7 @@ export const CustomOptions: Story = {
     docs: {
       description: {
         story:
-          'renderOptions sostituisce MISelectItem con un componente personalizzato. Il componente deve inoltrare ref e props MUI e ricevere value, disabled e il contenuto dell opzione.',
+          'renderOptions sostituisce MISelectItem con un componente personalizzato. Il componente deve inoltrare ref e props MUI e ricevere value, disabled e il contenuto dell’opzione.',
       },
     },
   },
@@ -498,8 +498,17 @@ export const WithSingleDropdownItems: Story = {
           const nextValue = event.target.value;
           setSelectedValues(Array.isArray(nextValue) ? nextValue.map(String) : [String(nextValue)]);
         }}
+        // A count alone ("3") doesn't say what it counts: the chip says what is selected
         renderValue={() => (
-          <MIChip label={selectedValues.length} onDelete={() => setSelectedValues([])} />
+          <MIChip
+            label={
+              selectedValues.length === 1
+                ? '1 ente selezionato'
+                : `${selectedValues.length} enti selezionati`
+            }
+            deleteIconAriaLabel="Rimuovi tutti gli enti"
+            onDelete={() => setSelectedValues([])}
+          />
         )}
         renderOptions={(option) => {
           const organization = ORGANIZATION_OPTIONS.find((item) => item.value === option.value);
