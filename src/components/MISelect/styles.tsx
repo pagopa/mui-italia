@@ -10,16 +10,6 @@ export const StyledInputLabel = styled(InputLabel)(({ theme }) => ({
 
 export const StyledSelect = styled(MuiSelect)(({ theme }) => ({
   width: theme.spacing(34),
-  '& .MuiInputLabel-root.Mui-focused': {
-    color: theme.palette.primary.main,
-  },
-  '& .MuiInputLabel-root.Mui-focused.Mui-error': {
-    color: theme.palette.error.main,
-  },
-  '&.MuiSelect-outlined': {
-    background: theme.palette.warning.main,
-    padding: theme.spacing(0),
-  },
   '&.MuiOutlinedInput-root': {
     borderRadius: theme.shape.radius[8],
     padding: theme.spacing(1.5),

@@ -46,6 +46,32 @@ describe('MISingleDropdownItem', () => {
     expect(onChange.mock.calls[0][0].target.value).toBe('agency');
   });
 
+  it('shows the same 2px focus ring as the default options when focused from the keyboard', () => {
+    render(
+      <MISelect
+        label="Organization"
+        value=""
+        onChange={vi.fn()}
+        options={[
+          { value: 'pagopa', label: 'PagoPA' },
+          { value: 'agency', label: 'Agenzia delle Entrate' },
+        ]}
+        renderOptions={(option) => (
+          <MISingleDropdownItem value={option.value} centralSlot={option.label} />
+        )}
+      />
+    );
+
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
+    const firstOption = screen.getByRole('option', { name: 'PagoPA' });
+    fireEvent.keyDown(firstOption, { key: 'ArrowDown' });
+    const secondOption = screen.getByRole('option', { name: 'Agenzia delle Entrate' });
+
+    expect(secondOption).toHaveFocus();
+    expect(secondOption).toHaveClass('Mui-focusVisible');
+    expect(secondOption).toHaveStyle({ outline: '2px solid #0B3EE3', outlineOffset: '-2px' });
+  });
+
   it('applies the selected state outside a controlled MISelect', () => {
     render(<MISingleDropdownItem value="pagopa" centralSlot="PagoPA" selected />);
 

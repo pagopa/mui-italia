@@ -125,6 +125,12 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
   Lo stato di focus e visibile: il bordo e l icona passano a una colorazione dedicata quando il
   componente riceve focus. Dai test risulta inoltre che il menu puo essere aperto da tastiera con
   ArrowDown, ArrowUp, Enter e Space.
+  <br />
+  Nel menu, l'opzione con il focus da tastiera ha un bordo blu di 2px (contrasto di almeno 3:1), sia
+  con le opzioni predefinite (MISelectItem) sia con MISingleDropdownItem. Lo sfondo da solo non
+  basta: è troppo chiaro. Se con <code>renderOptions</code> usi un <code>MenuItem</code> di MUI,
+  aggiungi lo stesso indicatore sulla classe <code>.Mui-focusVisible</code>, oppure usa MISelectItem
+  o MISingleDropdownItem.
 </SubSection>
 
 <SubSection title="Esempio accessibile">

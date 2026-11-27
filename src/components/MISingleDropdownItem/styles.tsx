@@ -3,9 +3,9 @@
 import { MenuItem as MuiMenuItem } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
-export const Root = styled(MuiMenuItem, {
-  shouldForwardProp: () => true,
-})(({ theme }) => {
+import { optionFocusVisibleStyles } from '../MISelect/optionStyles';
+
+export const Root = styled(MuiMenuItem)(({ theme }) => {
   const selectedBackground = alpha(theme.palette.primary.main, 0.08);
 
   return {
@@ -25,16 +25,13 @@ export const Root = styled(MuiMenuItem, {
     '&:hover': {
       backgroundColor: theme.palette.action.hover,
     },
-    '&:focus-visible': {
-      outline: `2px solid ${theme.palette.primary.main}`,
-      outlineOffset: '-2px',
-    },
     '&.Mui-selected': {
       backgroundColor: selectedBackground,
       '&:hover': {
         backgroundColor: selectedBackground,
       },
     },
+    ...optionFocusVisibleStyles(theme),
   };
 });
 

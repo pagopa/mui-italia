@@ -249,6 +249,19 @@ describe('MISelect', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
+  it('shows a 2px focus ring on the default option focused from the keyboard', () => {
+    render(<MISelect label="Select" options={options} value="" onChange={vi.fn()} />);
+
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
+    const firstOption = screen.getByRole('option', { name: 'option-1' });
+    fireEvent.keyDown(firstOption, { key: 'ArrowDown' });
+    const secondOption = screen.getByRole('option', { name: 'option-2' });
+
+    expect(secondOption).toHaveFocus();
+    expect(secondOption).toHaveClass('Mui-focusVisible');
+    expect(secondOption).toHaveStyle({ outline: '2px solid #0B3EE3', outlineOffset: '-2px' });
+  });
+
   it.each([false, true])('preserves disabled options with custom rendering set to %s', (custom) => {
     const onChange = vi.fn();
     render(
