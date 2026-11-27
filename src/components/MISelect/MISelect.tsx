@@ -7,6 +7,7 @@ import {
   forwardRef,
   useId,
   useState,
+  type HTMLAttributes,
   type MouseEvent,
   type ReactElement,
   type ReactNode,
@@ -95,6 +96,17 @@ const renderSelectedChips = (
     </Box>
   );
 };
+
+// Screen readers read the combobox, not the hidden native input where MUI puts aria-invalid and
+// required: the combobox gets both states. aria-invalid is "false" rather than unset, so the
+// field isn't announced as invalid before an error is shown.
+const getComboboxStateProps = (
+  error?: boolean,
+  required?: boolean
+): HTMLAttributes<HTMLDivElement> => ({
+  'aria-invalid': error ? 'true' : 'false',
+  'aria-required': required ? 'true' : undefined,
+});
 
 const MISelect = forwardRef<HTMLDivElement, MISelectProps>((props, ref) => {
   const generatedLabelId = useId();
@@ -190,6 +202,7 @@ const MISelect = forwardRef<HTMLDivElement, MISelectProps>((props, ref) => {
         onChange={handleChange}
         renderValue={resolvedRenderValue}
         IconComponent={KeyboardArrowDown}
+        SelectDisplayProps={getComboboxStateProps(props.error, props.required)}
       >
         {options.map((option) =>
           renderOptions ? (

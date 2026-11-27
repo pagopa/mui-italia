@@ -7,7 +7,7 @@ import {
 } from '@mui/icons-material';
 import { Box, InputAdornment, MenuItem, Stack, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MICheckbox } from '@components/MICheckbox';
 import { breakpointsChromaticValues } from '@theme';
 
@@ -300,6 +300,51 @@ export const States: Story = {
       />
     </Stack>
   ),
+};
+
+// Recommended validation: the error appears only after an interaction (menu closed without a
+// choice, or a form submit), not on page load. Closing the menu moves the focus back to the
+// field, which is read with its error, so no live region announcement is needed.
+const ErrorAfterInteractionExample = () => {
+  const [value, setValue] = useState('');
+  const [touched, setTouched] = useState(false);
+  // onChange runs before onClose when an option is chosen: the ref already has the new value
+  const valueRef = useRef('');
+  const error = touched && value === '';
+
+  return (
+    <Box sx={{ width: '100%', maxWidth: 480 }}>
+      <MISelect
+        fullWidth
+        required
+        label="Stato della notifica"
+        options={STATUS_OPTIONS}
+        value={value}
+        error={error}
+        helperText={error ? 'Scegli uno stato' : undefined}
+        onChange={(event) => {
+          valueRef.current = event.target.value as string;
+          setValue(valueRef.current);
+        }}
+        onClose={() => setTouched(valueRef.current === '')}
+      />
+    </Box>
+  );
+};
+
+export const ErrorAfterInteraction: Story = {
+  name: 'Errore dopo l’interazione',
+  parameters: {
+    layout: 'padded',
+    controls: { hideNoControlsWarning: true },
+    docs: {
+      description: {
+        story:
+          'Campo obbligatorio che mostra l’errore solo dopo l’interazione: apri il menu e chiudilo senza scegliere (Esc o clic fuori). Il combobox ha aria-required="true" e aria-invalid="false" finché l’errore non è mostrato; chiuso il menu, il focus torna sul campo, che viene letto con il messaggio di errore.',
+      },
+    },
+  },
+  render: () => <ErrorAfterInteractionExample />,
 };
 
 const WidthExample = () => {

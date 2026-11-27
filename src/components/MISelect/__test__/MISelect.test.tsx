@@ -716,6 +716,32 @@ describe('MISelect', () => {
     expect(screen.getByText('Required field').closest('label')).toHaveClass('Mui-required');
   });
 
+  it('exposes the error and required states on the combobox read by screen readers', () => {
+    const { rerender } = render(
+      <MISelect label="Status" options={options} value="" onChange={vi.fn()} />
+    );
+    const combobox = screen.getByRole('combobox', { name: 'Status' });
+
+    expect(combobox).toHaveAttribute('aria-invalid', 'false');
+    expect(combobox).not.toHaveAttribute('aria-required');
+
+    rerender(
+      <MISelect
+        label="Status"
+        options={options}
+        value=""
+        onChange={vi.fn()}
+        required
+        error
+        helperText="Choose a status"
+      />
+    );
+
+    expect(combobox).toHaveAttribute('aria-invalid', 'true');
+    expect(combobox).toHaveAttribute('aria-required', 'true');
+    expect(combobox).toHaveAccessibleDescription('Choose a status');
+  });
+
   it('forwards the ref to the root element', () => {
     const ref = createRef<HTMLDivElement>();
     render(<MISelect label="Select" options={options} ref={ref} value="" onChange={vi.fn()} />);
