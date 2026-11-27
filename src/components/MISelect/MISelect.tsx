@@ -63,36 +63,49 @@ export type MISelectProps = Omit<
   options: ReadonlyArray<MISelectOption>;
   renderOptions?: (option: MISelectOption) => ReactElement;
   fullWidth?: boolean;
-  getChipDeleteAriaLabel?: (label: ReactNode) => string;
+  /**
+   * Accessible name of the button that removes a chip, in multiple selection. It receives the
+   * whole option, not just its label: a label can be markup (e.g. `<strong>Comune</strong> di
+   * Milano`), which would become "[object Object]" in a string.
+   */
+  getChipDeleteAriaLabel?: (option: MISelectOption) => string;
 };
 
 const renderSelectedChips = (
   selectedValues: unknown,
   options: ReadonlyArray<MISelectOption>,
   onDelete: (value: unknown) => (event: MouseEvent) => void,
-  getChipDeleteAriaLabel?: (label: ReactNode) => string,
+  getChipDeleteAriaLabel?: (option: MISelectOption) => string,
   disabled = false
 ): ReactNode => {
   if (!Array.isArray(selectedValues)) {
     return null;
   }
 
-  const optionLabels = new Map<unknown, ReactNode>(
-    options.map((option) => [option.value, option.label])
+  const optionsByValue = new Map<unknown, MISelectOption>(
+    options.map((option) => [option.value, option])
   );
 
   return (
     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-      {selectedValues.map((value, index) => (
-        <MIChip
-          key={`${String(value)}-${index}`}
-          label={optionLabels.get(value) ?? String(value)}
-          disabled={disabled}
-          aria-label={getChipDeleteAriaLabel?.(optionLabels.get(value) ?? String(value))}
-          onMouseDown={(event) => event.stopPropagation()}
-          onDelete={disabled ? undefined : onDelete(value)}
-        />
-      ))}
+      {selectedValues.map((value, index) => {
+        // A value no longer among the options is shown, and named, by the value itself
+        const option = optionsByValue.get(value) ?? {
+          value: value as MISelectOption['value'],
+          label: String(value),
+        };
+
+        return (
+          <MIChip
+            key={`${String(value)}-${index}`}
+            label={option.label}
+            disabled={disabled}
+            aria-label={getChipDeleteAriaLabel?.(option)}
+            onMouseDown={(event) => event.stopPropagation()}
+            onDelete={disabled ? undefined : onDelete(value)}
+          />
+        );
+      })}
     </Box>
   );
 };

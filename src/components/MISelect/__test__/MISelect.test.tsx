@@ -317,7 +317,7 @@ describe('MISelect', () => {
         options={options}
         multiple
         onChange={onChange}
-        getChipDeleteAriaLabel={(label) => `Remove ${label}`}
+        getChipDeleteAriaLabel={(option) => `Remove ${String(option.label)}`}
         renderOptions={(option) => <MenuItem value={option.value}>Custom: {option.label}</MenuItem>}
       />
     );
@@ -336,6 +336,38 @@ describe('MISelect', () => {
     expect(onChange.mock.calls[2][0].target.value).toEqual(['2']);
     expect(combobox).not.toHaveTextContent('option-1');
     expect(combobox).toHaveTextContent('option-2');
+  });
+
+  it('passes the whole option to getChipDeleteAriaLabel, so markup labels get a text name', () => {
+    const organizations = [
+      { id: 'milano', name: 'Comune di Milano' },
+      { id: 'roma', name: 'Comune di Roma' },
+    ];
+    const getChipDeleteAriaLabel = vi.fn(
+      (option: MISelectOption) =>
+        `Rimuovi ${organizations.find(({ id }) => id === option.value)?.name}`
+    );
+    const markupOptions: Array<MISelectOption> = organizations.map(({ id, name }) => ({
+      value: id,
+      label: <strong>{name}</strong>,
+    }));
+    render(
+      <MISelect
+        label="Enti"
+        options={markupOptions}
+        multiple
+        value={['milano', 'removed']}
+        onChange={vi.fn()}
+        getChipDeleteAriaLabel={getChipDeleteAriaLabel}
+      />
+    );
+
+    const deleteIcons = within(screen.getByRole('combobox')).getAllByTestId('CloseRoundedIcon');
+    expect(deleteIcons[0]).toHaveAttribute('aria-label', 'Rimuovi Comune di Milano');
+    expect(getChipDeleteAriaLabel).toHaveBeenCalledWith(markupOptions[0]);
+    // A value no longer among the options gets a fallback option with the value as label
+    expect(getChipDeleteAriaLabel).toHaveBeenCalledWith({ value: 'removed', label: 'removed' });
+    expect(deleteIcons[0].getAttribute('aria-label')).not.toContain('[object Object]');
   });
 
   it('supports numeric option values', () => {
@@ -573,7 +605,7 @@ describe('MISelect', () => {
         multiple
         name="multi-select"
         onChange={onChange}
-        getChipDeleteAriaLabel={(label) => `Remove ${label}`}
+        getChipDeleteAriaLabel={(option) => `Remove ${String(option.label)}`}
       />
     );
 

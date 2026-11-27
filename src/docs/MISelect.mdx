@@ -126,7 +126,12 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
       </li>
       <li>
         <strong>getChipDeleteAriaLabel</strong>: permette di fornire un nome accessibile localizzato
-        per il controllo che rimuove ciascun chip.
+        per il controllo che rimuove ciascun chip (senza, il nome è «Delete», in inglese). Riceve
+        l'opzione intera (<code>(option: MISelectOption) =&gt; string</code>), non solo la label:
+        se la label contiene markup, ricava il testo dai tuoi dati usando <code>option.value</code>.
+        ```tsx
+        getChipDeleteAriaLabel={(option) => `Rimuovi ${organizations[option.value].name}`}
+        ```
       </li>
     </ul>
   </SubSection>
@@ -278,13 +283,23 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
     </li>
     <li>
       Il valore selezionato e i chip usano option.label, mentre getChipDeleteAriaLabel riceve
-      la stessa label in selezione multipla,
+      l'opzione intera in selezione multipla,
       indipendentemente dal markup restituito da renderOptions. renderValue mantiene la
       precedenza per personalizzare i valori selezionati.
     </li>
     <li>
       <strong>Migrazione:</strong> children non e piu supportata. Sostituisci i figli MISelectItem
       con oggetti in options e usa renderOptions solo quando serve un componente diverso.
+    </li>
+    <li>
+      <strong>Migrazione dalle 2.9.0-RC:</strong> <code>getChipDeleteAriaLabel</code> riceve
+      l'opzione invece della label. Se la label è un testo:
+      ```tsx
+      // prima
+      getChipDeleteAriaLabel={(label) => `Rimuovi ${label}`}
+      // ora
+      getChipDeleteAriaLabel={(option) => `Rimuovi ${option.label}`}
+      ```
     </li>
   </ul>
 

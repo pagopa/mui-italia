@@ -165,9 +165,11 @@ const meta: Meta<MISelectStoryArgs> = {
     },
     getChipDeleteAriaLabel: {
       control: false,
-      description: 'Personalizza il nome accessibile del pulsante di rimozione di ciascun chip.',
+      description:
+        'Nome accessibile del pulsante che rimuove ciascun chip. Riceve l’opzione intera, non solo la label.',
       table: {
         category: 'MISelect',
+        type: { summary: '(option: MISelectOption) => string' },
       },
     },
     options: {
@@ -430,6 +432,8 @@ export const SingleAndMultiple: Story = {
           multiple
           value={multipleValue}
           onChange={(event) => setMultipleValue(event.target.value)}
+          // Translated name of each chip's remove button; the default is "Delete"
+          getChipDeleteAriaLabel={(option) => `Rimuovi ${String(option.label)}`}
         />
       </Stack>
     );
