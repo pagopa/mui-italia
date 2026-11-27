@@ -104,6 +104,14 @@ describe('MIPagination', () => {
     });
   });
 
+  it('wraps the pages below the items per page select when space runs out', () => {
+    const { getByRole } = render(
+      <MIPagination count={5} itemsPerPageOptions={{ limit: 10, onLimitChange: vi.fn() }} />
+    );
+
+    expect(getByRole('navigation').parentElement).toHaveStyle({ flexWrap: 'wrap' });
+  });
+
   describe('itemsPerPageOptions', () => {
     const openSelect = (getByTestId: ReturnType<typeof render>['getByTestId']) =>
       fireEvent.mouseDown(getByTestId('items-per-page-select').querySelector('[role="combobox"]')!);

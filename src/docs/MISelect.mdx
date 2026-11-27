@@ -45,6 +45,30 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 </Section>
 
 <Section
+  title="Larghezza"
+  description="MISelect non ha una larghezza fissa e segue il suo contenitore."
+>
+  <ul>
+    <li>
+      Con <code>fullWidth</code> il campo occupa tutto lo spazio disponibile.
+    </li>
+    <li>
+      Senza <code>fullWidth</code>, in un contenitore a blocco, il campo è largo almeno 272px, o
+      tutto lo spazio disponibile se è meno: a 320px di larghezza (zoom al 400%) non esce dal
+      contenitore. In uno <code>Stack</code> verticale si allarga a tutto lo spazio, come il
+      TextField di MUI.
+    </li>
+    <li>
+      Per una larghezza precisa, metti il campo con <code>fullWidth</code> in un contenitore della
+      larghezza voluta, non impostare <code>width</code> con <code>sx</code>: <code>sx</code> agisce
+      sul Select interno e la label e il testo di aiuto non lo seguirebbero.
+    </li>
+    <li>Il menu è largo almeno quanto il campo; le opzioni lunghe vanno a capo.</li>
+  </ul>
+  <Canvas of={MISelectStories.Width} />
+</Section>
+
+<Section
   title="Modalita di selezione"
   description="MISelect supporta selezione singola e multipla tramite la prop multiple. In modalita multipla, i valori selezionati vengono mostrati automaticamente come MIChip."
 >

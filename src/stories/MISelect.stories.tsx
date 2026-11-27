@@ -9,6 +9,7 @@ import { Box, InputAdornment, MenuItem, Stack, Typography } from '@mui/material'
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 import { MICheckbox } from '@components/MICheckbox';
+import { breakpointsChromaticValues } from '@theme';
 
 type MISelectStoryArgs = React.ComponentProps<typeof MISelect> & {
   labelText: string;
@@ -299,6 +300,57 @@ export const States: Story = {
       />
     </Stack>
   ),
+};
+
+const WidthExample = () => {
+  const [empty, setEmpty] = useState('');
+  const [organization, setOrganization] = useState('ufficio-permessi-ztl');
+
+  return (
+    <Box sx={{ width: '100%', maxWidth: 480, outline: '1px dashed', outlineOffset: 4 }}>
+      <Stack spacing={3}>
+        {/* In a block container: in a column Stack the field would stretch, as MUI TextField */}
+        <Box>
+          <MISelect
+            label="Senza fullWidth"
+            options={STATUS_OPTIONS}
+            value={empty}
+            onChange={(event) => setEmpty(event.target.value as string)}
+          />
+        </Box>
+        <MISelect
+          fullWidth
+          label="Con fullWidth"
+          options={STATUS_OPTIONS}
+          value={empty}
+          onChange={(event) => setEmpty(event.target.value as string)}
+        />
+        <MISelect
+          fullWidth
+          label="Ente"
+          options={ORGANIZATION_OPTIONS.map(({ value, label }) => ({ value, label }))}
+          value={organization}
+          onChange={(event) => setOrganization(event.target.value as string)}
+        />
+      </Stack>
+    </Box>
+  );
+};
+
+export const Width: Story = {
+  name: 'Larghezza',
+  parameters: {
+    layout: 'padded',
+    controls: { hideNoControlsWarning: true },
+    chromatic: { viewports: breakpointsChromaticValues },
+    docs: {
+      description: {
+        story:
+          'Il bordo tratteggiato è lo spazio disponibile (al massimo 480px). Senza fullWidth, in un contenitore a blocco, il campo è largo almeno 272px, o tutto lo spazio disponibile se è meno; in uno Stack verticale si allarga, come il TextField di MUI. Con fullWidth occupa tutto lo spazio. Il menu è largo almeno quanto il campo e le opzioni lunghe vanno a capo.',
+      },
+    },
+  },
+  render: () => <WidthExample />,
 };
 
 export const SingleAndMultiple: Story = {

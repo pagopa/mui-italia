@@ -16,7 +16,7 @@ import { MIChip } from '../MIChip';
 import { MIHelperTextError } from '../MIHelperTextError';
 import { MIFormControl, MIFormHelperText } from '../MIForm';
 import MISelectItem from './MISelectItem';
-import { StyledInputLabel, StyledSelect } from './styles';
+import { formControlMinWidth, StyledInputLabel, StyledSelect } from './styles';
 
 export type MISelectOption = {
   value: string | number;
@@ -176,6 +176,7 @@ const MISelect = forwardRef<HTMLDivElement, MISelectProps>((props, ref) => {
       error={props.error}
       fullWidth={fullWidth}
       required={props.required}
+      sx={fullWidth ? undefined : formControlMinWidth}
     >
       {hasLabel && <StyledInputLabel id={labelId}>{label}</StyledInputLabel>}
       <StyledSelect

@@ -1,6 +1,6 @@
 'use client';
 
-import { type SxProps, type Theme, Typography, Stack } from '@mui/material';
+import { Box, type SxProps, type Theme, Typography, Stack } from '@mui/material';
 import { forwardRef, useId } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
@@ -56,18 +56,22 @@ const MIPaginationSelect = forwardRef<HTMLDivElement, MIPaginationSelectProps>(
             {resolvedLabel}
           </Typography>
         )}
-        <MISelect
-          ref={ref}
-          id={id}
-          options={options}
-          value={value}
-          onChange={onChange}
-          inputProps={resolvedInputProps}
-          label={null}
-          multiple={false}
-          labelId={hasInputAriaLabel || isMobile ? undefined : labelId}
-          sx={paginationSelectSx}
-        />
+        {/* Compact select, about 96px as in the Figma .RowsPerPage component */}
+        <Box sx={{ width: (theme) => theme.spacing(12), flex: '0 0 auto' }}>
+          <MISelect
+            ref={ref}
+            id={id}
+            fullWidth
+            options={options}
+            value={value}
+            onChange={onChange}
+            inputProps={resolvedInputProps}
+            label={null}
+            multiple={false}
+            labelId={hasInputAriaLabel || isMobile ? undefined : labelId}
+            sx={paginationSelectSx}
+          />
+        </Box>
       </Stack>
     );
   }

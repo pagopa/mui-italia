@@ -115,8 +115,12 @@ export const MIPagination: React.FC<MIPaginationProps> = ({
   }
 
   return (
+    // The row wraps: when there isn't enough space, the pages go below the items per page select
+    // instead of shrinking to one number per line (WCAG 1.4.10 Reflow)
     <Stack
       direction={'row'}
+      flexWrap="wrap"
+      gap={2}
       justifyContent={itemsPerPageOptions ? 'space-between' : 'flex-end'}
       alignItems={'center'}
       width="100%"

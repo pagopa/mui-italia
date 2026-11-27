@@ -39,6 +39,14 @@ describe('MIPaginationSelect', () => {
     expect(container.querySelector('legend')).not.toHaveTextContent('Risultati per pagina');
   });
 
+  it('renders a compact select, about 96px wide as in the Figma', () => {
+    render(<MIPaginationSelect options={options} value={20} />);
+
+    const formControl = screen.getByRole('combobox').closest('.MuiFormControl-root');
+    expect(formControl).toHaveStyle({ width: '100%' });
+    expect(formControl?.parentElement).toHaveStyle({ width: '96px' });
+  });
+
   it('updates the controlled value from the keyboard and skips disabled options', () => {
     const onChange = vi.fn();
     function ControlledSelect() {

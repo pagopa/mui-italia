@@ -68,12 +68,24 @@ describe('MISelect', () => {
     expect(ref.current?.closest('.MuiFormControl-root')).not.toHaveStyle({ marginTop: '16px' });
   });
 
-  it('applies fullWidth to the form control without changing the select width', () => {
+  it('has no fixed width and fills the container with fullWidth', () => {
     const ref = createRef<HTMLDivElement>();
     render(<MISelect ref={ref} label="Select" options={options} value="1" fullWidth />);
 
-    expect(ref.current).toHaveStyle({ width: '272px' });
-    expect(ref.current?.closest('.MuiFormControl-root')).toHaveStyle({ width: '100%' });
+    expect(ref.current).not.toHaveStyle({ width: '272px' });
+    const formControl = ref.current?.closest('.MuiFormControl-root');
+    expect(formControl).toHaveStyle({ width: '100%' });
+    expect(formControl).not.toHaveStyle({ minWidth: 'min(272px, 100%)' });
+  });
+
+  it('keeps a default minimum width without fullWidth that never exceeds the container', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<MISelect ref={ref} label="Select" options={options} value="" onChange={vi.fn()} />);
+
+    expect(ref.current).not.toHaveStyle({ width: '272px' });
+    expect(ref.current?.closest('.MuiFormControl-root')).toHaveStyle({
+      minWidth: 'min(272px, 100%)',
+    });
   });
 
   it('removes right padding from the outlined label notch', () => {
