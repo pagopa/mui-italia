@@ -27,7 +27,7 @@ export type MIPaginationProps = Omit<
   | 'rowPerPageOptions'
   | 'disabled'
 > & {
-  itemsPerPageOptions?: Pick<MIPaginationSelectProps, 'label' | 'locale'> & {
+  itemsPerPageOptions?: Pick<MIPaginationSelectProps, 'label'> & {
     options?: Array<number>;
     onLimitChange: (limit: number) => void;
     limit: number;
@@ -128,9 +128,7 @@ export const MIPagination: React.FC<MIPaginationProps> = ({
       {itemsPerPageOptions && (
         <MIPaginationSelect
           label={itemsPerPageOptions.label}
-          locale={itemsPerPageOptions.locale}
           options={pageOptionsValues.map((option) => ({ value: option, label: option }))}
-          id="items-per-page-select"
           data-testid="items-per-page-select"
           inputProps={itemsPerPageOptions.inputProps}
           value={limit}

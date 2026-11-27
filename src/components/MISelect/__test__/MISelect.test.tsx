@@ -774,6 +774,26 @@ describe('MISelect', () => {
     expect(combobox).toHaveAccessibleDescription('Choose a status');
   });
 
+  it.each([{}, { name: 'page-size' }, { id: 'page-size' }])(
+    // With a name or an id MUI points aria-labelledby to the field itself: by the accname
+    // spec (and in Chrome) the field's own aria-label is then used, not its value
+    'keeps the aria-label name without a label, also with %o',
+    (extraProps) => {
+      render(
+        <MISelect
+          label={null}
+          options={options}
+          value="1"
+          onChange={vi.fn()}
+          inputProps={{ 'aria-label': 'Page size' }}
+          {...extraProps}
+        />
+      );
+
+      expect(screen.getByRole('combobox')).toHaveAccessibleName('Page size');
+    }
+  );
+
   it('forwards the ref to the root element', () => {
     const ref = createRef<HTMLDivElement>();
     render(<MISelect label="Select" options={options} ref={ref} value="" onChange={vi.fn()} />);

@@ -47,10 +47,11 @@ import * as MIPaginationSelectStories from '../stories/MIPaginationSelect.storie
     </li>
     <li>
       L API espone <code>options</code>, <code>value</code> e <code>onChange</code>,
-      selezionate dalle props di MISelect tramite Pick, oltre a <code>label</code> e <code>locale</code> opzionali.
-      Senza una label personalizzata, il testo è «Elementi per pagina» per <code>locale="it"</code> (predefinito)
-      e «Rows perpage» per <code>locale="en"</code>. Entrambe le props sono configurabili tramite
-      <code>itemsPerPageOptions</code> di <code>MIPagination</code>.
+      selezionate dalle props di MISelect tramite Pick, oltre a <code>label</code> opzionale.
+      Senza <code>label</code>, il testo è «Rows per page», in inglese come gli altri testi
+      predefiniti della libreria: un prodotto italiano lo traduce, per esempio «Righe per pagina».
+      <code>label</code> si passa anche da <code>itemsPerPageOptions</code> di
+      <code>MIPagination</code>.
       Usa value e onChange per controllare la selezione dall'applicazione.
       Non sono presenti opzioni predefinite.
     </li>
@@ -91,9 +92,18 @@ import { MIPagination } from '@pagopa/mui-italia';
 <Section title="Accessibilita" description="Associazione della label e nome accessibile.">
   <ul>
     <li>
-      Su desktop la label visibile è associata al combobox con un ID univoco.
-      Su mobile la label non è visibile, ma viene usata come nome accessibile.
-      È possibile impostare un nome diverso con <code>itemsPerPageOptions.inputProps['aria-label']</code>.
+      Il nome della select è sempre il testo di <code>label</code>, collegato con
+      <code>aria-labelledby</code> e un ID generato, unico anche con più paginazioni nella pagina.
+    </li>
+    <li>
+      Sotto il breakpoint <code>sm</code> (640px) il testo è nascosto alla vista, come nel Figma, ma
+      resta nel DOM e resta il nome della select. È nascosto con il CSS, senza
+      <code>useMediaQuery</code>: con il rendering lato server non cambia dopo l'idratazione.
+    </li>
+    <li>
+      Per cambiare il nome cambia <code>label</code>: <code>aria-label</code> e
+      <code>aria-labelledby</code> in <code>inputProps</code> vengono ignorati, perché un nome
+      diverso dal testo visibile non rispetterebbe WCAG 2.5.3 (Label in Name).
     </li>
     <li>Il menu conserva la gestione da tastiera del Select MUI-Italia.</li>
   </ul>

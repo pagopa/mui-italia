@@ -1,9 +1,8 @@
 'use client';
 
-import { Box, type SxProps, type Theme, Typography, Stack } from '@mui/material';
+import { Box, type SxProps, type Theme, Typography } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
 import { forwardRef, useId } from 'react';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/system';
 
 import { MISelect, type MISelectProps } from '../MISelect';
 
@@ -12,13 +11,16 @@ export type MIPaginationSelectProps = Pick<
   'options' | 'value' | 'onChange' | 'inputProps'
 > & {
   /**
-   * Represent the label for the pagination select component.
+   * Visible text next to the select, which is also its accessible name. Translate it in the
+   * product (e.g. "Righe per pagina"). Default: "Rows per page".
    */
   label?: string;
-  locale?: 'it' | 'en';
   id?: string;
   'data-testid'?: string;
 };
+
+const DEFAULT_LABEL = 'Rows per page';
+const IGNORED_INPUT_PROPS = ['aria-label', 'aria-labelledby'];
 
 const paginationSelectSx: SxProps<Theme> = (theme) => ({
   '&.MuiOutlinedInput-root': {
@@ -35,27 +37,30 @@ const paginationSelectSx: SxProps<Theme> = (theme) => ({
 });
 
 const MIPaginationSelect = forwardRef<HTMLDivElement, MIPaginationSelectProps>(
-  (
-    { label, locale = 'it', options, value, onChange, inputProps, id, 'data-testid': dataTestId },
-    ref
-  ) => {
-    const generatedId = useId();
-    const labelId = `${generatedId}-label`;
-    const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-    const resolvedLabel = label || (locale === 'it' ? 'Elementi per pagina' : 'Rows perpage');
-    const hasInputAriaLabel =
-      inputProps?.['aria-label'] !== undefined && inputProps['aria-label'] !== '';
-    const resolvedInputProps =
-      isMobile && !hasInputAriaLabel ? { ...inputProps, 'aria-label': resolvedLabel } : inputProps;
+  ({ label, options, value, onChange, inputProps, id, 'data-testid': dataTestId }, ref) => {
+    const labelId = `${useId()}-label`;
+    const resolvedLabel = label || DEFAULT_LABEL;
+    // The name always comes from the text: aria-labelledby would win over an aria-label anyway,
+    // and a different hidden name would break WCAG 2.5.3 (Label in Name)
+    const resolvedInputProps = Object.fromEntries(
+      Object.entries(inputProps ?? {}).filter(([key]) => !IGNORED_INPUT_PROPS.includes(key))
+    );
 
     return (
-      <Stack direction="row" alignItems="center" spacing={0.75} data-testid={dataTestId}>
-        {!isMobile && (
-          <Typography component="span" id={labelId} variant="caption">
-            {resolvedLabel}
-          </Typography>
-        )}
+      <Box
+        data-testid={dataTestId}
+        sx={{ alignItems: 'center', display: 'flex', gap: 0.75, position: 'relative' }}
+      >
+        {/* Below the sm breakpoint the text is hidden with CSS, as in the Figma, but stays the
+            name of the select. CSS instead of useMediaQuery: no layout change after hydration */}
+        <Typography
+          component="span"
+          id={labelId}
+          variant="caption"
+          sx={(theme) => ({ [theme.breakpoints.down('sm')]: visuallyHidden })}
+        >
+          {resolvedLabel}
+        </Typography>
         {/* Compact select, about 96px as in the Figma .RowsPerPage component */}
         <Box sx={{ width: (theme) => theme.spacing(12), flex: '0 0 auto' }}>
           <MISelect
@@ -68,11 +73,11 @@ const MIPaginationSelect = forwardRef<HTMLDivElement, MIPaginationSelectProps>(
             inputProps={resolvedInputProps}
             label={null}
             multiple={false}
-            labelId={hasInputAriaLabel || isMobile ? undefined : labelId}
+            labelId={labelId}
             sx={paginationSelectSx}
           />
         </Box>
-      </Stack>
+      </Box>
     );
   }
 );
