@@ -1,8 +1,16 @@
 import { fireEvent, render, screen, within } from '../../../test-utils';
 import { MISelect } from '../../MISelect';
 import { MISingleDropdownItem } from '..';
+import * as components from '../..';
+import * as library from '../../..';
 
 describe('MISingleDropdownItem', () => {
+  it('is part of the public API, unlike the internal MIPaginationSelect', () => {
+    expect(components.MISingleDropdownItem).toBe(MISingleDropdownItem);
+    expect(library.MISingleDropdownItem).toBe(MISingleDropdownItem);
+    expect('MIPaginationSelect' in library).toBe(false);
+  });
+
   it('works as a direct MISelect option and renders optional content slots', () => {
     const onChange = vi.fn();
 
