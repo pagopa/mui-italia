@@ -81,7 +81,9 @@ describe('MISelect', () => {
       <MISelect label="Select" options={options} value="1" onChange={vi.fn()} />
     );
 
-    expect(container.querySelector('.MuiOutlinedInput-notchedOutline > legend > span')).toBeTruthy();
+    expect(
+      container.querySelector('.MuiOutlinedInput-notchedOutline > legend > span')
+    ).toBeTruthy();
     const emotionStyles = Array.from(document.head.querySelectorAll('style[data-emotion]'))
       .map((style) => style.textContent)
       .join('');

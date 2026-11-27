@@ -5,13 +5,7 @@ import {
   AccountBalance as AccountBalanceIcon,
   LocationOn as LocationOnIcon,
 } from '@mui/icons-material';
-import {
-  Box,
-  InputAdornment,
-  MenuItem,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { Box, InputAdornment, MenuItem, Stack, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 import { MICheckbox } from '@components/MICheckbox';
@@ -231,29 +225,29 @@ const meta: Meta<MISelectStoryArgs> = {
         : single;
 
     return (
-        <MISelect
-          fullWidth
-          options={BASIC_OPTIONS}
-          label={labelText}
-          multiple={multiple}
-          disabled={disabled}
-          error={error}
-          required={required}
-          name={name}
-          open={isOpen}
-          onOpen={() => setIsOpen(true)}
-          onClose={() => setIsOpen(false)}
-          value={value}
-          onChange={(event) => {
-            if (multiple) {
-              const next = event.target.value;
-              setMultipleValues(Array.isArray(next) ? next : [next]);
-              return;
-            }
-            setSingle(event.target.value as string);
-          }}
-          helperText={helperText}
-        />
+      <MISelect
+        fullWidth
+        options={BASIC_OPTIONS}
+        label={labelText}
+        multiple={multiple}
+        disabled={disabled}
+        error={error}
+        required={required}
+        name={name}
+        open={isOpen}
+        onOpen={() => setIsOpen(true)}
+        onClose={() => setIsOpen(false)}
+        value={value}
+        onChange={(event) => {
+          if (multiple) {
+            const next = event.target.value;
+            setMultipleValues(Array.isArray(next) ? next : [next]);
+            return;
+          }
+          setSingle(event.target.value as string);
+        }}
+        helperText={helperText}
+      />
     );
   },
 };
@@ -344,7 +338,6 @@ export const SingleAndMultiple: Story = {
   },
 };
 
-
 export const CustomOptions: Story = {
   parameters: {
     controls: { disable: true },
@@ -393,89 +386,85 @@ export const WithSingleDropdownItems: Story = {
       'uo-aoo',
     ]);
 
-    
     return (
-        <MISelect
-          label="Cerca per erogatore"
-          multiple
-          options={ORGANIZATION_OPTIONS}
-          value={selectedValues}
-          onChange={(event) => {
-            const nextValue = event.target.value;
-            setSelectedValues(
-              Array.isArray(nextValue) ? nextValue.map(String) : [String(nextValue)]
-            );
-          }}
-          renderValue={() => (
-            <MIChip label={selectedValues.length} onDelete={() => setSelectedValues([])} />
-          )}
-          renderOptions={(option) => {
-            const organization = ORGANIZATION_OPTIONS.find((item) => item.value === option.value);
-            const isSelected = selectedValues.includes(String(option.value));
-            
+      <MISelect
+        label="Cerca per erogatore"
+        multiple
+        options={ORGANIZATION_OPTIONS}
+        value={selectedValues}
+        onChange={(event) => {
+          const nextValue = event.target.value;
+          setSelectedValues(Array.isArray(nextValue) ? nextValue.map(String) : [String(nextValue)]);
+        }}
+        renderValue={() => (
+          <MIChip label={selectedValues.length} onDelete={() => setSelectedValues([])} />
+        )}
+        renderOptions={(option) => {
+          const organization = ORGANIZATION_OPTIONS.find((item) => item.value === option.value);
+          const isSelected = selectedValues.includes(String(option.value));
 
-            return (
-              <MISingleDropdownItem
-                value={option.value}
-                centralSlot={
-                  <>
-                    <Typography
-                      component="span"
-                      variant='subtitle1'
-                      sx={(theme) => ({
-                        fontSize: theme.typography.pxToRem(14),
-                        lineHeight: theme.typography.pxToRem(24),
-                      })}
-                    >
-                      {organization?.label}
-                    </Typography>
-                    {organization?.description && (
-                      <Typography
-                        component="span"
-                        variant="subtitle2"
-                        sx={(theme) => ({
-                          color: theme.palette.text.secondary,
-                          fontSize: theme.typography.pxToRem(14),
-                          lineHeight: theme.typography.pxToRem(20),
-                        })}
-                      >
-                        {organization.description}
-                      </Typography>
-                    )}
-                  </>
-                }
-                leftSlot={
-                  <Box
+          return (
+            <MISingleDropdownItem
+              value={option.value}
+              centralSlot={
+                <>
+                  <Typography
                     component="span"
+                    variant="subtitle1"
                     sx={(theme) => ({
-                      alignItems: 'center',
-                      backgroundColor: theme.colors.neutral.grey[50],
-                      borderRadius: 1,
-                      color: theme.colors.neutral.grey[300],
-                      display: 'inline-flex',
-                      height: 32,
-                      justifyContent: 'center',
-                      width: 32,
+                      fontSize: theme.typography.pxToRem(14),
+                      lineHeight: theme.typography.pxToRem(24),
                     })}
                   >
-                    <AccountBalanceIcon fontSize="small" />
-                  </Box>
-                }
-                rightSlot={
-                  isSelected ? undefined : (
-                    <MICheckbox
-                      checked={false}
-                      disableRipple
-                      inputProps={{ 'aria-hidden': true }}
-                      tabIndex={-1}
-                      sx={{ p: 0, pointerEvents: 'none' }}
-                    />
-                  )
-                }
-              />
-            );
-          }}
-        />
+                    {organization?.label}
+                  </Typography>
+                  {organization?.description && (
+                    <Typography
+                      component="span"
+                      variant="subtitle2"
+                      sx={(theme) => ({
+                        color: theme.palette.text.secondary,
+                        fontSize: theme.typography.pxToRem(14),
+                        lineHeight: theme.typography.pxToRem(20),
+                      })}
+                    >
+                      {organization.description}
+                    </Typography>
+                  )}
+                </>
+              }
+              leftSlot={
+                <Box
+                  component="span"
+                  sx={(theme) => ({
+                    alignItems: 'center',
+                    backgroundColor: theme.colors.neutral.grey[50],
+                    borderRadius: 1,
+                    color: theme.colors.neutral.grey[300],
+                    display: 'inline-flex',
+                    height: 32,
+                    justifyContent: 'center',
+                    width: 32,
+                  })}
+                >
+                  <AccountBalanceIcon fontSize="small" />
+                </Box>
+              }
+              rightSlot={
+                isSelected ? undefined : (
+                  <MICheckbox
+                    checked={false}
+                    disableRipple
+                    inputProps={{ 'aria-hidden': true }}
+                    tabIndex={-1}
+                    sx={{ p: 0, pointerEvents: 'none' }}
+                  />
+                )
+              }
+            />
+          );
+        }}
+      />
     );
   },
 };
@@ -507,5 +496,3 @@ export const WithDecorativeIcon: Story = {
     </Stack>
   ),
 };
-
-

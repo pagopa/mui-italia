@@ -10,7 +10,6 @@ export type MISelectItemProps = Omit<MenuItemProps, 'children'> & {
 };
 
 const StyledMenuItem = styled(MuiMenuItem)(({ theme }) => ({
-  
   alignItems: 'center',
   columnGap: theme.spacing(1),
   minHeight: 'auto',

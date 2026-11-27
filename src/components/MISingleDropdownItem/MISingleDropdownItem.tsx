@@ -3,12 +3,7 @@
 import type { SxProps, Theme } from '@mui/material/styles';
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { MICheckbox } from '../MICheckbox';
-import {
-  CentralSlot,
-  LeftSlot,
-  RightSlot,
-  Root,
-} from './styles';
+import { CentralSlot, LeftSlot, RightSlot, Root } from './styles';
 
 export type MISingleDropdownItemProps = Omit<HTMLAttributes<HTMLLIElement>, 'children'> & {
   value: string | number;

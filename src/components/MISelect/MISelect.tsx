@@ -205,13 +205,12 @@ const MISelect = forwardRef<HTMLDivElement, MISelectProps>((props, ref) => {
           )
         )}
       </StyledSelect>
-      {hasHelperText && (
-        props.error ? (
+      {hasHelperText &&
+        (props.error ? (
           <MIHelperTextError id={helperTextId}>{helperText}</MIHelperTextError>
         ) : (
           <MIFormHelperText id={helperTextId}>{helperText}</MIFormHelperText>
-        )
-      )}
+        ))}
     </MIFormControl>
   );
 });

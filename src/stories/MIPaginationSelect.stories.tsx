@@ -62,4 +62,3 @@ export default meta;
 type Story = StoryObj<StoryArgs>;
 
 export const Playground: Story = {};
-
