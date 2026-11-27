@@ -657,6 +657,46 @@ describe('MISelect', () => {
     ).toHaveAttribute('aria-hidden', 'true');
   });
 
+  it('is 48px high, as in the Figma Select component', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<MISelect ref={ref} label="Select" options={options} value="1" onChange={vi.fn()} />);
+
+    expect(ref.current).toHaveStyle({ minHeight: '48px', padding: '11px 12px' });
+  });
+
+  it('colors only the border and the message in error, as in the Figma', () => {
+    const { container } = render(
+      <MISelect
+        label="Select"
+        options={options}
+        error
+        value="1"
+        onChange={vi.fn()}
+        helperText="Selection unavailable"
+      />
+    );
+
+    expect(screen.getByText('Select', { selector: 'label' })).toHaveStyle({ color: '#555C70' });
+    expect(container.querySelector('.MuiSelect-select')).toHaveStyle({ color: '#0E0F13' });
+    expect(screen.getByText('Selection unavailable').closest('p')).toHaveStyle({
+      color: '#D13333',
+    });
+  });
+
+  it('shows a dark arrow, primary when the field is open, focused or in error', () => {
+    // jsdom doesn't resolve these selectors against MUI's own icon color: check the rules
+    render(<MISelect label="Select" options={options} value="1" onChange={vi.fn()} />);
+    const emotionStyles = Array.from(document.head.querySelectorAll('style[data-emotion]'))
+      .map((style) => style.textContent)
+      .join('')
+      .replace(/\s+/g, '');
+
+    expect(emotionStyles).toMatch(/\.MuiSelect-icon\{color:#0E0F13;?\}/);
+    expect(emotionStyles).toMatch(
+      /&?\.Mui-focused\.MuiSelect-icon,[^{]*\.MuiSelect-iconOpen,[^{]*\.Mui-error\.MuiSelect-icon\{color:#0B3EE3;?\}/
+    );
+  });
+
   it('forwards the name and required props to the native input', () => {
     const { container } = render(
       <MISelect

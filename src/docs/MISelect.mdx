@@ -274,4 +274,16 @@ const options: Array<MISelectOption> = [
 >
   Le icone restano configurabili nei dati tramite startIcon. renderOptions controlla l aspetto delle
   opzioni nel menu, mentre renderValue controlla il contenuto del campo selezionato.
+  <ul>
+    <li>Il campo è alto 48px, come nel componente Select del Figma.</li>
+    <li>
+      La freccia ha il colore del testo; diventa blu (primary) quando il campo è aperto, ha il focus
+      o è in errore.
+    </li>
+    <li>
+      In errore diventano rossi solo il bordo e il messaggio: l'etichetta e il valore mantengono i
+      loro colori. L'errore resta riconoscibile non solo dal colore, grazie al messaggio con
+      l'icona.
+    </li>
+  </ul>
 </Section>

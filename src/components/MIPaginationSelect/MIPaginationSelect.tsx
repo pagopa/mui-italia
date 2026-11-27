@@ -26,7 +26,7 @@ const paginationSelectSx: SxProps<Theme> = (theme) => ({
     backgroundColor: theme.palette.background.paper,
   },
   '&.MuiOutlinedInput-root .MuiSelect-select.MuiSelect-outlined': {
-    padding: theme.spacing(1.5, 5.5, 1.5, 1.5),
+    padding: theme.spacing(1.375, 5.5, 1.375, 1.5),
   },
   '& .MuiSelect-icon': {
     right: theme.spacing(1),
