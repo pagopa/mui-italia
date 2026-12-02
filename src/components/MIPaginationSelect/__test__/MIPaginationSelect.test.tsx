@@ -1,6 +1,6 @@
 import { createRef, useState } from 'react';
 
-import { fireEvent, render, screen } from '../../../test-utils';
+import { createMatchMedia, fireEvent, render, screen } from '../../../test-utils';
 import { MIPaginationSelect } from '../index';
 
 const options = [
@@ -10,25 +10,59 @@ const options = [
 ];
 
 describe('MIPaginationSelect', () => {
-  it('defaults to Italian and updates the label and accessible name when locale changes', () => {
+  it('defaults to the English "Rows per page" and takes a translated label', () => {
     const { rerender } = render(<MIPaginationSelect options={options} value={20} />);
-    expect(screen.getByText('Elementi per pagina')).toBeVisible();
-    expect(screen.getByRole('combobox', { name: 'Elementi per pagina' })).toHaveTextContent('20');
+    expect(screen.getByText('Rows per page')).toBeVisible();
+    expect(screen.getByRole('combobox', { name: 'Rows per page' })).toHaveTextContent('20');
 
-    rerender(<MIPaginationSelect locale="en" options={options} value={20} />);
-    expect(screen.getByText('Rows perpage')).toBeVisible();
-    expect(screen.getByRole('combobox', { name: 'Rows perpage' })).toHaveTextContent('20');
-    expect(screen.queryByText('Elementi per pagina')).not.toBeInTheDocument();
+    rerender(<MIPaginationSelect label="Righe per pagina" options={options} value={20} />);
+    expect(screen.getByRole('combobox', { name: 'Righe per pagina' })).toHaveTextContent('20');
+    expect(screen.queryByText('Rows per page')).not.toBeInTheDocument();
   });
 
-  it('uses the localized default instead of an empty label', () => {
-    render(<MIPaginationSelect locale="en" label="" options={options} value={10} />);
-    expect(screen.getByRole('combobox', { name: 'Rows perpage' })).toHaveTextContent('10');
+  it('uses the default label instead of an empty one', () => {
+    render(<MIPaginationSelect label="" options={options} value={10} />);
+    expect(screen.getByRole('combobox', { name: 'Rows per page' })).toHaveTextContent('10');
+  });
+
+  it('takes its name only from the text, ignoring aria-label and aria-labelledby in inputProps', () => {
+    render(
+      <MIPaginationSelect
+        label="Righe per pagina"
+        options={options}
+        value={10}
+        inputProps={{
+          'aria-label': 'Seleziona il numero di righe',
+          'aria-labelledby': 'elsewhere',
+          'data-custom': 'kept',
+        }}
+      />
+    );
+
+    const select = screen.getByRole('combobox', { name: 'Righe per pagina' });
+    expect(select).not.toHaveAttribute('aria-label');
+    expect(select).toHaveAttribute('aria-labelledby', screen.getByText('Righe per pagina').id);
+    expect(document.querySelector('[data-custom="kept"]')).toBeInTheDocument();
+  });
+
+  it('keeps the text in the DOM below the sm breakpoint, hidden only visually', () => {
+    window.matchMedia = createMatchMedia(400);
+    render(<MIPaginationSelect label="Righe per pagina" options={options} value={10} />);
+
+    expect(screen.getByRole('combobox', { name: 'Righe per pagina' })).toBeInTheDocument();
+    const emotionStyles = Array.from(document.head.querySelectorAll('style[data-emotion]'))
+      .map((style) => style.textContent)
+      .join('')
+      .replace(/\s+/g, '');
+    expect(emotionStyles).toMatch(
+      /@media\(max-width:639\.95px\)\{[^}]*clip:rect\(0000\);[^}]*position:absolute/
+    );
+    Reflect.deleteProperty(window, 'matchMedia');
   });
 
   it('associates the visible label without rendering a floating label or outline notch', () => {
     const { container } = render(
-      <MIPaginationSelect locale="en" label="Risultati per pagina" options={options} value={20} />
+      <MIPaginationSelect label="Risultati per pagina" options={options} value={20} />
     );
 
     const select = screen.getByRole('combobox', { name: 'Risultati per pagina' });
@@ -37,6 +71,14 @@ describe('MIPaginationSelect', () => {
     expect(select).toHaveAttribute('aria-labelledby', expect.stringContaining(label.id));
     expect(container.querySelector('.MuiInputLabel-root')).not.toBeInTheDocument();
     expect(container.querySelector('legend')).not.toHaveTextContent('Risultati per pagina');
+  });
+
+  it('renders a compact select, about 96px wide as in the Figma', () => {
+    render(<MIPaginationSelect options={options} value={20} />);
+
+    const formControl = screen.getByRole('combobox').closest('.MuiFormControl-root');
+    expect(formControl).toHaveStyle({ width: '100%' });
+    expect(formControl?.parentElement).toHaveStyle({ width: '96px' });
   });
 
   it('updates the controlled value from the keyboard and skips disabled options', () => {

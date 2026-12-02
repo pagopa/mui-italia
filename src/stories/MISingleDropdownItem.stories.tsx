@@ -3,7 +3,8 @@ import {
   LocationOn as LocationOnIcon,
   MyLocation as MyLocationIcon,
 } from '@mui/icons-material';
-import { Box, Typography } from '@mui/material';
+import { Box, type Theme, Typography } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
 import { MIChip } from '@components/MIChip';
 import {
   MISingleDropdownItem,
@@ -12,22 +13,47 @@ import {
 import { breakpointsChromaticValues } from '@theme';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
-import { Stack } from '@mui/system';
 
 const componentMaxWidth = 400;
 
 type LeftContent = 'location' | 'institution' | 'none';
 
-type MISingleDropdownItemStoryArgs = Omit<
-  MISingleDropdownItemProps,
-  'centralSlot' | 'leftSlot' | 'rightSlot' | 'sx'
-> & {
+type MISingleDropdownItemStoryArgs = MISingleDropdownItemProps & {
   label: string;
   description: string;
   leftContent: LeftContent;
   showDescription: boolean;
   showChip: boolean;
 };
+
+// The component is an option: outside MISelect it goes in a listbox, with role="option" and
+// aria-selected, as MISelect does (a menuitem outside a menu fails axe aria-required-parent)
+const Listbox = ({ children, multiple = false }: { children: ReactNode; multiple?: boolean }) => (
+  <Box
+    component="ul"
+    role="listbox"
+    aria-label="Enti disponibili"
+    aria-multiselectable={multiple || undefined}
+    sx={{ listStyle: 'none', m: 0, p: 0, width: 272 }}
+  >
+    {children}
+  </Box>
+);
+
+// A full stop read only by screen readers: a pause between the texts of an option
+const Pause = () => (
+  <Box component="span" sx={visuallyHidden}>
+    .{' '}
+  </Box>
+);
+
+const descriptionSx = (theme: Theme) => ({
+  color: theme.palette.text.secondary,
+  fontSize: theme.typography.pxToRem(14),
+  fontWeight: theme.typography.fontWeightRegular,
+  lineHeight: theme.typography.pxToRem(20),
+  overflowWrap: 'anywhere' as const,
+});
 
 const createCentralContent = (
   label: string,
@@ -37,18 +63,12 @@ const createCentralContent = (
   <>
     {label}
     {showDescription && description.length > 0 && (
-      <Typography
-        component="span"
-        sx={(theme) => ({
-          color: theme.palette.text.secondary,
-          fontSize: theme.typography.pxToRem(14),
-          fontWeight: theme.typography.fontWeightRegular,
-          lineHeight: theme.typography.pxToRem(20),
-          overflowWrap: 'anywhere',
-        })}
-      >
-        {description}
-      </Typography>
+      <>
+        <Pause />
+        <Typography component="span" sx={descriptionSx}>
+          {description}
+        </Typography>
+      </>
     )}
   </>
 );
@@ -88,12 +108,21 @@ const createLeftContent = (leftContent: LeftContent): ReactNode => {
   return undefined;
 };
 
+// The slots are <span>: chips render as <span> too, and a pause separates them from the text
+const warningChip = (
+  <>
+    <Pause />
+    <MIChip label="Da verificare" color="warning" component="span" />
+  </>
+);
+
 const meta: Meta<MISingleDropdownItemStoryArgs> = {
   title: 'Components/MISingleDropdownItem',
   component: MISingleDropdownItem,
   tags: ['!dev'],
   args: {
     value: 'roma',
+    centralSlot: null,
     label: 'Comune di Roma',
     description: 'Amministrazione comunale',
     leftContent: 'location',
@@ -180,16 +209,18 @@ const meta: Meta<MISingleDropdownItemStoryArgs> = {
     selected,
     disabled,
   }) => (
-    <Box sx={{ width: 272 }}>
+    <Listbox>
       <MISingleDropdownItem
         value={value}
+        role="option"
+        aria-selected={Boolean(selected)}
         centralSlot={createCentralContent(label, description, showDescription)}
         leftSlot={createLeftContent(leftContent)}
-        rightSlot={showChip ? <MIChip label="Warning" color="warning" /> : undefined}
+        rightSlot={showChip ? warningChip : undefined}
         selected={selected}
         disabled={disabled}
       />
-    </Box>
+    </Listbox>
   ),
 };
 
@@ -204,25 +235,21 @@ export const Default: Story = {
     controls: { disable: true },
   },
   render: () => (
-    <Box sx={{ width: '17rem' }}>
+    <Listbox>
       <MISingleDropdownItem
         value="roma"
+        role="option"
+        aria-selected={false}
         centralSlot={
-          <Stack flexDirection="column">
+          <>
             <Typography component="span" variant="subtitle1">
               Comune di Roma
             </Typography>
-            <Typography
-              component="span"
-              sx={(theme) => ({
-                color: theme.palette.text.secondary,
-                fontSize: theme.typography.pxToRem(14),
-                lineHeight: theme.typography.pxToRem(20),
-              })}
-            >
+            <Pause />
+            <Typography component="span" sx={descriptionSx}>
               Amministrazione comunale
             </Typography>
-          </Stack>
+          </>
         }
         leftSlot={
           <LocationOnIcon
@@ -233,9 +260,9 @@ export const Default: Story = {
             })}
           />
         }
-        rightSlot={<MIChip label="Warning" color="warning" />}
+        rightSlot={warningChip}
       />
-    </Box>
+    </Listbox>
   ),
 };
 
@@ -244,14 +271,16 @@ export const Product: Story = {
     controls: { disable: true },
   },
   render: () => (
-    <Box sx={{ width: 272 }}>
+    <Listbox>
       <MISingleDropdownItem
         value="pagopa"
+        role="option"
+        aria-selected={false}
         centralSlot={createCentralContent('PagoPA', 'Servizi di pagamento', true)}
         leftSlot={createLeftContent('institution')}
-        rightSlot={<MIChip label="Warning" color="warning" />}
+        rightSlot={warningChip}
       />
-    </Box>
+    </Listbox>
   ),
 };
 
@@ -260,9 +289,11 @@ export const CallToActionAppearance: Story = {
     controls: { disable: true },
   },
   render: () => (
-    <Box sx={{ width: 272 }}>
+    <Listbox>
       <MISingleDropdownItem
         value="location"
+        role="option"
+        aria-selected={false}
         centralSlot={
           <Typography
             component="span"
@@ -278,6 +309,7 @@ export const CallToActionAppearance: Story = {
         }
         rightSlot={
           <MyLocationIcon
+            aria-hidden="true"
             sx={(theme) => ({
               color: theme.colors.blue[500],
               fontSize: 24,
@@ -285,7 +317,7 @@ export const CallToActionAppearance: Story = {
           />
         }
       />
-    </Box>
+    </Listbox>
   ),
 };
 
@@ -294,38 +326,32 @@ export const Selected: Story = {
     controls: { disable: true },
   },
   render: () => (
-    <Box
-      component="ul"
-      role="listbox"
-      aria-label="Enti disponibili"
-      aria-multiselectable="true"
-      sx={{ listStyle: 'none', m: 0, p: 0, width: 272 }}
-    >
+    <Listbox multiple>
       <MISingleDropdownItem
         value="roma"
         role="option"
-        aria-selected="true"
+        aria-selected
         centralSlot={
-          <Stack>
+          <>
             Comune di Roma
-            <Typography
-              component="span"
-              sx={(theme) => ({
-                color: theme.palette.text.secondary,
-                fontSize: theme.typography.pxToRem(14),
-                lineHeight: theme.typography.pxToRem(20),
-              })}
-            >
+            <Pause />
+            <Typography component="span" sx={descriptionSx}>
               Amministrazione comunale
             </Typography>
-            <MIChip label="Warning" color="warning" />
-          </Stack>
+            <Pause />
+            <MIChip
+              label="Da verificare"
+              color="warning"
+              component="span"
+              sx={{ alignSelf: 'flex-start' }}
+            />
+          </>
         }
         leftSlot={createLeftContent('location')}
         selected
         sx={{ alignItems: 'flex-start' }}
       />
-    </Box>
+    </Listbox>
   ),
 };
 
@@ -334,37 +360,31 @@ export const SecondLevel: Story = {
     controls: { disable: true },
   },
   render: () => (
-    <Box
-      component="ul"
-      role="listbox"
-      aria-label="Enti disponibili"
-      aria-multiselectable="true"
-      sx={{ listStyle: 'none', m: 0, p: 0, width: 272 }}
-    >
+    <Listbox multiple>
       <MISingleDropdownItem
         value="services"
         role="option"
-        aria-selected="true"
+        aria-selected
         centralSlot={
           <>
             Servizi digitali
-            <Typography
-              component="span"
-              sx={(theme) => ({
-                color: theme.palette.text.secondary,
-                fontSize: theme.typography.pxToRem(14),
-                lineHeight: theme.typography.pxToRem(20),
-              })}
-            >
+            <Pause />
+            <Typography component="span" sx={descriptionSx}>
               Servizi per il cittadino
             </Typography>
-            <MIChip label="Warning" color="warning" />
+            <Pause />
+            <MIChip
+              label="Da verificare"
+              color="warning"
+              component="span"
+              sx={{ alignSelf: 'flex-start' }}
+            />
           </>
         }
         selected
         sx={{ alignItems: 'flex-start', paddingLeft: 6 }}
       />
-    </Box>
+    </Listbox>
   ),
 };
 
@@ -373,9 +393,14 @@ export const Minimal: Story = {
     controls: { disable: true },
   },
   render: () => (
-    <Box sx={{ width: 272 }}>
-      <MISingleDropdownItem value="roma" centralSlot="Comune di Roma" />
-    </Box>
+    <Listbox>
+      <MISingleDropdownItem
+        value="roma"
+        role="option"
+        aria-selected={false}
+        centralSlot="Comune di Roma"
+      />
+    </Listbox>
   ),
 };
 
@@ -384,14 +409,16 @@ export const Disabled: Story = {
     controls: { disable: true },
   },
   render: () => (
-    <Box sx={{ width: 272 }}>
+    <Listbox>
       <MISingleDropdownItem
         value="roma"
+        role="option"
+        aria-selected={false}
         centralSlot={createCentralContent('Comune di Roma', 'Amministrazione comunale', true)}
         leftSlot={createLeftContent('location')}
-        rightSlot={<MIChip label="Warning" color="warning" />}
+        rightSlot={warningChip}
         disabled
       />
-    </Box>
+    </Listbox>
   ),
 };

@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { useId, useState } from 'react';
+import { useState } from 'react';
 
 import { Search as SearchIcon } from '@mui/icons-material';
 import {
@@ -7,9 +7,7 @@ import {
   Checkbox,
   FormControlLabel,
   InputAdornment,
-  InputLabel,
   Link,
-  MenuItem,
   Radio,
   RadioGroup,
   Stack,
@@ -22,7 +20,6 @@ import { breakpointsChromaticValues } from '@theme';
 import { MIAlert } from '@components/MIAlert';
 import { MIButton } from '@components/MIButton';
 import { MIDrawer } from '@components/MIDrawer';
-import { MIFormControl } from '@components/MIForm';
 import { MISelect } from '@components/MISelect';
 import { MITextField } from '@components/MITextField';
 import { IllusMIFlag } from '@illustrations/MIFlag';
@@ -201,7 +198,6 @@ const SearchContent = () => {
 };
 
 const FiltersContent = () => {
-  const statusLabelId = useId();
   const [status, setStatus] = useState('all');
 
   return (
@@ -219,20 +215,18 @@ const FiltersContent = () => {
       />
       <MITextField label="Dal" type="date" fullWidth InputLabelProps={{ shrink: true }} />
       <MITextField label="Al" type="date" fullWidth InputLabelProps={{ shrink: true }} />
-      <MIFormControl fullWidth>
-        <InputLabel id={statusLabelId}>Stato</InputLabel>
-        <MISelect
-          labelId={statusLabelId}
-          label="Stato"
-          value={status}
-          onChange={(event) => setStatus(event.target.value as string)}
-        >
-          <MenuItem value="all">Tutti gli stati</MenuItem>
-          <MenuItem value="delivered">Consegnata</MenuItem>
-          <MenuItem value="read">Letta</MenuItem>
-          <MenuItem value="cancelled">Annullata</MenuItem>
-        </MISelect>
-      </MIFormControl>
+      <MISelect
+        fullWidth
+        label="Stato"
+        value={status}
+        onChange={(event) => setStatus(event.target.value as string)}
+        options={[
+          { value: 'all', label: 'Tutti gli stati' },
+          { value: 'delivered', label: 'Consegnata' },
+          { value: 'read', label: 'Letta' },
+          { value: 'cancelled', label: 'Annullata' },
+        ]}
+      />
     </Stack>
   );
 };
