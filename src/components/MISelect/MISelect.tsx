@@ -98,7 +98,9 @@ const renderSelectedChips = (
         return (
           <MIChip
             key={`${String(value)}-${index}`}
-            label={option.label}
+            // An option without a label (e.g. content given only through renderOptions) still
+            // shows its value, as before
+            label={option.label ?? String(value)}
             disabled={disabled}
             aria-label={getChipDeleteAriaLabel?.(option)}
             onMouseDown={(event) => event.stopPropagation()}

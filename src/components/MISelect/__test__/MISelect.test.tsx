@@ -338,6 +338,29 @@ describe('MISelect', () => {
     expect(combobox).toHaveTextContent('option-2');
   });
 
+  it('shows the value in the chip when the selected option has no label', () => {
+    const getChipDeleteAriaLabel = vi.fn((option: MISelectOption) => `Remove ${option.value}`);
+    render(
+      <MISelect
+        label="Select"
+        options={[
+          { value: 'empty', label: undefined },
+          { value: 'null', label: null },
+        ]}
+        multiple
+        value={['empty', 'null']}
+        onChange={vi.fn()}
+        getChipDeleteAriaLabel={getChipDeleteAriaLabel}
+      />
+    );
+
+    const combobox = screen.getByRole('combobox');
+    expect(within(combobox).getByText('empty')).toBeInTheDocument();
+    expect(within(combobox).getByText('null')).toBeInTheDocument();
+    // The callback still receives the whole option
+    expect(getChipDeleteAriaLabel).toHaveBeenCalledWith({ value: 'empty', label: undefined });
+  });
+
   it('passes the whole option to getChipDeleteAriaLabel, so markup labels get a text name', () => {
     const organizations = [
       { id: 'milano', name: 'Comune di Milano' },

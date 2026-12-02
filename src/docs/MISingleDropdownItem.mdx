@@ -115,6 +115,12 @@ import * as MISingleDropdownItemStories from '../stories/MISingleDropdownItem.st
 >
   <ul>
     <li>
+      <strong>Migrazione dalle 2.9.0-RC:</strong> l’elemento non ha più una larghezza fissa di
+      272px. Dentro MISelect è largo quanto il menu, che è largo almeno quanto il campo; usato da
+      solo, prende la larghezza del suo contenitore. Per una larghezza precisa, imposta quella del
+      contenitore.
+    </li>
+    <li>
       Si importa dalla radice del pacchetto:
       <code>
         import {'{'} MISingleDropdownItem {'}'} from '@pagopa/mui-italia';
