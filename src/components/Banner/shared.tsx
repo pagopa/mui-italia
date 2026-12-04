@@ -3,7 +3,14 @@ import { Close as CloseIcon } from '@mui/icons-material';
 import { Box, Button, Chip, IconButton, Typography, styled } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
 import { ButtonNaked } from '@components/ButtonNaked';
-import type { BannerColorStyle, BannerCTA, BannerVariant, CtaKind, ThemeColor } from './model';
+import type {
+  BannerColorStyle,
+  BannerCTA,
+  BannerTitleComponent,
+  BannerVariant,
+  CtaKind,
+  ThemeColor,
+} from './model';
 
 const resolveColor = (theme: Theme, value: ThemeColor) =>
   typeof value === 'function' ? value(theme) : value;
@@ -156,12 +163,14 @@ export function Title({
   variant,
   fontSizeOverride,
   id,
+  titleComponent = 'h6',
 }: Readonly<{
   text: string;
   textAlign: 'left' | 'center';
   variant: BannerVariant;
   fontSizeOverride?: string;
   id?: string;
+  titleComponent?: BannerTitleComponent;
 }>) {
   const defaultFontSize = variant === 'tertiary' ? '16px' : '24px';
   const fontSize = fontSizeOverride ?? defaultFontSize;
@@ -169,7 +178,7 @@ export function Title({
   return (
     <Typography
       id={id}
-      component="h6"
+      component={titleComponent}
       color={(theme) => theme.colors.neutral.black}
       sx={{
         fontWeight: 700,

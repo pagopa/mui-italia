@@ -1,4 +1,5 @@
 import { Box, Stack } from '@mui/material';
+import type { BannerTitleComponent } from '../model';
 import { BannerCTAWithId, BannerModel, ViewState } from '../model';
 import { Cta, Message, Title, CloseButton } from '../shared';
 
@@ -6,6 +7,7 @@ export function Tertiary({
   model,
   view,
   title,
+  titleComponent,
   message,
   cta,
   onClose,
@@ -15,6 +17,7 @@ export function Tertiary({
   model: BannerModel;
   view: ViewState;
   title: string;
+  titleComponent?: BannerTitleComponent;
   message?: string;
   cta?: BannerCTAWithId;
   onClose?: () => void;
@@ -51,7 +54,13 @@ export function Tertiary({
           gap={1}
           alignItems={isHorizontal ? 'flex-start' : 'center'}
         >
-          <Title id={titleId} text={title} textAlign={model.textAlign} variant={view.variant} />
+          <Title
+            id={titleId}
+            text={title}
+            titleComponent={titleComponent}
+            textAlign={model.textAlign}
+            variant={view.variant}
+          />
           {message && <Message text={message} textAlign={model.textAlign} variant={view.variant} />}
 
           {showCta && (

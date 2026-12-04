@@ -8,6 +8,12 @@ import { LogoIOApp } from '@assets/LogoIOApp';
 export default {
   title: 'Components/HeaderProduct (WIP)',
   component: HeaderProduct,
+  argTypes: {
+    partyNameComponent: {
+      control: 'select',
+      options: ['h6', 'span'],
+    },
+  },
   decorators: [
     (Story) => (
       <div style={{ padding: 0, backgroundColor: '#F5F5F5' }}>
@@ -198,8 +204,12 @@ export const WithProductSelectionWithChip: StoryFn<typeof HeaderProduct> = () =>
   />
 );
 
-export const WithoutProductSelection: StoryFn<typeof HeaderProduct> = () => (
-  <HeaderProduct productsList={[productsList[0]]} partyList={[partyList[0]]} />
+export const WithoutProductSelection: StoryFn<typeof HeaderProduct> = (args) => (
+  <HeaderProduct
+    productsList={[productsList[0]]}
+    partyList={[partyList[0]]}
+    partyNameComponent={args.partyNameComponent}
+  />
 );
 
 export const WithoutProductSelectionWithChip: StoryFn<typeof HeaderProduct> = () => (
@@ -209,10 +219,11 @@ export const WithoutProductSelectionWithChipAndIcon: StoryFn<typeof HeaderProduc
   <HeaderProduct chipLabel="Beta" productsList={[productsList[2]]} partyList={[partyList[0]]} />
 );
 
-export const WithPartySelection: StoryFn<typeof HeaderProduct> = () => (
+export const WithPartySelection: StoryFn<typeof HeaderProduct> = (args) => (
   <HeaderProduct
     productsList={[productsList[0]]}
     partyList={partyList}
+    partyNameComponent={args.partyNameComponent}
     onSelectedParty={(e) => console.log('Selected Item:', e.name)}
   />
 );
