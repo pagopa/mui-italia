@@ -24,7 +24,7 @@ import {
   useState,
 } from 'react';
 
-import { PartyAccountItem } from '@components/PartyAccountItem';
+import { PartyAccountItem, PartyAccountItemProps } from '@components/PartyAccountItem';
 import { PartyAccountItemButton } from '@components/PartyAccountItemButton';
 import {
   ArrowDropDownRounded as ArrowDropDownRoundedIcon,
@@ -48,6 +48,8 @@ export type PartySwitchProps = {
   parties: Array<PartySwitchItem>;
   /* token: string; */
   onExit?: (party: PartySwitchItem) => void;
+  /* HTML element used for party names in the header and drawer. Defaults to h6. */
+  partyNameComponent?: PartyAccountItemProps['nameComponent'];
   /* The number of characters beyond which the multiLine is applied in component PartyAccountItemButton */
   maxCharactersNumberMultiLineButton?: number;
   /* The number of characters beyond which the multiLine is applied in component PartyAccountItem */
@@ -76,6 +78,7 @@ export const PartySwitch = ({
   parties,
   onExit,
   currentPartyId,
+  partyNameComponent,
   maxCharactersNumberMultiLineItem,
   maxCharactersNumberMultiLineButton,
 }: PartySwitchProps) => {
@@ -155,6 +158,7 @@ export const PartySwitch = ({
       >
         <PartyAccountItem
           partyName={selectedParty.name}
+          nameComponent={partyNameComponent}
           partyRole={selectedParty.productRole}
           image={selectedParty.logoUrl}
           infoContainerSx={mobileHideStyle}
@@ -227,6 +231,7 @@ export const PartySwitch = ({
             <PartyAccountItemButton
               key={e.id}
               partyName={e.name}
+              nameComponent={partyNameComponent}
               partyRole={e.productRole}
               image={e.logoUrl}
               action={() => handlePartySelection(e)}

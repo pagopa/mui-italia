@@ -22,6 +22,13 @@ export default {
   argTypes: {
     productName: { control: 'text' },
     description: { control: 'text' },
+    titleComponent: {
+      name: 'Title tag',
+      description: 'HTML tag used for the title',
+      options: ['h1', 'h2', 'h3'],
+      control: { type: 'select' },
+      table: { defaultValue: { summary: 'h3' } },
+    },
     sx: { table: { disable: true } },
     confirmBtnDisabled: {
       options: [true, false],
