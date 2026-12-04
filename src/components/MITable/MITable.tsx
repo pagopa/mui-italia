@@ -4,6 +4,7 @@ import { useId } from 'react';
 import { ArrowDownward as ArrowDownwardIcon } from '@mui/icons-material';
 import { Box, Table, TableContainer, TableRow, Typography, useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
+import { visuallyHidden } from '@mui/utils';
 import { MIDivider } from '@components/MIDivider';
 import { MIPagination } from '@components/MIPagination';
 
@@ -39,6 +40,7 @@ const MITable = <RowData,>({
   containerProps,
   desktopTableProps,
   mobileTableProps,
+  localeText,
 }: MITableProps<RowData>) => {
   const tableId = useId();
   const theme = useTheme();
@@ -173,7 +175,13 @@ const MITable = <RowData,>({
                     );
                   })}
 
-                  {hasActionColumns && <StyledHeaderCell ownerState={{ minWidth: undefined }} />}
+                  {hasActionColumns && (
+                    <StyledHeaderCell ownerState={{}}>
+                      <Box component="span" sx={visuallyHidden}>
+                        {localeText?.actionsHeader ?? 'Actions'}
+                      </Box>
+                    </StyledHeaderCell>
+                  )}
                 </TableRow>
               </StyledTableHead>
 
