@@ -47,17 +47,21 @@ export const StyledHeaderCell = styled(TableCell, {
 
 /** @internal */
 export const StyledSortLabel = styled(TableSortLabel)(({ theme }) => ({
-  '& .MuiTableSortLabel-icon': {
-    opacity: 1,
+  // MUI hides the arrow at rest, shows it at half opacity on hover and in full on the sorted column.
+  // Keyboard users get the same hint as mouse users.
+  '&.Mui-focusVisible .MuiTableSortLabel-icon': {
+    opacity: 0.5,
   },
   '&.Mui-active .MuiTableSortLabel-icon': {
     color: 'inherit',
+    opacity: 1,
   },
-   '&.Mui-focusVisible': {
-     outline: `2px solid ${theme.palette.primary.main}`,
-     outlineOffset: 2,
-   },
-}));
+  '&.Mui-focusVisible': {
+    outline: `2px solid ${theme.palette.primary.main}`,
+    outlineOffset: 2,
+  },
+  // `styled` drops the `component` prop from the types of MUI's polymorphic components.
+})) as typeof TableSortLabel;
 
 /** @internal */
 export const StyledBody = styled(TableBody)(({ theme }) => ({
