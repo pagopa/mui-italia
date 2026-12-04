@@ -62,14 +62,20 @@ import * as MITableStories from '../stories/MITable.stories';
   description="Le colonne possono essere marcate come ordinabili e ogni riga può esporre azioni custom."
 >
   <SubSection title="Intestazioni ordinabili">
-    Le colonne con sortable attivo mostrano il controllo di ordinamento. La logica di sorting
-    resta responsabilità del consumatore e può essere gestita tramite la prop <code>onSort</code>
-    delle colonne.
+    Le colonne con <code>sortable</code> hanno come intestazione un bottone, che ha come nome il
+    testo dell'intestazione. La logica di sorting resta responsabilità del consumatore e può essere
+    gestita tramite la prop <code>onSort</code> delle colonne.
 
-    Se <code>sortable</code> è <code>true</code>, l’icona di sorting è mostrata in stato attivo.
-    Per annunciare la direzione corrente ai lettori di schermo è necessario valorizzare
-    esplicitamente <code>sortDirection</code> con <code>asc</code> o <code>desc</code> sulla colonna
-    attualmente ordinata.
+    Valorizza <code>sortDirection</code> (<code>asc</code> o <code>desc</code>) solo sulla colonna
+    attualmente ordinata: la sua freccia resta visibile e indica la direzione (in su per
+    l'ordine crescente, in giù per il decrescente), e lo screen reader annuncia la direzione
+    (<code>aria-sort</code>). Sulle altre colonne ordinabili la freccia compare, più chiara, solo
+    al passaggio del mouse o quando l'intestazione riceve il focus da tastiera.
+
+    Nelle 2.9.0-RC la freccia era visibile su tutte le colonne ordinabili e l'intestazione era uno
+    <code>span</code> con <code>role="button"</code>; ora è un <code>button</code>.
+
+    <Canvas of={MITableStories.Sorting} />
 
   </SubSection>
 
