@@ -10,6 +10,8 @@ import { MITable, type MITableColumn } from '@components/MITable';
 
 import { MIChip } from '@components/MIChip';
 
+import { CardsWithSortDrawerExample } from './examples/MITableCardsWithSortDrawer';
+
 type TableRow = {
   id: string;
   category: string;
@@ -204,5 +206,16 @@ export const WithoutPagination: Story = {
   },
   render: () => (
     <MITable columns={[...columns, ...actionColumns]} rows={rows} getRowId={(row) => row.id} />
+  ),
+};
+
+export const CardsWithSortDrawer: Story = {
+  parameters: {
+    controls: {
+      disable: true,
+    },
+  },
+  render: () => (
+    <CardsWithSortDrawerExample columns={columns} actionColumns={actionColumns} rows={rows} />
   ),
 };
