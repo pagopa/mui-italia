@@ -8,6 +8,7 @@ import { MIDivider } from '@components/MIDivider';
 import { MIPagination } from '@components/MIPagination';
 
 import type { MITableProps } from './types';
+import MITableEmptyState from './MITableEmptyState';
 import MITableSkeleton from './MITableSkeleton';
 import {
   StyledRoot,
@@ -32,6 +33,7 @@ import {
 const MITable = <RowData,>({
   columns,
   rows,
+  emptyState,
   isLoading = false,
   getRowId,
   pagination,
@@ -63,6 +65,15 @@ const MITable = <RowData,>({
   const tableRows = isLoading
     ? []
     : rows.map((row, index) => ({ row, rowId: getRowId?.(row, index) ?? index }));
+
+  // Without rows there is nothing to paginate: the message replaces the table and the pagination.
+  if (emptyState && !isLoading && rows.length === 0) {
+    return (
+      <StyledRoot sx={sx} {...containerProps}>
+        <MITableEmptyState {...emptyState} />
+      </StyledRoot>
+    );
+  }
 
   return (
     <StyledRoot sx={sx} {...containerProps}>
