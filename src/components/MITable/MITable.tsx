@@ -2,15 +2,17 @@
 
 import { useId } from 'react';
 import { ArrowDownward as ArrowDownwardIcon } from '@mui/icons-material';
-import { Box, Table, TableContainer, TableRow, Typography, useMediaQuery } from '@mui/material';
+import { Box, Table, TableRow, Typography, useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { MIDivider } from '@components/MIDivider';
 import { MIPagination } from '@components/MIPagination';
 
 import type { MITableProps } from './types';
 import MITableSkeleton from './MITableSkeleton';
+import { useScrollableRegion } from './useScrollableRegion';
 import {
   StyledRoot,
+  StyledTableContainer,
   StyledTableHead,
   StyledHeaderCell,
   StyledSortLabel,
@@ -59,6 +61,7 @@ const MITable = <RowData,>({
     mobileTableProps?.['aria-label'] !== undefined ||
     mobileTableProps?.['aria-labelledby'] !== undefined;
   const mobileRowsRole = mobileTableProps?.role ?? (hasMobileAccessibleName ? 'group' : undefined);
+  const { ref: tableContainerRef, regionProps } = useScrollableRegion(desktopTableProps);
 
   const tableRows = isLoading
     ? []
@@ -134,7 +137,7 @@ const MITable = <RowData,>({
             ))}
           </StyledMobileRows>
         ) : (
-          <TableContainer>
+          <StyledTableContainer ref={tableContainerRef} {...regionProps}>
             <Table
               size="small"
               {...desktopTableProps}
@@ -220,7 +223,7 @@ const MITable = <RowData,>({
                 })}
               </StyledBody>
             </Table>
-          </TableContainer>
+          </StyledTableContainer>
         )}
 
         {pagination && (
