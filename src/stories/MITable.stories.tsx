@@ -47,7 +47,7 @@ const columns: Array<MITableColumn<TableRow>> = [
   },
   {
     id: 'date',
-    header: 'Date', 
+    header: 'Date',
     renderCell: (row) => row.date,
   },
   {
@@ -85,6 +85,8 @@ const actionColumns: Array<MITableColumn<TableRow>> = [
     ),
   },
 ];
+
+const tableName = { 'aria-label': 'Transactions' };
 
 const componentMaxWidth = 1280;
 
@@ -165,6 +167,8 @@ export const Playground: Story = {
         isLoading={isLoading}
         getRowId={(row) => row.id}
         pagination={pagination}
+        desktopTableProps={tableName}
+        mobileTableProps={tableName}
       />
     );
   },
@@ -181,8 +185,8 @@ export const Loading: Story = {
       columns={[...columns, ...actionColumns]}
       rows={[]}
       isLoading
-      desktopTableProps={{ 'aria-label': 'Transactions' }}
-      mobileTableProps={{ 'aria-label': 'Transactions' }}
+      desktopTableProps={tableName}
+      mobileTableProps={tableName}
     />
   ),
 };
@@ -193,7 +197,15 @@ export const WithoutActions: Story = {
       disable: true,
     },
   },
-  render: () => <MITable columns={columns} rows={rows} getRowId={(row) => row.id} />,
+  render: () => (
+    <MITable
+      columns={columns}
+      rows={rows}
+      getRowId={(row) => row.id}
+      desktopTableProps={tableName}
+      mobileTableProps={tableName}
+    />
+  ),
 };
 
 export const WithoutPagination: Story = {
@@ -203,6 +215,12 @@ export const WithoutPagination: Story = {
     },
   },
   render: () => (
-    <MITable columns={[...columns, ...actionColumns]} rows={rows} getRowId={(row) => row.id} />
+    <MITable
+      columns={[...columns, ...actionColumns]}
+      rows={rows}
+      getRowId={(row) => row.id}
+      desktopTableProps={tableName}
+      mobileTableProps={tableName}
+    />
   ),
 };
