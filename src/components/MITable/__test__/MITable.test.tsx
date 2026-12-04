@@ -170,7 +170,7 @@ describe('MITable', () => {
     expect(renderCell).not.toHaveBeenCalled();
     expect(renderAction).not.toHaveBeenCalled();
     expect(getRowId).not.toHaveBeenCalled();
-    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.getByRole('navigation')).toBeVisible();
 
     rerender(<MITable {...props} rows={[]} isLoading />);
     expect(container.querySelectorAll('.MuiSkeleton-root')).toHaveLength(
@@ -349,21 +349,26 @@ describe('MITable', () => {
     expect(screen.getByLabelText('Go to next page')).toBeInTheDocument();
   });
 
-  it('preserves the uncontrolled pagination page while loading', () => {
+  it('keeps the pagination visible and the focus on the pressed page while loading', () => {
     const pagination = { count: 5, defaultPage: 1, onChange: vi.fn() };
     const props = { columns, rows, pagination };
-    const { container, rerender } = render(<MITable {...props} />);
+    const { rerender } = render(<MITable {...props} />);
 
-    fireEvent.click(screen.getByText('3'));
-    expect(screen.getByText('3')).toHaveAttribute('aria-current', 'true');
+    const pageButton = screen.getByRole('button', { name: 'Go to page 3' });
+    pageButton.focus();
+    fireEvent.click(pageButton);
+    expect(pageButton).toHaveAttribute('aria-current', 'true');
     expect(pagination.onChange).toHaveBeenLastCalledWith(expect.anything(), 3);
 
     rerender(<MITable {...props} isLoading />);
-    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
-    expect(container.querySelector('[hidden] button[aria-current="true"]')).toHaveTextContent('3');
+    expect(screen.getByRole('navigation')).toBeVisible();
+    expect(pageButton).toBeVisible();
+    expect(pageButton).toHaveFocus();
+    expect(pageButton).toHaveAttribute('aria-current', 'true');
 
     rerender(<MITable {...props} isLoading={false} />);
-    expect(screen.getByText('3')).toHaveAttribute('aria-current', 'true');
+    expect(pageButton).toHaveFocus();
+    expect(pageButton).toHaveAttribute('aria-current', 'true');
   });
 
   it('forwards container attributes separately from desktop table labeling attributes', () => {
