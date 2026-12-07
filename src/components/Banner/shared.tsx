@@ -163,7 +163,7 @@ export function Title({
   variant,
   fontSizeOverride,
   id,
-  titleComponent = 'h6',
+  titleComponent = 'p',
 }: Readonly<{
   text: string;
   textAlign: 'left' | 'center';

@@ -122,15 +122,6 @@ const randomValueFromArray = (array: Array<PartyAccount>) => {
 export default {
   title: 'Components/PartyAccountItem',
   component: PartyAccountItem,
-  argTypes: {
-    nameComponent: {
-      name: 'Name tag',
-      description: 'HTML tag used for the organization name and parent name',
-      options: ['h6', 'span'],
-      control: { type: 'select' },
-      table: { defaultValue: { summary: 'h6' } },
-    },
-  },
   decorators: [
     (Story) => (
       <div

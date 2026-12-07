@@ -54,11 +54,11 @@ const meta: Meta<StoryArgs> = {
     titleComponent: {
       name: 'Title tag',
       description: 'Sets the HTML element for the title.',
-      options: ['default', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+      options: ['default', 'p', 'span', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
       control: { type: 'select', labels: { default: 'Default' } },
       table: {
-        type: { summary: 'p | h1 | h2 | h3 | h4 | h5 | h6' },
-        defaultValue: { summary: 'h6' },
+        type: { summary: 'p | span | h1 | h2 | h3 | h4 | h5 | h6' },
+        defaultValue: { summary: 'p' },
       },
     },
     message: { control: { type: 'text' } },

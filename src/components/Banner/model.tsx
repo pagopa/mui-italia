@@ -33,7 +33,7 @@ type DataAttributes = {
   [key: `data-${string}`]: string | number | boolean | undefined;
 };
 
-export type BannerTitleComponent = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+export type BannerTitleComponent = 'p' | 'span' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
 export interface BannerProps extends DataAttributes, AriaAttributes {
   color?: BannerColor;

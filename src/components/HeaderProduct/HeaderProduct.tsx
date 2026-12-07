@@ -33,7 +33,6 @@ export type HeaderProductProps = {
   onSelectedProduct?: (product: ProductSwitchItem) => void;
   partyId?: string;
   partyList?: Array<PartyEntity>;
-  partyNameComponent?: 'h6' | 'span';
   productId?: string;
   productsList: Array<ProductEntity>;
 };
@@ -67,7 +66,6 @@ export const HeaderProduct = ({
   onSelectedParty,
   onSelectedProduct = () => {},
   partyId,
-  partyNameComponent,
   partyList,
   productId,
   productsList,
@@ -151,7 +149,6 @@ export const HeaderProduct = ({
                 <PartySwitch
                   currentPartyId={selectedParty.id}
                   parties={partyList}
-                  partyNameComponent={partyNameComponent}
                   onExit={onSelectedParty}
                   maxCharactersNumberMultiLineItem={maxCharactersNumberMultiLineItem}
                   maxCharactersNumberMultiLineButton={maxCharactersNumberMultiLineButton}
@@ -162,7 +159,6 @@ export const HeaderProduct = ({
               <PartyAccountItem
                 maxCharactersNumberMultiLine={maxCharactersNumberMultiLineItem}
                 partyName={selectedParty.name}
-                nameComponent={partyNameComponent}
                 partyRole={selectedParty.productRole}
                 image={selectedParty.logoUrl}
                 infoContainerSx={{

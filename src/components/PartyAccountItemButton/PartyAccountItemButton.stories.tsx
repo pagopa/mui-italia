@@ -126,12 +126,6 @@ const randomValueFromArray = (array: Array<PartyAccount>) => {
 export default {
   title: 'Components/PartyAccountItemButton',
   component: PartyAccountItemButton,
-  argTypes: {
-    nameComponent: {
-      control: 'select',
-      options: ['h6', 'span'],
-    },
-  },
   parameters: {
     layout: 'padded',
     chromatic: {
@@ -184,12 +178,11 @@ WithTag.args = {
   endSlot: tag,
 };
 
-export const WithParentName: StoryFn<typeof PartyAccountItemButton> = (args) => (
+export const WithParentName: StoryFn<typeof PartyAccountItemButton> = () => (
   <PartyAccountItemButton
     image={itemWithParentName.image}
     partyName={itemWithParentName.name}
     partyRole={itemWithParentName.role}
     parentPartyName={itemWithParentName.parentName}
-    nameComponent={args.nameComponent}
   />
 );

@@ -25,9 +25,9 @@ export default {
     titleComponent: {
       name: 'Title tag',
       description: 'HTML tag used for the title',
-      options: ['h1', 'h2', 'h3'],
+      options: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
       control: { type: 'select' },
-      table: { defaultValue: { summary: 'h3' } },
+      table: { defaultValue: { summary: 'h1' } },
     },
     sx: { table: { disable: true } },
     confirmBtnDisabled: {

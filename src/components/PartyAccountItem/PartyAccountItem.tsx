@@ -28,7 +28,6 @@ export interface PartyAccountItemProps {
   maxCharactersNumberMultiLine?: number;
   /* Label showed above partyName. */
   parentPartyName?: string;
-  nameComponent?: 'h6' | 'span';
 }
 
 export const PartyAccountItem = ({
@@ -40,7 +39,6 @@ export const PartyAccountItem = ({
   containerSx,
   infoContainerSx,
   maxCharactersNumberMultiLine = 50,
-  nameComponent = 'h6',
 }: PartyAccountItemProps) => {
   const containerStyle = useMemo(
     () => ({
@@ -86,10 +84,10 @@ export const PartyAccountItem = ({
             <Tooltip arrow title={maxCharacter ? parentPartyName : ''}>
               <Typography
                 variant="caption"
-                component={nameComponent}
+                component="span"
                 color="colorTextPrimary"
                 sx={{
-                  ...(nameComponent === 'span' && { display: 'block' }),
+                  display: 'block',
                   fontWeight: theme.typography.fontWeightMedium,
                   lineHeight: 1.25,
                   ...(maxCharacter && {
@@ -107,9 +105,9 @@ export const PartyAccountItem = ({
               <Typography
                 textAlign="start"
                 variant="body1"
-                component={nameComponent}
+                component="span"
                 sx={{
-                  ...(nameComponent === 'span' && { display: 'block' }),
+                  display: 'block',
                   fontWeight: theme.typography.fontWeightBold,
                   lineHeight: 1.25,
                   ...(noWrap && {

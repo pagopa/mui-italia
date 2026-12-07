@@ -8,7 +8,7 @@ type TOSAgreementProps = {
   productName: string;
   description: ReactNode | string;
   onConfirm: VoidFunction;
-  titleComponent?: 'h1' | 'h2' | 'h3';
+  titleComponent?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   children?: ReactNode;
   sx?: SxProps;
   confirmBtnDisabled?: boolean;
@@ -21,7 +21,7 @@ export function TOSAgreement({
   description,
   children,
   onConfirm,
-  titleComponent = 'h3',
+  titleComponent = 'h1',
   sx,
   confirmBtnDisabled,
   confirmBtnError = false,

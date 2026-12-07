@@ -23,8 +23,6 @@ export interface PartyAccountItemButtonProps {
   maxCharactersNumberMultiLine?: number;
   /* Label showed above partyName. */
   parentPartyName?: string;
-  /* HTML element used for the party name and optional parent party name. Defaults to h6. */
-  nameComponent?: 'h6' | 'span';
 }
 
 export const PartyAccountItemButton = ({
@@ -37,7 +35,6 @@ export const PartyAccountItemButton = ({
   endSlot,
   maxCharactersNumberMultiLine = 50,
   parentPartyName,
-  nameComponent = 'h6',
 }: PartyAccountItemButtonProps) => {
   const maxCharacter = partyName && partyName.length > maxCharactersNumberMultiLine;
   const truncatedText = {
@@ -108,12 +105,12 @@ export const PartyAccountItemButton = ({
             <Tooltip arrow title={maxCharacter ? parentPartyName : ''}>
               <Typography
                 variant="caption"
-                component={nameComponent}
+                component="span"
                 color="inherit"
                 sx={{
                   fontWeight: theme.typography.fontWeightMedium,
                   lineHeight: 1.25,
-                  ...(nameComponent === 'span' && { display: 'block' }),
+                  display: 'block',
                   ...(maxCharacter && {
                     ...truncatedText,
                     WebkitLineClamp: 1,
@@ -128,12 +125,12 @@ export const PartyAccountItemButton = ({
             <Tooltip arrow title={maxCharacter ? partyName : ''}>
               <Typography
                 variant="body1"
-                component={nameComponent}
+                component="span"
                 color="inherit"
                 sx={{
                   fontWeight: theme.typography.fontWeightMedium,
                   lineHeight: 1.25,
-                  ...(nameComponent === 'span' && { display: 'block' }),
+                  display: 'block',
                   ...(maxCharacter && {
                     ...truncatedText,
                     WebkitLineClamp: 2,
