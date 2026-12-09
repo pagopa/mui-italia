@@ -72,7 +72,7 @@ export const CardsWithSortDrawerExample = <T extends { id: string }>({
   return (
     <Box sx={{ width: '100%' }}>
       {showsCards && (
-        <MIButton variant="outlined" onClick={openDrawer} sx={{ marginBottom: 2 }}>
+        <MIButton variant="text" onClick={openDrawer} sx={{ marginBottom: 2 }}>
           Sort
           {/* The current order is shown only in the drawer: screen readers hear it here too */}
           <Box component="span" sx={visuallyHidden}>
