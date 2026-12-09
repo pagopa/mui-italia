@@ -67,7 +67,7 @@ import * as MIBannerStories from '../stories/MIBanner.stories';
 
 <Section
   title="Call to action"
-  description="La prop cta accetta due configurazioni alternative: con onClick viene renderizzato un pulsante, con href un link. Nella variante secondary solo la CTA con onClick è un pulsante contained; il link resta testuale in tutte le varianti."
+  description="La prop cta accetta due configurazioni alternative: con onClick viene renderizzato un pulsante, con href un link. Nella variante secondary la CTA è un pulsante contained, sia con onClick sia con href; nelle altre varianti è testuale."
 >
   <Story of={MIBannerStories.CtaTypes} />
   <ul>
@@ -149,8 +149,9 @@ import * as MIBannerStories from '../stories/MIBanner.stories';
       viene esposto come regione con nome.
     </li>
     <li>
-      Il titolo è renderizzato come paragrafo (p), non come intestazione: non compare nella
-      navigazione per titoli delle tecnologie assistive.
+      Il titolo è renderizzato per default come paragrafo (p) e non compare nella navigazione per
+      titoli delle tecnologie assistive. Con slotProps.title.component si può renderizzare un altro
+      elemento (span, h1–h6), ad esempio h2, scegliendo il livello coerente con la pagina.
     </li>
     <li>Gli attributi aria-* e data-* passati al componente vengono applicati alla section.</li>
   </ul>
@@ -158,10 +159,6 @@ import * as MIBannerStories from '../stories/MIBanner.stories';
 
 <SubSection title="Prop non disponibili">
   <ul>
-    <li>
-      <strong>Elemento del titolo</strong>: il titolo è sempre un paragrafo e non può essere reso
-      un’intestazione.
-    </li>
     <li>
       <strong>aria-labelledby</strong> sul banner: viene sempre sovrascritto con l’id del titolo.
     </li>

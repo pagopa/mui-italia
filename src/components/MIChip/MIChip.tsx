@@ -37,6 +37,16 @@ export type MIChipProps = StandardMIChipProps | DeletableMIChipProps;
 
 type StyledChipProps = { customColor: AllowedMIChipColors; wrapLabel: boolean };
 
+const getLabelWrapStyles = (wrapLabel: boolean) =>
+  wrapLabel
+    ? {
+        whiteSpace: 'normal',
+        textOverflow: 'clip',
+        overflowWrap: 'anywhere',
+        wordBreak: 'break-word',
+      }
+    : { whiteSpace: 'nowrap', textOverflow: 'ellipsis' };
+
 const StyledChip = styled(MuiChip, {
   shouldForwardProp: (prop) => prop !== 'customColor' && prop !== 'wrapLabel',
 })<StyledChipProps>(({ theme, customColor, wrapLabel, variant = 'filled' }) => ({
@@ -49,12 +59,7 @@ const StyledChip = styled(MuiChip, {
     lineHeight: 1.5,
     letterSpacing: 0.5,
     padding: `3px ${theme.spacing(1)}`,
-    whiteSpace: wrapLabel ? 'normal' : 'nowrap',
-    textOverflow: wrapLabel ? 'clip' : 'ellipsis',
-    ...(wrapLabel && {
-      overflowWrap: 'anywhere',
-      wordBreak: 'break-word',
-    }),
+    ...getLabelWrapStyles(wrapLabel),
   },
   '& .MuiChip-deleteIcon': {
     color: theme.colors.blue[500],

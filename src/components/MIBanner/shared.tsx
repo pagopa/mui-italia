@@ -1,7 +1,9 @@
-import type { ElementType } from 'react';
 import { Close as CloseIcon } from '@mui/icons-material';
 import { Box, Typography, styled } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
+import { MIIconButton } from '@components/MIIconButton';
+import { MIChip } from '@components/MIChip';
+import { MIButton } from '@components/MIButton';
 import type {
   BannerColorStyle,
   BannerCTA,
@@ -10,9 +12,6 @@ import type {
   CtaKind,
   ThemeColor,
 } from './model';
-import { MIIconButton } from '@components/MIIconButton';
-import { MIChip } from '@components/MIChip';
-import { MIButton } from '@components/MIButton';
 
 const resolveColor = (theme: Theme, value: ThemeColor) =>
   typeof value === 'function' ? value(theme) : value;
@@ -83,53 +82,23 @@ export function Cta({
   sx?: SxProps<Theme>;
 }>) {
   const isLink = cta.href !== undefined;
-
-  let target: '_self' | '_blank' | undefined;
-  let rel: string | undefined;
-
-  if (isLink) {
-    target = cta.target ?? '_self';
-
-    if (target === '_blank') {
-      rel = cta.rel ?? 'noopener noreferrer';
-    } else {
-      rel = cta.rel;
-    }
-  }
-
-  const commonProps = {
-    id,
-    'aria-labelledby': ariaLabelledBy,
-    onClick: isLink ? undefined : cta.onClick,
-    component: (isLink ? 'a' : 'button') as ElementType,
-    href: isLink ? cta.href : undefined,
-    target: isLink ? target : undefined,
-    rel: isLink ? rel : undefined,
-  };
-
-  if (kind === 'contained' && !isLink) {
-    return (
-      <MIButton
-        id={id}
-        aria-labelledby={ariaLabelledBy}
-        onClick={cta.onClick}
-        variant="contained"
-        sx={{
-          alignSelf,
-          ...sx,
-        }}
-      >
-        {cta.label}
-      </MIButton>
-    );
-  }
+  const linkProps = isLink
+    ? {
+        href: cta.href,
+        target: cta.target ?? '_self',
+        rel: cta.target === '_blank' ? (cta.rel ?? 'noopener noreferrer') : cta.rel,
+      }
+    : { onClick: cta.onClick };
+  const isContained = kind === 'contained';
 
   return (
     <MIButton
-      variant="text"
-      {...commonProps}
+      id={id}
+      aria-labelledby={ariaLabelledBy}
+      variant={isContained ? 'contained' : 'text'}
+      {...linkProps}
       sx={{
-        fontSize: variant === 'tertiary' ? '16px' : '14px',
+        ...(!isContained && { fontSize: variant === 'tertiary' ? '16px' : '14px' }),
         alignSelf,
         ...sx,
       }}

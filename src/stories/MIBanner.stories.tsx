@@ -145,7 +145,7 @@ const meta: Meta<MIBannerStoryArgs> = {
       options: ['button', 'link'],
       control: { type: 'radio' },
       description:
-        'Controllo Storybook: CTA con onClick (button) oppure con href (link). Il link è sempre testuale, anche nella variante secondary.',
+        'Controllo Storybook: CTA con onClick (button) oppure con href (link). Nella variante secondary la CTA è contained anche come link.',
       table: { category: 'Storybook controls' },
       if: { arg: 'enableCta' },
     },

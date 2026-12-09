@@ -27,6 +27,8 @@ interface MIButtonBaseProps
   isLoading?: boolean;
   loaderType?: MIButtonLoaderType;
   loadingAriaLabel?: string;
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
   variant?: MIButtonVariant;
 }
 

@@ -137,7 +137,15 @@ describe('MIBanner', () => {
       }
     );
 
-    it.each(VARIANTS)(
+    it('renders a contained link in the secondary variant', () => {
+      render(
+        <MIBanner title={TITLE} variant="secondary" cta={{ label: CTA_LABEL, href: '/details' }} />
+      );
+
+      expect(screen.getByRole('link', { name: CTA_NAME })).toHaveClass('MuiButton-contained');
+    });
+
+    it.each(['primary', 'tertiary'] as const)(
       'renders a text link in the same tab when href is provided (%s)',
       (variant) => {
         render(
