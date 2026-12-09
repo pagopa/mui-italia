@@ -1,4 +1,4 @@
-import { MIPagination } from '@components/MIPagination';
+import { MIPagination, type MIPaginationProps } from '@components/MIPagination';
 import { Stack, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { breakpointsChromaticValues } from '@theme';
@@ -22,6 +22,23 @@ const itemsPerPageOptionsByPreset: Record<ItemsPerPagePreset, Array<number>> = {
 const normalizeLimit = (value: number) => Number(value);
 const getTotalPages = (totalItems: number, limit: number) =>
   Math.max(1, Math.ceil(totalItems / limit));
+
+// The names of the page buttons are MUI's defaults, in English ("Go to next page", "page 1"):
+// a product translates them with getItemAriaLabel, which MIPagination passes to MUI Pagination
+const ITEM_LABELS: Partial<Record<string, string>> = {
+  first: 'Vai alla prima pagina',
+  last: 'Vai all’ultima pagina',
+  next: 'Vai alla pagina successiva',
+  previous: 'Vai alla pagina precedente',
+};
+
+const getItemAriaLabel: MIPaginationProps['getItemAriaLabel'] = (type, page, selected) => {
+  if (type === 'page') {
+    // The current page has aria-current, which screen readers announce: no "current" in the name
+    return selected ? `Pagina ${page}` : `Vai alla pagina ${page}`;
+  }
+  return ITEM_LABELS[type] ?? '';
+};
 
 const meta: Meta<MIPaginationStoryArgs> = {
   title: 'Components/MIPagination',
@@ -52,7 +69,7 @@ const meta: Meta<MIPaginationStoryArgs> = {
     },
     page: {
       control: { type: 'number', min: 1 },
-      description: 'Pagina corrente in modalita controllata.',
+      description: 'Pagina corrente in modalità controllata.',
       table: {
         category: 'MIPagination',
       },
@@ -130,6 +147,8 @@ const meta: Meta<MIPaginationStoryArgs> = {
     return (
       <Stack spacing={2} sx={{ width: '100%', maxWidth: 720 }}>
         <MIPagination
+          aria-label="Paginazione dei risultati"
+          getItemAriaLabel={getItemAriaLabel}
           count={count}
           page={currentPage}
           onChange={handlePageChange}
@@ -139,9 +158,7 @@ const meta: Meta<MIPaginationStoryArgs> = {
                   options,
                   limit,
                   onLimitChange: (nextLimit) => setLimit(normalizeLimit(nextLimit)),
-                  inputProps: {
-                    'aria-label': 'Seleziona numero di righe per pagina',
-                  },
+                  label: 'Righe per pagina',
                 }
               : undefined
           }
@@ -166,7 +183,15 @@ export const Default: Story = {
   render: function RenderDefault() {
     const [page, setPage] = useState(1);
 
-    return <MIPagination count={110} page={page} onChange={(_, nextPage) => setPage(nextPage)} />;
+    return (
+      <MIPagination
+        aria-label="Paginazione, esempio predefinito"
+        getItemAriaLabel={getItemAriaLabel}
+        count={110}
+        page={page}
+        onChange={(_, nextPage) => setPage(nextPage)}
+      />
+    );
   },
 };
 
@@ -190,6 +215,8 @@ export const WithItemsPerPage: Story = {
 
     return (
       <MIPagination
+        aria-label="Paginazione, esempio con elementi per pagina"
+        getItemAriaLabel={getItemAriaLabel}
         count={totalPages}
         page={page}
         onChange={(_, nextPage) => setPage(nextPage)}
@@ -222,6 +249,8 @@ export const CompactItemsPerPage: Story = {
 
     return (
       <MIPagination
+        aria-label="Paginazione, esempio compatto"
+        getItemAriaLabel={getItemAriaLabel}
         count={totalPages}
         page={page}
         onChange={(_, nextPage) => setPage(nextPage)}
@@ -229,9 +258,7 @@ export const CompactItemsPerPage: Story = {
           options: [5, 10, 20],
           limit,
           onLimitChange: (nextLimit) => setLimit(normalizeLimit(nextLimit)),
-          inputProps: {
-            'aria-label': 'Seleziona numero di righe per pagina',
-          },
+          label: 'Righe per pagina',
         }}
       />
     );
@@ -259,7 +286,13 @@ export const MobileBehavior: Story = {
           Verifica questa story anche su viewport mobile in Chromatic.
         </Typography>
 
-        <MIPagination count={10} page={page} onChange={(_, nextPage) => setPage(nextPage)} />
+        <MIPagination
+          aria-label="Paginazione, esempio su mobile"
+          getItemAriaLabel={getItemAriaLabel}
+          count={10}
+          page={page}
+          onChange={(_, nextPage) => setPage(nextPage)}
+        />
       </Stack>
     );
   },
