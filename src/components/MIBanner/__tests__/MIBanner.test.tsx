@@ -194,6 +194,26 @@ describe('MIBanner', () => {
       expect(screen.queryByText('New')).not.toBeInTheDocument();
     });
 
+    it.each(['Etichetta molto lunga '.repeat(8).trim(), 'BadgeSenzaSpazi'.repeat(10)])(
+      'wraps a long badge label without truncation',
+      (badge) => {
+        render(<MIBanner title={TITLE} badge={badge} />);
+
+        const chipClasses = screen.getByText(badge).closest('.MuiChip-root')?.classList ?? [];
+        const css = Array.from(document.querySelectorAll('style'))
+          .map((style) => style.textContent)
+          .join('');
+        // jsdom ignores selector specificity, so the emotion rules are inspected directly.
+        const labelRule = Array.from(chipClasses)
+          .map((cls) => new RegExp(`\\.${cls} \\.MuiChip-label\\{([^}]*)\\}`).exec(css)?.[1])
+          .find(Boolean);
+
+        expect(labelRule).toContain('white-space:normal');
+        expect(labelRule).toContain('overflow-wrap:anywhere');
+        expect(labelRule).not.toContain('text-overflow:ellipsis');
+      }
+    );
+
     it('defaults to the primary variant with the default illustration', () => {
       render(<MIBanner title={TITLE} />);
 
