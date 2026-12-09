@@ -2,7 +2,15 @@ import { MIChip } from '@components/MIChip';
 import { Stack } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react-vite';
 
-const ALL_COLORS = ['default', 'warning', 'error', 'success', 'highlight', 'info'] as const;
+const ALL_COLORS = [
+  'default',
+  'warning',
+  'error',
+  'success',
+  'highlight',
+  'neutral',
+  'info',
+] as const;
 
 const handleDelete = () => {
   console.info('You clicked the delete icon.');
@@ -18,7 +26,15 @@ const meta: Meta<MIChipStoryArgs> = {
   parameters: {
     layout: 'centered',
     controls: {
-      include: ['label', 'color', 'variant', 'wrapLabel', 'aria-label', 'deletable'],
+      include: [
+        'label',
+        'color',
+        'variant',
+        'wrapLabel',
+        'aria-label',
+        'deleteIconAriaLabel',
+        'deletable',
+      ],
     },
   },
   args: {
@@ -45,7 +61,7 @@ const meta: Meta<MIChipStoryArgs> = {
         defaultValue: { summary: 'default' },
       },
       description:
-        'Colore semantico del chip. Il valore neutral è pensato soprattutto per la variante deletable.',
+        'Colore semantico del chip. Il valore neutral è l’unico disponibile per la variante deletable.',
     },
     variant: {
       options: ['filled', 'outlined'],
@@ -83,17 +99,25 @@ const meta: Meta<MIChipStoryArgs> = {
     },
   },
   render: (args) => {
-    const { deletable, color, variant, label, wrapLabel, 'aria-label': ariaLabel } = args;
-    const handleOnDelete = deletable ? () => alert('Cliccato!') : undefined;
-    if (color === 'neutral') {
+    const {
+      deletable,
+      color,
+      variant,
+      label,
+      wrapLabel,
+      'aria-label': ariaLabel,
+      deleteIconAriaLabel,
+    } = args;
+    if (color === 'neutral' && deletable) {
       return (
         <MIChip
           label={label}
           color="neutral"
           variant="filled"
           wrapLabel={wrapLabel}
-          onDelete={handleOnDelete}
+          onDelete={() => alert('Cliccato!')}
           aria-label={ariaLabel}
+          deleteIconAriaLabel={deleteIconAriaLabel}
         />
       );
     }

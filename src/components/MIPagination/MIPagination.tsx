@@ -5,9 +5,9 @@ import MuiPagination, { PaginationProps } from '@mui/material/Pagination';
 import { styled } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import { InputBaseComponentProps, MenuItem, Stack } from '@mui/material';
-import { MISelect } from '@components/MISelect';
+import { InputBaseComponentProps, Stack } from '@mui/material';
 import { useEffect } from 'react';
+import { MIPaginationSelect, type MIPaginationSelectProps } from '@components/MIPaginationSelect';
 
 export type MIPaginationProps = Omit<
   PaginationProps,
@@ -27,7 +27,7 @@ export type MIPaginationProps = Omit<
   | 'rowPerPageOptions'
   | 'disabled'
 > & {
-  itemsPerPageOptions?: {
+  itemsPerPageOptions?: Pick<MIPaginationSelectProps, 'label'> & {
     options?: Array<number>;
     onLimitChange: (limit: number) => void;
     limit: number;
@@ -90,7 +90,11 @@ const StyledPagination = styled(MuiPagination)({});
 
 const DEFAULT_OPTIONS = [10, 24, 36];
 
-export const MIPagination: React.FC<MIPaginationProps> = ({ itemsPerPageOptions, ...rest }) => {
+export const MIPagination: React.FC<MIPaginationProps> = ({
+  itemsPerPageOptions,
+  count,
+  ...rest
+}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
@@ -106,31 +110,30 @@ export const MIPagination: React.FC<MIPaginationProps> = ({ itemsPerPageOptions,
     }
   }, [itemsPerPageOptions, pageOptionsValues, limit]);
 
+  if (count === 0) {
+    return null;
+  }
+
   return (
+    // The row wraps: when there isn't enough space, the pages go below the items per page select
+    // instead of shrinking to one number per line (WCAG 1.4.10 Reflow)
     <Stack
       direction={'row'}
+      flexWrap="wrap"
+      gap={2}
       justifyContent={itemsPerPageOptions ? 'space-between' : 'flex-end'}
       alignItems={'center'}
       width="100%"
     >
       {itemsPerPageOptions && (
-        <MISelect
-          labelId="items-per-page-select"
-          id="items-per-page-select"
+        <MIPaginationSelect
+          label={itemsPerPageOptions.label}
+          options={pageOptionsValues.map((option) => ({ value: option, label: option }))}
           data-testid="items-per-page-select"
-          inputProps={{
-            'aria-label': 'Select number of items per page',
-            ...itemsPerPageOptions.inputProps,
-          }}
+          inputProps={itemsPerPageOptions.inputProps}
           value={limit}
           onChange={(event) => itemsPerPageOptions.onLimitChange(event.target.value as number)}
-        >
-          {pageOptionsValues.map((option) => (
-            <MenuItem key={option} value={option}>
-              {option}
-            </MenuItem>
-          ))}
-        </MISelect>
+        />
       )}
       <StyledPagination
         siblingCount={0}
@@ -143,6 +146,7 @@ export const MIPagination: React.FC<MIPaginationProps> = ({ itemsPerPageOptions,
           }
           return <StyledPaginationItem {...item} />;
         }}
+        count={count}
         {...rest}
       />
     </Stack>

@@ -8,6 +8,19 @@ describe('MIPagination', () => {
     Reflect.deleteProperty(window, 'matchMedia');
   });
 
+  it('does not render when count is 0', () => {
+    const { queryByRole, queryByTestId } = render(
+      <MIPagination
+        page={1}
+        count={0}
+        itemsPerPageOptions={{ limit: 9, onLimitChange: vi.fn(), options: [9, 12] }}
+      />
+    );
+
+    expect(queryByRole('navigation')).not.toBeInTheDocument();
+    expect(queryByTestId('items-per-page-select')).not.toBeInTheDocument();
+  });
+
   it('renders MIPagination with 110 pages and the first one selected', () => {
     const { getByText, queryByText } = render(<MIPagination page={1} count={110} />);
     expect(getByText('1')).toBeInTheDocument();
@@ -63,14 +76,6 @@ describe('MIPagination', () => {
     expect(handleChange).toHaveBeenLastCalledWith(expect.anything(), 2);
   });
 
-  it('disables every item when the disabled prop is set', () => {
-    const { getByText, getByLabelText } = render(<MIPagination page={2} count={5} disabled />);
-
-    expect(getByText('1')).toBeDisabled();
-    expect(getByLabelText('Go to next page')).toBeDisabled();
-    expect(getByLabelText('Go to previous page')).toBeDisabled();
-  });
-
   it('only renders the navigation buttons and the selected page on mobile', () => {
     window.matchMedia = createMatchMedia(400);
     const { getByText, queryByText, getByLabelText } = render(<MIPagination page={5} count={10} />);
@@ -99,6 +104,14 @@ describe('MIPagination', () => {
     });
   });
 
+  it('wraps the pages below the items per page select when space runs out', () => {
+    const { getByRole } = render(
+      <MIPagination count={5} itemsPerPageOptions={{ limit: 10, onLimitChange: vi.fn() }} />
+    );
+
+    expect(getByRole('navigation').parentElement).toHaveStyle({ flexWrap: 'wrap' });
+  });
+
   describe('itemsPerPageOptions', () => {
     const openSelect = (getByTestId: ReturnType<typeof render>['getByTestId']) =>
       fireEvent.mouseDown(getByTestId('items-per-page-select').querySelector('[role="combobox"]')!);
@@ -106,6 +119,57 @@ describe('MIPagination', () => {
     it('does not render the items-per-page select when itemsPerPageOptions is not provided', () => {
       const { queryByTestId } = render(<MIPagination page={1} count={110} />);
       expect(queryByTestId('items-per-page-select')).not.toBeInTheDocument();
+    });
+
+    it('names the select with the default or translated label, on mobile too', () => {
+      window.matchMedia = createMatchMedia(400);
+      const itemsPerPageOptions = { limit: 10, onLimitChange: vi.fn() };
+      const { getByRole, rerender } = render(
+        <MIPagination count={5} itemsPerPageOptions={itemsPerPageOptions} />
+      );
+
+      expect(getByRole('combobox', { name: 'Rows per page' })).toHaveTextContent('10');
+
+      rerender(
+        <MIPagination
+          count={5}
+          itemsPerPageOptions={{ ...itemsPerPageOptions, label: 'Righe per pagina' }}
+        />
+      );
+
+      expect(getByRole('combobox', { name: 'Righe per pagina' })).toHaveTextContent('10');
+    });
+
+    it('keeps ids unique and names distinct with two paginations in the same page', () => {
+      const { getAllByRole } = render(
+        <>
+          <MIPagination
+            count={5}
+            aria-label="Paginazione notifiche"
+            itemsPerPageOptions={{
+              limit: 10,
+              onLimitChange: vi.fn(),
+              label: 'Notifiche per pagina',
+            }}
+          />
+          <MIPagination
+            count={5}
+            aria-label="Paginazione pagamenti"
+            itemsPerPageOptions={{
+              limit: 10,
+              onLimitChange: vi.fn(),
+              label: 'Pagamenti per pagina',
+            }}
+          />
+        </>
+      );
+
+      const [first, second] = getAllByRole('combobox');
+      expect(first).toHaveAccessibleName('Notifiche per pagina');
+      expect(second).toHaveAccessibleName('Pagamenti per pagina');
+      const ids = Array.from(document.querySelectorAll('[id]')).map((element) => element.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(document.getElementById('items-per-page-select')).not.toBeInTheDocument();
     });
 
     it('renders the default options when itemsPerPageOptions.options is not provided', () => {

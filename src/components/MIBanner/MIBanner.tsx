@@ -7,6 +7,7 @@ import type {
   BannerDirection,
   BannerModel,
   BannerProps,
+  BannerTitleComponent,
   ViewState,
 } from './model';
 import { computeModel, computeViewState, normalizeProps } from './model';
@@ -24,13 +25,15 @@ function renderBannerLayout(args: {
   view: ViewState;
   model: BannerModel;
   title: string;
+  titleComponent?: BannerTitleComponent;
   message?: string;
   cta?: BannerCTAWithId;
   onClose?: BannerProps['onClose'];
   closeAriaLabel: string;
   titleId: string;
 }) {
-  const { view, model, title, message, cta, onClose, closeAriaLabel, titleId } = args;
+  const { view, model, title, titleComponent, message, cta, onClose, closeAriaLabel, titleId } =
+    args;
 
   switch (view.variant) {
     case 'primary':
@@ -39,6 +42,7 @@ function renderBannerLayout(args: {
           model={model}
           view={view}
           title={title}
+          titleComponent={titleComponent}
           message={message}
           cta={cta}
           onClose={onClose}
@@ -53,6 +57,7 @@ function renderBannerLayout(args: {
           model={model}
           view={view}
           title={title}
+          titleComponent={titleComponent}
           message={message}
           cta={cta}
           onClose={onClose}
@@ -68,6 +73,7 @@ function renderBannerLayout(args: {
           model={model}
           view={view}
           title={title}
+          titleComponent={titleComponent}
           message={message}
           cta={cta}
           onClose={onClose}
@@ -90,6 +96,7 @@ export const MIBanner = (props: BannerProps) => {
     badge,
     icon,
     illustration,
+    slotProps,
     ...rest
   } = props;
 
@@ -133,6 +140,7 @@ export const MIBanner = (props: BannerProps) => {
     view,
     model,
     title,
+    titleComponent: slotProps?.title?.component,
     message,
     cta: resolvedCta,
     onClose,

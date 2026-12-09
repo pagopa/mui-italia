@@ -1,4 +1,5 @@
 import { Stack } from '@mui/material';
+import type { BannerTitleComponent } from '../model';
 import { BannerCTAWithId, BannerModel, ViewState } from '../model';
 import { Cta, Message, Title, CloseButton } from '../shared';
 
@@ -6,6 +7,7 @@ export function Secondary({
   model,
   view,
   title,
+  titleComponent,
   message,
   cta,
   onClose,
@@ -15,6 +17,7 @@ export function Secondary({
   model: BannerModel;
   view: ViewState;
   title: string;
+  titleComponent?: BannerTitleComponent;
   message?: string;
   cta?: BannerCTAWithId;
   onClose?: () => void;
@@ -40,6 +43,7 @@ export function Secondary({
         <Title
           id={titleId}
           text={title}
+          titleComponent={titleComponent}
           textAlign={model.textAlign}
           variant={view.variant}
           fontSizeOverride={view.isHorizontal ? undefined : '18px'}
