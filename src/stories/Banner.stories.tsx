@@ -15,9 +15,13 @@ const DEFAULT_CTA = "Vai all'iniziativa";
 const LONG_UNBROKEN =
   'Looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong';
 
-type StoryArgs = React.ComponentProps<typeof Banner> & {
+type BannerProps = React.ComponentProps<typeof Banner>;
+type TitleSlotProps = NonNullable<NonNullable<BannerProps['slotProps']>['title']>;
+
+type StoryArgs = BannerProps & {
   enableClose?: boolean;
   enableCta?: boolean;
+  titleComponent?: NonNullable<TitleSlotProps['component']> | 'default';
 };
 
 const meta: Meta<StoryArgs> = {
@@ -26,6 +30,7 @@ const meta: Meta<StoryArgs> = {
   args: {
     enableClose: true,
     enableCta: true,
+    titleComponent: 'default',
   },
   parameters: {
     chromatic: {
@@ -45,6 +50,17 @@ const meta: Meta<StoryArgs> = {
     color: { control: { type: 'radio' }, options: ['white', 'info'] },
     variant: { control: { type: 'radio' }, options: ['primary', 'secondary', 'tertiary'] },
     title: { control: { type: 'text' } },
+    slotProps: { table: { disable: true } },
+    titleComponent: {
+      name: 'Title tag',
+      description: 'Sets the HTML element for the title.',
+      options: ['default', 'p', 'span', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+      control: { type: 'select', labels: { default: 'Default' } },
+      table: {
+        type: { summary: 'p | span | h1 | h2 | h3 | h4 | h5 | h6' },
+        defaultValue: { summary: 'p' },
+      },
+    },
     message: { control: { type: 'text' } },
     badge: { control: { type: 'text' } },
     enableClose: { control: { type: 'boolean' } },
@@ -55,7 +71,15 @@ const meta: Meta<StoryArgs> = {
     cta: { table: { disable: true } },
   },
   render: (args) => {
-    const { enableClose, enableCta, cta, ...bannerArgs } = args;
+    const { enableClose, enableCta, cta, titleComponent, slotProps, ...bannerArgs } = args;
+
+    const resolvedSlotProps =
+      titleComponent && titleComponent !== 'default'
+        ? {
+            ...slotProps,
+            title: { ...slotProps?.title, component: titleComponent },
+          }
+        : slotProps;
 
     const resolvedCta =
       cta ??
@@ -67,7 +91,12 @@ const meta: Meta<StoryArgs> = {
         : undefined);
 
     return (
-      <Banner {...bannerArgs} onClose={enableClose ? () => {} : undefined} cta={resolvedCta} />
+      <Banner
+        {...bannerArgs}
+        slotProps={resolvedSlotProps}
+        onClose={enableClose ? () => {} : undefined}
+        cta={resolvedCta}
+      />
     );
   },
 };

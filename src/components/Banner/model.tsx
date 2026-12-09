@@ -33,10 +33,17 @@ type DataAttributes = {
   [key: `data-${string}`]: string | number | boolean | undefined;
 };
 
+export type BannerTitleComponent = 'p' | 'span' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+
 export interface BannerProps extends DataAttributes, AriaAttributes {
   color?: BannerColor;
   variant?: BannerVariant;
   title: string;
+  slotProps?: {
+    title?: {
+      component?: BannerTitleComponent;
+    };
+  };
   message?: string;
   badge?: string;
   onClose?: () => void;
