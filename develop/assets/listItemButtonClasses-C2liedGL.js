@@ -1,1 +1,0 @@
-import{d as e,e as s}from"./iframe-18mgCAb3.js";function l(t){return e("MuiListItemButton",t)}const a=s("MuiListItemButton",["root","focusVisible","dense","alignItemsFlexStart","disabled","divider","gutters","selected"]);export{l as g,a as l};
