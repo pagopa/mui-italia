@@ -30,7 +30,7 @@ import * as MITableStories from '../stories/MITable.stories';
     </li>
     <li>
       Source:
-      [MITable.tsx](https://github.com/pagopa/mui-italia/blob/main/src/components/MITable/MITable.tsx)
+      [MITable.tsx](https://github.com/pagopa/mui-italia/blob/develop/src/components/MITable/MITable.tsx)
     </li>
   </ul>
 </Section>
@@ -88,8 +88,10 @@ import * as MITableStories from '../stories/MITable.stories';
   La prop <code>isLoading</code> (predefinita a <code>false</code>) mostra 10 righe skeleton,
   indipendentemente da <code>rows</code> e dalla paginazione, tramite il componente interno
   <code>MITableSkeleton</code>. Il layout si adatta a desktop e mobile; intestazioni e
-  paginazione restano visibili. Durante il caricamento non vengono chiamati
-  <code>renderCell</code> e <code>getRowId</code>.
+  paginazione restano visibili e la paginazione resta attiva, così il bottone appena premuto
+  mantiene il focus mentre si caricano i dati della nuova pagina. Durante il caricamento non
+  vengono chiamati <code>renderCell</code> e <code>getRowId</code>. Nelle 2.9.0-RC la paginazione
+  era invece nascosta durante il caricamento.
 
 La tabella desktop e il contenitore mobile espongono <code>aria-busy="true"</code>,
 mentre i placeholder sono nascosti alle tecnologie assistive.
@@ -173,10 +175,19 @@ Il nome accessibile resta configurabile tramite <code>desktopTableProps</code> e
   blocchi, quindi la comprensione dipende dal contenuto reso in <code>renderCell</code>.
 </SubSection>
 
+<SubSection title="Rendering lato server">
+  Il layout desktop o mobile si sceglie nel browser, con una media query. Con il rendering lato
+  server (es. Next.js) l'HTML del server e il primo render nel browser usano il layout desktop, che
+  dopo l'idratazione diventa quello mobile sugli schermi stretti.
+</SubSection>
+
   <SubSection title="Esempio accessibile">
+    La tabella prende il nome dal titolo visibile della sezione, sia su desktop sia su mobile.
+
     ```tsx
     const rows = [{ id: '1', status: 'Completed' }];
 
+    // Titolo visibile della sezione, nella pagina: <h2 id="transactions-title">Transactions</h2>
     <MITable
       columns={[
         {
@@ -197,6 +208,8 @@ Il nome accessibile resta configurabile tramite <code>desktopTableProps</code> e
       ]}
       getRowId={(row) => row.id}
       rows={rows}
+      desktopTableProps={{ 'aria-labelledby': 'transactions-title' }}
+      mobileTableProps={{ 'aria-labelledby': 'transactions-title' }}
       pagination={{
         count: 10,
         page: 1,
