@@ -68,12 +68,24 @@ describe('MISelect', () => {
     expect(ref.current?.closest('.MuiFormControl-root')).not.toHaveStyle({ marginTop: '16px' });
   });
 
-  it('applies fullWidth to the form control without changing the select width', () => {
+  it('has no fixed width and fills the container with fullWidth', () => {
     const ref = createRef<HTMLDivElement>();
     render(<MISelect ref={ref} label="Select" options={options} value="1" fullWidth />);
 
-    expect(ref.current).toHaveStyle({ width: '272px' });
-    expect(ref.current?.closest('.MuiFormControl-root')).toHaveStyle({ width: '100%' });
+    expect(ref.current).not.toHaveStyle({ width: '272px' });
+    const formControl = ref.current?.closest('.MuiFormControl-root');
+    expect(formControl).toHaveStyle({ width: '100%' });
+    expect(formControl).not.toHaveStyle({ minWidth: 'min(272px, 100%)' });
+  });
+
+  it('keeps a default minimum width without fullWidth that never exceeds the container', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<MISelect ref={ref} label="Select" options={options} value="" onChange={vi.fn()} />);
+
+    expect(ref.current).not.toHaveStyle({ width: '272px' });
+    expect(ref.current?.closest('.MuiFormControl-root')).toHaveStyle({
+      minWidth: 'min(272px, 100%)',
+    });
   });
 
   it('removes right padding from the outlined label notch', () => {
@@ -81,7 +93,9 @@ describe('MISelect', () => {
       <MISelect label="Select" options={options} value="1" onChange={vi.fn()} />
     );
 
-    expect(container.querySelector('.MuiOutlinedInput-notchedOutline > legend > span')).toBeTruthy();
+    expect(
+      container.querySelector('.MuiOutlinedInput-notchedOutline > legend > span')
+    ).toBeTruthy();
     const emotionStyles = Array.from(document.head.querySelectorAll('style[data-emotion]'))
       .map((style) => style.textContent)
       .join('');
@@ -247,6 +261,19 @@ describe('MISelect', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
+  it('shows a 2px focus ring on the default option focused from the keyboard', () => {
+    render(<MISelect label="Select" options={options} value="" onChange={vi.fn()} />);
+
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' });
+    const firstOption = screen.getByRole('option', { name: 'option-1' });
+    fireEvent.keyDown(firstOption, { key: 'ArrowDown' });
+    const secondOption = screen.getByRole('option', { name: 'option-2' });
+
+    expect(secondOption).toHaveFocus();
+    expect(secondOption).toHaveClass('Mui-focusVisible');
+    expect(secondOption).toHaveStyle({ outline: '2px solid #0B3EE3', outlineOffset: '-2px' });
+  });
+
   it.each([false, true])('preserves disabled options with custom rendering set to %s', (custom) => {
     const onChange = vi.fn();
     render(
@@ -290,7 +317,7 @@ describe('MISelect', () => {
         options={options}
         multiple
         onChange={onChange}
-        getChipDeleteAriaLabel={(label) => `Remove ${label}`}
+        getChipDeleteAriaLabel={(option) => `Remove ${String(option.label)}`}
         renderOptions={(option) => <MenuItem value={option.value}>Custom: {option.label}</MenuItem>}
       />
     );
@@ -309,6 +336,61 @@ describe('MISelect', () => {
     expect(onChange.mock.calls[2][0].target.value).toEqual(['2']);
     expect(combobox).not.toHaveTextContent('option-1');
     expect(combobox).toHaveTextContent('option-2');
+  });
+
+  it('shows the value in the chip when the selected option has no label', () => {
+    const getChipDeleteAriaLabel = vi.fn((option: MISelectOption) => `Remove ${option.value}`);
+    render(
+      <MISelect
+        label="Select"
+        options={[
+          { value: 'empty', label: undefined },
+          { value: 'null', label: null },
+        ]}
+        multiple
+        value={['empty', 'null']}
+        onChange={vi.fn()}
+        getChipDeleteAriaLabel={getChipDeleteAriaLabel}
+      />
+    );
+
+    const combobox = screen.getByRole('combobox');
+    expect(within(combobox).getByText('empty')).toBeInTheDocument();
+    expect(within(combobox).getByText('null')).toBeInTheDocument();
+    // The callback still receives the whole option
+    expect(getChipDeleteAriaLabel).toHaveBeenCalledWith({ value: 'empty', label: undefined });
+  });
+
+  it('passes the whole option to getChipDeleteAriaLabel, so markup labels get a text name', () => {
+    const organizations = [
+      { id: 'milano', name: 'Comune di Milano' },
+      { id: 'roma', name: 'Comune di Roma' },
+    ];
+    const getChipDeleteAriaLabel = vi.fn(
+      (option: MISelectOption) =>
+        `Rimuovi ${organizations.find(({ id }) => id === option.value)?.name}`
+    );
+    const markupOptions: Array<MISelectOption> = organizations.map(({ id, name }) => ({
+      value: id,
+      label: <strong>{name}</strong>,
+    }));
+    render(
+      <MISelect
+        label="Enti"
+        options={markupOptions}
+        multiple
+        value={['milano', 'removed']}
+        onChange={vi.fn()}
+        getChipDeleteAriaLabel={getChipDeleteAriaLabel}
+      />
+    );
+
+    const deleteIcons = within(screen.getByRole('combobox')).getAllByTestId('CloseRoundedIcon');
+    expect(deleteIcons[0]).toHaveAttribute('aria-label', 'Rimuovi Comune di Milano');
+    expect(getChipDeleteAriaLabel).toHaveBeenCalledWith(markupOptions[0]);
+    // A value no longer among the options gets a fallback option with the value as label
+    expect(getChipDeleteAriaLabel).toHaveBeenCalledWith({ value: 'removed', label: 'removed' });
+    expect(deleteIcons[0].getAttribute('aria-label')).not.toContain('[object Object]');
   });
 
   it('supports numeric option values', () => {
@@ -546,7 +628,7 @@ describe('MISelect', () => {
         multiple
         name="multi-select"
         onChange={onChange}
-        getChipDeleteAriaLabel={(label) => `Remove ${label}`}
+        getChipDeleteAriaLabel={(option) => `Remove ${String(option.label)}`}
       />
     );
 
@@ -630,6 +712,46 @@ describe('MISelect', () => {
     ).toHaveAttribute('aria-hidden', 'true');
   });
 
+  it('is 48px high, as in the Figma Select component', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<MISelect ref={ref} label="Select" options={options} value="1" onChange={vi.fn()} />);
+
+    expect(ref.current).toHaveStyle({ minHeight: '48px', padding: '11px 12px' });
+  });
+
+  it('colors only the border and the message in error, as in the Figma', () => {
+    const { container } = render(
+      <MISelect
+        label="Select"
+        options={options}
+        error
+        value="1"
+        onChange={vi.fn()}
+        helperText="Selection unavailable"
+      />
+    );
+
+    expect(screen.getByText('Select', { selector: 'label' })).toHaveStyle({ color: '#555C70' });
+    expect(container.querySelector('.MuiSelect-select')).toHaveStyle({ color: '#0E0F13' });
+    expect(screen.getByText('Selection unavailable').closest('p')).toHaveStyle({
+      color: '#D13333',
+    });
+  });
+
+  it('shows a dark arrow, primary when the field is open, focused or in error', () => {
+    // jsdom doesn't resolve these selectors against MUI's own icon color: check the rules
+    render(<MISelect label="Select" options={options} value="1" onChange={vi.fn()} />);
+    const emotionStyles = Array.from(document.head.querySelectorAll('style[data-emotion]'))
+      .map((style) => style.textContent)
+      .join('')
+      .replace(/\s+/g, '');
+
+    expect(emotionStyles).toMatch(/\.MuiSelect-icon\{color:#0E0F13;?\}/);
+    expect(emotionStyles).toMatch(
+      /&?\.Mui-focused\.MuiSelect-icon,[^{]*\.MuiSelect-iconOpen,[^{]*\.Mui-error\.MuiSelect-icon\{color:#0B3EE3;?\}/
+    );
+  });
+
   it('forwards the name and required props to the native input', () => {
     const { container } = render(
       <MISelect
@@ -648,6 +770,52 @@ describe('MISelect', () => {
     expect(input).toBeRequired();
     expect(screen.getByText('Required field').closest('label')).toHaveClass('Mui-required');
   });
+
+  it('exposes the error and required states on the combobox read by screen readers', () => {
+    const { rerender } = render(
+      <MISelect label="Status" options={options} value="" onChange={vi.fn()} />
+    );
+    const combobox = screen.getByRole('combobox', { name: 'Status' });
+
+    expect(combobox).toHaveAttribute('aria-invalid', 'false');
+    expect(combobox).not.toHaveAttribute('aria-required');
+
+    rerender(
+      <MISelect
+        label="Status"
+        options={options}
+        value=""
+        onChange={vi.fn()}
+        required
+        error
+        helperText="Choose a status"
+      />
+    );
+
+    expect(combobox).toHaveAttribute('aria-invalid', 'true');
+    expect(combobox).toHaveAttribute('aria-required', 'true');
+    expect(combobox).toHaveAccessibleDescription('Choose a status');
+  });
+
+  it.each([{}, { name: 'page-size' }, { id: 'page-size' }])(
+    // With a name or an id MUI points aria-labelledby to the field itself: by the accname
+    // spec (and in Chrome) the field's own aria-label is then used, not its value
+    'keeps the aria-label name without a label, also with %o',
+    (extraProps) => {
+      render(
+        <MISelect
+          label={null}
+          options={options}
+          value="1"
+          onChange={vi.fn()}
+          inputProps={{ 'aria-label': 'Page size' }}
+          {...extraProps}
+        />
+      );
+
+      expect(screen.getByRole('combobox')).toHaveAccessibleName('Page size');
+    }
+  );
 
   it('forwards the ref to the root element', () => {
     const ref = createRef<HTMLDivElement>();

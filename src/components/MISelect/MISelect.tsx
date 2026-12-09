@@ -7,6 +7,7 @@ import {
   forwardRef,
   useId,
   useState,
+  type HTMLAttributes,
   type MouseEvent,
   type ReactElement,
   type ReactNode,
@@ -16,7 +17,7 @@ import { MIChip } from '../MIChip';
 import { MIHelperTextError } from '../MIHelperTextError';
 import { MIFormControl, MIFormHelperText } from '../MIForm';
 import MISelectItem from './MISelectItem';
-import { StyledInputLabel, StyledSelect } from './styles';
+import { formControlMinWidth, StyledInputLabel, StyledSelect } from './styles';
 
 export type MISelectOption = {
   value: string | number;
@@ -62,39 +63,65 @@ export type MISelectProps = Omit<
   options: ReadonlyArray<MISelectOption>;
   renderOptions?: (option: MISelectOption) => ReactElement;
   fullWidth?: boolean;
-  getChipDeleteAriaLabel?: (label: ReactNode) => string;
+  /**
+   * Accessible name of the button that removes a chip, in multiple selection. It receives the
+   * whole option, not just its label: a label can be markup (e.g. `<strong>Comune</strong> di
+   * Milano`), which would become "[object Object]" in a string.
+   */
+  getChipDeleteAriaLabel?: (option: MISelectOption) => string;
 };
 
 const renderSelectedChips = (
   selectedValues: unknown,
   options: ReadonlyArray<MISelectOption>,
   onDelete: (value: unknown) => (event: MouseEvent) => void,
-  getChipDeleteAriaLabel?: (label: ReactNode) => string,
+  getChipDeleteAriaLabel?: (option: MISelectOption) => string,
   disabled = false
 ): ReactNode => {
   if (!Array.isArray(selectedValues)) {
     return null;
   }
 
-  const optionLabels = new Map<unknown, ReactNode>(
-    options.map((option) => [option.value, option.label])
+  const optionsByValue = new Map<unknown, MISelectOption>(
+    options.map((option) => [option.value, option])
   );
 
   return (
     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-      {selectedValues.map((value, index) => (
-        <MIChip
-          key={`${String(value)}-${index}`}
-          label={optionLabels.get(value) ?? String(value)}
-          disabled={disabled}
-          aria-label={getChipDeleteAriaLabel?.(optionLabels.get(value) ?? String(value))}
-          onMouseDown={(event) => event.stopPropagation()}
-          onDelete={disabled ? undefined : onDelete(value)}
-        />
-      ))}
+      {selectedValues.map((value, index) => {
+        // A value no longer among the options is shown, and named, by the value itself
+        const option = optionsByValue.get(value) ?? {
+          value: value as MISelectOption['value'],
+          label: String(value),
+        };
+
+        return (
+          <MIChip
+            key={`${String(value)}-${index}`}
+            // An option without a label (e.g. content given only through renderOptions) still
+            // shows its value, as before
+            label={option.label ?? String(value)}
+            disabled={disabled}
+            aria-label={getChipDeleteAriaLabel?.(option)}
+            onMouseDown={(event) => event.stopPropagation()}
+            onDelete={disabled ? undefined : onDelete(value)}
+          />
+        );
+      })}
     </Box>
   );
 };
+
+// Screen readers read the combobox, not the hidden native input where MUI puts aria-invalid and
+// required: the combobox gets both states. aria-invalid is "false" rather than unset, so the
+// field isn't announced as invalid before an error is shown.
+const getComboboxStateProps = (
+  error?: boolean,
+  required?: boolean
+): HTMLAttributes<HTMLDivElement> => ({
+  'aria-invalid': error ? 'true' : 'false',
+  'aria-required': required ? 'true' : undefined,
+});
 
 const MISelect = forwardRef<HTMLDivElement, MISelectProps>((props, ref) => {
   const generatedLabelId = useId();
@@ -176,6 +203,7 @@ const MISelect = forwardRef<HTMLDivElement, MISelectProps>((props, ref) => {
       error={props.error}
       fullWidth={fullWidth}
       required={props.required}
+      sx={fullWidth ? undefined : formControlMinWidth}
     >
       {hasLabel && <StyledInputLabel id={labelId}>{label}</StyledInputLabel>}
       <StyledSelect
@@ -189,6 +217,7 @@ const MISelect = forwardRef<HTMLDivElement, MISelectProps>((props, ref) => {
         onChange={handleChange}
         renderValue={resolvedRenderValue}
         IconComponent={KeyboardArrowDown}
+        SelectDisplayProps={getComboboxStateProps(props.error, props.required)}
       >
         {options.map((option) =>
           renderOptions ? (
@@ -205,13 +234,12 @@ const MISelect = forwardRef<HTMLDivElement, MISelectProps>((props, ref) => {
           )
         )}
       </StyledSelect>
-      {hasHelperText && (
-        props.error ? (
+      {hasHelperText &&
+        (props.error ? (
           <MIHelperTextError id={helperTextId}>{helperText}</MIHelperTextError>
         ) : (
           <MIFormHelperText id={helperTextId}>{helperText}</MIFormHelperText>
-        )
-      )}
+        ))}
     </MIFormControl>
   );
 });
