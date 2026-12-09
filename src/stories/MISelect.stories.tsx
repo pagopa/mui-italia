@@ -3,18 +3,14 @@ import { MIChip } from '@components/MIChip';
 import { MISingleDropdownItem } from '@components/MISingleDropdownItem';
 import {
   AccountBalance as AccountBalanceIcon,
+  CheckBoxOutlineBlank as CheckBoxOutlineBlankIcon,
   LocationOn as LocationOnIcon,
 } from '@mui/icons-material';
-import {
-  Box,
-  InputAdornment,
-  MenuItem,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
+import { Box, InputAdornment, MenuItem, Stack, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useEffect, useState } from 'react';
-import { MICheckbox } from '@components/MICheckbox';
+import { useEffect, useRef, useState } from 'react';
+import { breakpointsChromaticValues } from '@theme';
 
 type MISelectStoryArgs = React.ComponentProps<typeof MISelect> & {
   labelText: string;
@@ -105,7 +101,7 @@ const meta: Meta<MISelectStoryArgs> = {
     },
     selectedValue: {
       control: { type: 'text' },
-      description: 'Controllo Storybook: valore selezionato in modalita singola.',
+      description: 'Controllo Storybook: valore selezionato in modalità singola.',
       if: { arg: 'multiple', eq: false },
       table: {
         category: 'Storybook controls',
@@ -113,7 +109,7 @@ const meta: Meta<MISelectStoryArgs> = {
     },
     selectedValues: {
       control: { type: 'object' },
-      description: 'Controllo Storybook: valori selezionati in modalita multipla.',
+      description: 'Controllo Storybook: valori selezionati in modalità multipla.',
       if: { arg: 'multiple', eq: true },
       table: {
         category: 'Storybook controls',
@@ -149,7 +145,7 @@ const meta: Meta<MISelectStoryArgs> = {
     },
     name: {
       control: { type: 'text' },
-      description: 'Nome inoltrato all input nativo nascosto.',
+      description: 'Nome inoltrato all’input nativo nascosto.',
       table: {
         category: 'MISelect',
       },
@@ -169,9 +165,11 @@ const meta: Meta<MISelectStoryArgs> = {
     },
     getChipDeleteAriaLabel: {
       control: false,
-      description: 'Personalizza il nome accessibile del pulsante di rimozione di ciascun chip.',
+      description:
+        'Nome accessibile del pulsante che rimuove ciascun chip. Riceve l’opzione intera, non solo la label.',
       table: {
         category: 'MISelect',
+        type: { summary: '(option: MISelectOption) => string' },
       },
     },
     options: {
@@ -231,29 +229,29 @@ const meta: Meta<MISelectStoryArgs> = {
         : single;
 
     return (
-        <MISelect
-          fullWidth
-          options={BASIC_OPTIONS}
-          label={labelText}
-          multiple={multiple}
-          disabled={disabled}
-          error={error}
-          required={required}
-          name={name}
-          open={isOpen}
-          onOpen={() => setIsOpen(true)}
-          onClose={() => setIsOpen(false)}
-          value={value}
-          onChange={(event) => {
-            if (multiple) {
-              const next = event.target.value;
-              setMultipleValues(Array.isArray(next) ? next : [next]);
-              return;
-            }
-            setSingle(event.target.value as string);
-          }}
-          helperText={helperText}
-        />
+      <MISelect
+        fullWidth
+        options={BASIC_OPTIONS}
+        label={labelText}
+        multiple={multiple}
+        disabled={disabled}
+        error={error}
+        required={required}
+        name={name}
+        open={isOpen}
+        onOpen={() => setIsOpen(true)}
+        onClose={() => setIsOpen(false)}
+        value={value}
+        onChange={(event) => {
+          if (multiple) {
+            const next = event.target.value;
+            setMultipleValues(Array.isArray(next) ? next : [next]);
+            return;
+          }
+          setSingle(event.target.value as string);
+        }}
+        helperText={helperText}
+      />
     );
   },
 };
@@ -307,13 +305,109 @@ export const States: Story = {
   ),
 };
 
+// Recommended validation: the error appears only after an interaction (menu closed without a
+// choice, or a form submit), not on page load. Closing the menu moves the focus back to the
+// field, which is read with its error, so no live region announcement is needed.
+const ErrorAfterInteractionExample = () => {
+  const [value, setValue] = useState('');
+  const [touched, setTouched] = useState(false);
+  // onChange runs before onClose when an option is chosen: the ref already has the new value
+  const valueRef = useRef('');
+  const error = touched && value === '';
+
+  return (
+    <Box sx={{ width: '100%', maxWidth: 480 }}>
+      <MISelect
+        fullWidth
+        required
+        label="Stato della notifica"
+        options={STATUS_OPTIONS}
+        value={value}
+        error={error}
+        helperText={error ? 'Scegli uno stato' : undefined}
+        onChange={(event) => {
+          valueRef.current = event.target.value as string;
+          setValue(valueRef.current);
+        }}
+        onClose={() => setTouched(valueRef.current === '')}
+      />
+    </Box>
+  );
+};
+
+export const ErrorAfterInteraction: Story = {
+  name: 'Errore dopo l’interazione',
+  parameters: {
+    layout: 'padded',
+    controls: { hideNoControlsWarning: true },
+    docs: {
+      description: {
+        story:
+          'Campo obbligatorio che mostra l’errore solo dopo l’interazione: apri il menu e chiudilo senza scegliere (Esc o clic fuori). Il combobox ha aria-required="true" e aria-invalid="false" finché l’errore non è mostrato; chiuso il menu, il focus torna sul campo, che viene letto con il messaggio di errore.',
+      },
+    },
+  },
+  render: () => <ErrorAfterInteractionExample />,
+};
+
+const WidthExample = () => {
+  const [empty, setEmpty] = useState('');
+  const [organization, setOrganization] = useState('ufficio-permessi-ztl');
+
+  return (
+    <Box sx={{ width: '100%', maxWidth: 480, outline: '1px dashed', outlineOffset: 4 }}>
+      <Stack spacing={3}>
+        {/* In a block container: in a column Stack the field would stretch, as MUI TextField */}
+        <Box>
+          <MISelect
+            label="Senza fullWidth"
+            options={STATUS_OPTIONS}
+            value={empty}
+            onChange={(event) => setEmpty(event.target.value as string)}
+          />
+        </Box>
+        <MISelect
+          fullWidth
+          label="Con fullWidth"
+          options={STATUS_OPTIONS}
+          value={empty}
+          onChange={(event) => setEmpty(event.target.value as string)}
+        />
+        <MISelect
+          fullWidth
+          label="Ente"
+          options={ORGANIZATION_OPTIONS.map(({ value, label }) => ({ value, label }))}
+          value={organization}
+          onChange={(event) => setOrganization(event.target.value as string)}
+        />
+      </Stack>
+    </Box>
+  );
+};
+
+export const Width: Story = {
+  name: 'Larghezza',
+  parameters: {
+    layout: 'padded',
+    controls: { hideNoControlsWarning: true },
+    chromatic: { viewports: breakpointsChromaticValues },
+    docs: {
+      description: {
+        story:
+          'Il bordo tratteggiato è lo spazio disponibile (al massimo 480px). Senza fullWidth, in un contenitore a blocco, il campo è largo almeno 272px, o tutto lo spazio disponibile se è meno; in uno Stack verticale si allarga, come il TextField di MUI. Con fullWidth occupa tutto lo spazio. Il menu è largo almeno quanto il campo e le opzioni lunghe vanno a capo.',
+      },
+    },
+  },
+  render: () => <WidthExample />,
+};
+
 export const SingleAndMultiple: Story = {
   parameters: {
     controls: { hideNoControlsWarning: true },
     docs: {
       description: {
         story:
-          'Confronto tra selezione singola e multipla. In modalita multipla, i valori selezionati vengono mostrati come MIChip.',
+          'Confronto tra selezione singola e multipla. In modalità multipla, i valori selezionati vengono mostrati come MIChip.',
       },
     },
   },
@@ -338,12 +432,13 @@ export const SingleAndMultiple: Story = {
           multiple
           value={multipleValue}
           onChange={(event) => setMultipleValue(event.target.value)}
+          // Translated name of each chip's remove button; the default is "Delete"
+          getChipDeleteAriaLabel={(option) => `Rimuovi ${String(option.label)}`}
         />
       </Stack>
     );
   },
 };
-
 
 export const CustomOptions: Story = {
   parameters: {
@@ -351,7 +446,7 @@ export const CustomOptions: Story = {
     docs: {
       description: {
         story:
-          'renderOptions sostituisce MISelectItem con un componente personalizzato. Il componente deve inoltrare ref e props MUI e ricevere value, disabled e il contenuto dell opzione.',
+          'renderOptions sostituisce MISelectItem con un componente personalizzato. Il componente deve inoltrare ref e props MUI e ricevere value, disabled e il contenuto dell’opzione.',
       },
     },
   },
@@ -393,89 +488,97 @@ export const WithSingleDropdownItems: Story = {
       'uo-aoo',
     ]);
 
-    
     return (
-        <MISelect
-          label="Cerca per erogatore"
-          multiple
-          options={ORGANIZATION_OPTIONS}
-          value={selectedValues}
-          onChange={(event) => {
-            const nextValue = event.target.value;
-            setSelectedValues(
-              Array.isArray(nextValue) ? nextValue.map(String) : [String(nextValue)]
-            );
-          }}
-          renderValue={() => (
-            <MIChip label={selectedValues.length} onDelete={() => setSelectedValues([])} />
-          )}
-          renderOptions={(option) => {
-            const organization = ORGANIZATION_OPTIONS.find((item) => item.value === option.value);
-            const isSelected = selectedValues.includes(String(option.value));
-            
+      <MISelect
+        label="Cerca per erogatore"
+        multiple
+        options={ORGANIZATION_OPTIONS}
+        value={selectedValues}
+        onChange={(event) => {
+          const nextValue = event.target.value;
+          setSelectedValues(Array.isArray(nextValue) ? nextValue.map(String) : [String(nextValue)]);
+        }}
+        // A count alone ("3") doesn't say what it counts: the chip says what is selected
+        renderValue={() => (
+          <MIChip
+            label={
+              selectedValues.length === 1
+                ? '1 ente selezionato'
+                : `${selectedValues.length} enti selezionati`
+            }
+            deleteIconAriaLabel="Rimuovi tutti gli enti"
+            onDelete={() => setSelectedValues([])}
+          />
+        )}
+        renderOptions={(option) => {
+          const organization = ORGANIZATION_OPTIONS.find((item) => item.value === option.value);
+          const isSelected = selectedValues.includes(String(option.value));
 
-            return (
-              <MISingleDropdownItem
-                value={option.value}
-                centralSlot={
-                  <>
-                    <Typography
-                      component="span"
-                      variant='subtitle1'
-                      sx={(theme) => ({
-                        fontSize: theme.typography.pxToRem(14),
-                        lineHeight: theme.typography.pxToRem(24),
-                      })}
-                    >
-                      {organization?.label}
-                    </Typography>
-                    {organization?.description && (
-                      <Typography
-                        component="span"
-                        variant="subtitle2"
-                        sx={(theme) => ({
-                          color: theme.palette.text.secondary,
-                          fontSize: theme.typography.pxToRem(14),
-                          lineHeight: theme.typography.pxToRem(20),
-                        })}
-                      >
-                        {organization.description}
-                      </Typography>
-                    )}
-                  </>
-                }
-                leftSlot={
-                  <Box
+          return (
+            <MISingleDropdownItem
+              value={option.value}
+              centralSlot={
+                <>
+                  <Typography
                     component="span"
+                    variant="subtitle1"
                     sx={(theme) => ({
-                      alignItems: 'center',
-                      backgroundColor: theme.colors.neutral.grey[50],
-                      borderRadius: 1,
-                      color: theme.colors.neutral.grey[300],
-                      display: 'inline-flex',
-                      height: 32,
-                      justifyContent: 'center',
-                      width: 32,
+                      fontSize: theme.typography.pxToRem(14),
+                      lineHeight: theme.typography.pxToRem(24),
                     })}
                   >
-                    <AccountBalanceIcon fontSize="small" />
-                  </Box>
-                }
-                rightSlot={
-                  isSelected ? undefined : (
-                    <MICheckbox
-                      checked={false}
-                      disableRipple
-                      inputProps={{ 'aria-hidden': true }}
-                      tabIndex={-1}
-                      sx={{ p: 0, pointerEvents: 'none' }}
-                    />
-                  )
-                }
-              />
-            );
-          }}
-        />
+                    {organization?.label}
+                  </Typography>
+                  {organization?.description && (
+                    // A full stop read only by screen readers separates name and organization:
+                    // "Direzione Mobilità. Comune di Milano"
+                    <Box component="span" sx={visuallyHidden}>
+                      .{' '}
+                    </Box>
+                  )}
+                  {organization?.description && (
+                    <Typography
+                      component="span"
+                      variant="subtitle2"
+                      sx={(theme) => ({
+                        color: theme.palette.text.secondary,
+                        fontSize: theme.typography.pxToRem(14),
+                        lineHeight: theme.typography.pxToRem(20),
+                      })}
+                    >
+                      {organization.description}
+                    </Typography>
+                  )}
+                </>
+              }
+              leftSlot={
+                <Box
+                  component="span"
+                  sx={(theme) => ({
+                    alignItems: 'center',
+                    backgroundColor: theme.colors.neutral.grey[50],
+                    borderRadius: 1,
+                    color: theme.colors.neutral.grey[300],
+                    display: 'inline-flex',
+                    height: 32,
+                    justifyContent: 'center',
+                    width: 32,
+                  })}
+                >
+                  <AccountBalanceIcon fontSize="small" />
+                </Box>
+              }
+              // Decorative empty box for the unselected options: no form control inside an
+              // option (aria-selected already tells screen readers the state)
+              rightSlot={
+                isSelected ? undefined : (
+                  <CheckBoxOutlineBlankIcon aria-hidden="true" sx={{ color: 'text.primary' }} />
+                )
+              }
+            />
+          );
+        }}
+      />
     );
   },
 };
@@ -507,5 +610,3 @@ export const WithDecorativeIcon: Story = {
     </Stack>
   ),
 };
-
-

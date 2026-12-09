@@ -1,16 +1,15 @@
 'use client';
 
+import { CheckBox as CheckBoxIcon } from '@mui/icons-material';
 import { MenuItem as MuiMenuItem } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
-export const Root = styled(MuiMenuItem, {
-  shouldForwardProp: () => true,
-})(({ theme }) => {
+import { optionFocusVisibleStyles } from '../MISelect/optionStyles';
+
+export const Root = styled(MuiMenuItem)(({ theme }) => {
   const selectedBackground = alpha(theme.palette.primary.main, 0.08);
 
-
   return {
-    width: theme.spacing(34),
     alignItems: 'center',
     backgroundColor: theme.palette.background.paper,
     minHeight: 'auto',
@@ -26,16 +25,13 @@ export const Root = styled(MuiMenuItem, {
     '&:hover': {
       backgroundColor: theme.palette.action.hover,
     },
-    '&:focus-visible': {
-      outline: `2px solid ${theme.palette.primary.main}`,
-      outlineOffset: '-2px',
-    },
     '&.Mui-selected': {
       backgroundColor: selectedBackground,
       '&:hover': {
         backgroundColor: selectedBackground,
       },
     },
+    ...optionFocusVisibleStyles(theme),
   };
 });
 
@@ -64,3 +60,10 @@ export const RightSlot = styled('span')({
   display: 'inline-flex',
   flex: '0 0 auto',
 });
+
+// Same look as the checked MICheckbox (24px, primary), but decorative
+export const SelectedIcon = styled(CheckBoxIcon)(({ theme }) => ({
+  color: theme.palette.primary.main,
+  flex: '0 0 auto',
+  fontSize: theme.typography.pxToRem(24),
+}));

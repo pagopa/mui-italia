@@ -104,6 +104,14 @@ describe('MIPagination', () => {
     });
   });
 
+  it('wraps the pages below the items per page select when space runs out', () => {
+    const { getByRole } = render(
+      <MIPagination count={5} itemsPerPageOptions={{ limit: 10, onLimitChange: vi.fn() }} />
+    );
+
+    expect(getByRole('navigation').parentElement).toHaveStyle({ flexWrap: 'wrap' });
+  });
+
   describe('itemsPerPageOptions', () => {
     const openSelect = (getByTestId: ReturnType<typeof render>['getByTestId']) =>
       fireEvent.mouseDown(getByTestId('items-per-page-select').querySelector('[role="combobox"]')!);
@@ -113,24 +121,55 @@ describe('MIPagination', () => {
       expect(queryByTestId('items-per-page-select')).not.toBeInTheDocument();
     });
 
-    it('uses the localized fallback and lets callers override it on mobile', () => {
+    it('names the select with the default or translated label, on mobile too', () => {
       window.matchMedia = createMatchMedia(400);
-      const itemsPerPageOptions = { limit: 10, onLimitChange: vi.fn(), locale: 'en' as const };
-      const { getByRole, queryByText, rerender } = render(
+      const itemsPerPageOptions = { limit: 10, onLimitChange: vi.fn() };
+      const { getByRole, rerender } = render(
         <MIPagination count={5} itemsPerPageOptions={itemsPerPageOptions} />
       );
 
-      expect(getByRole('combobox', { name: 'Rows perpage' })).toHaveTextContent('10');
-      expect(queryByText('Rows perpage')).not.toBeInTheDocument();
+      expect(getByRole('combobox', { name: 'Rows per page' })).toHaveTextContent('10');
 
       rerender(
         <MIPagination
           count={5}
-          itemsPerPageOptions={{ ...itemsPerPageOptions, label: 'Results per page' }}
+          itemsPerPageOptions={{ ...itemsPerPageOptions, label: 'Righe per pagina' }}
         />
       );
 
-      expect(getByRole('combobox', { name: 'Results per page' })).toHaveTextContent('10');
+      expect(getByRole('combobox', { name: 'Righe per pagina' })).toHaveTextContent('10');
+    });
+
+    it('keeps ids unique and names distinct with two paginations in the same page', () => {
+      const { getAllByRole } = render(
+        <>
+          <MIPagination
+            count={5}
+            aria-label="Paginazione notifiche"
+            itemsPerPageOptions={{
+              limit: 10,
+              onLimitChange: vi.fn(),
+              label: 'Notifiche per pagina',
+            }}
+          />
+          <MIPagination
+            count={5}
+            aria-label="Paginazione pagamenti"
+            itemsPerPageOptions={{
+              limit: 10,
+              onLimitChange: vi.fn(),
+              label: 'Pagamenti per pagina',
+            }}
+          />
+        </>
+      );
+
+      const [first, second] = getAllByRole('combobox');
+      expect(first).toHaveAccessibleName('Notifiche per pagina');
+      expect(second).toHaveAccessibleName('Pagamenti per pagina');
+      const ids = Array.from(document.querySelectorAll('[id]')).map((element) => element.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(document.getElementById('items-per-page-select')).not.toBeInTheDocument();
     });
 
     it('renders the default options when itemsPerPageOptions.options is not provided', () => {
