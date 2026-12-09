@@ -22,7 +22,6 @@ export * from './MIAvatar';
 export * from './MIBoxedModule';
 export * from './MIBreadcrumbs';
 export * from './MIButton';
-export * from './MIChip';
 export * from './MICheckbox';
 export * from './MIDialog';
 export * from './MIIconButton';
