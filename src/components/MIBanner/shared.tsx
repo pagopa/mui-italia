@@ -1,8 +1,9 @@
-import type { ElementType } from 'react';
 import { Close as CloseIcon } from '@mui/icons-material';
-import { Box, Button, Chip, IconButton, Typography, styled } from '@mui/material';
+import { Box, Typography, styled } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
-import { ButtonNaked } from '@components/ButtonNaked';
+import { MIIconButton } from '@components/MIIconButton';
+import { MIChip } from '@components/MIChip';
+import { MIButton } from '@components/MIButton';
 import type {
   BannerColorStyle,
   BannerCTA,
@@ -40,35 +41,24 @@ export function CloseButton({
   ariaLabel,
 }: Readonly<{ onClose: () => void; ariaLabel: string }>) {
   return (
-    <IconButton
+    <MIIconButton
       onClick={onClose}
-      size="small"
       sx={{ color: (theme) => theme.colors.neutral.black }}
       aria-label={ariaLabel}
     >
       <CloseIcon fontSize="small" />
-    </IconButton>
+    </MIIconButton>
   );
 }
 
 export function BadgeChip({ text }: Readonly<{ text: string }>) {
   return (
-    <Chip
+    <MIChip
+      color="highlight"
       label={text}
-      size="small"
+      wrapLabel
       sx={{
-        fontWeight: 600,
         alignSelf: 'flex-start',
-        '&.MuiChip-root': {
-          backgroundColor: (theme) => theme.colors.turquoise[50],
-          color: (theme) => theme.colors.turquoise[850],
-        },
-        '& .MuiChip-label': {
-          fontSize: '12px',
-          whiteSpace: 'normal',
-          overflowWrap: 'anywhere',
-          wordBreak: 'break-word',
-        },
       }}
     />
   );
@@ -91,69 +81,30 @@ export function Cta({
   ariaLabelledBy?: string;
   sx?: SxProps<Theme>;
 }>) {
-  const isLink = 'href' in cta;
-
-  let target: '_self' | '_blank' | undefined;
-  let rel: string | undefined;
-
-  if (isLink) {
-    target = cta.target ?? '_self';
-
-    if (target === '_blank') {
-      rel = cta.rel ?? 'noopener noreferrer';
-    } else {
-      rel = cta.rel;
-    }
-  }
-
-  const commonProps = {
-    id,
-    'aria-labelledby': ariaLabelledBy,
-    onClick: 'onClick' in cta ? cta.onClick : undefined,
-    component: (isLink ? 'a' : 'button') as ElementType,
-    href: isLink ? cta.href : undefined,
-    target: isLink ? target : undefined,
-    rel: isLink ? rel : undefined,
-  };
-
-  if (kind === 'contained') {
-    return (
-      <Button
-        {...commonProps}
-        variant="contained"
-        sx={{
-          borderRadius: '8px',
-          textTransform: 'none',
-          fontWeight: 600,
-          backgroundColor: (theme) => theme.colors.blue[500],
-          fontSize: '14px',
-          px: 2,
-          whiteSpace: 'nowrap',
-          alignSelf,
-          ...sx,
-        }}
-      >
-        {cta.label}
-      </Button>
-    );
-  }
+  const isLink = cta.href !== undefined;
+  const linkProps = isLink
+    ? {
+        href: cta.href,
+        target: cta.target ?? '_self',
+        rel: cta.target === '_blank' ? (cta.rel ?? 'noopener noreferrer') : cta.rel,
+      }
+    : { onClick: cta.onClick };
+  const isContained = kind === 'contained';
 
   return (
-    <ButtonNaked
-      {...commonProps}
+    <MIButton
+      id={id}
+      aria-labelledby={ariaLabelledBy}
+      variant={isContained ? 'contained' : 'text'}
+      {...linkProps}
       sx={{
-        p: 0,
-        minWidth: 'auto',
-        fontWeight: 600,
-        fontSize: variant === 'tertiary' ? '16px' : '14px',
-        color: (theme) => theme.colors.blue[500],
-        textDecoration: 'none',
+        ...(!isContained && { fontSize: variant === 'tertiary' ? '16px' : '14px' }),
         alignSelf,
         ...sx,
       }}
     >
       {cta.label}
-    </ButtonNaked>
+    </MIButton>
   );
 }
 

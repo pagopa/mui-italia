@@ -26,13 +26,22 @@ const meta: Meta<MIChipStoryArgs> = {
   parameters: {
     layout: 'centered',
     controls: {
-      include: ['label', 'color', 'variant', 'aria-label', 'deleteIconAriaLabel', 'deletable'],
+      include: [
+        'label',
+        'color',
+        'variant',
+        'wrapLabel',
+        'aria-label',
+        'deleteIconAriaLabel',
+        'deletable',
+      ],
     },
   },
   args: {
     label: 'Consegnata',
     color: 'default',
     variant: 'filled',
+    wrapLabel: false,
     'aria-label': 'Clicca per cancellare',
     deletable: false,
   },
@@ -63,6 +72,15 @@ const meta: Meta<MIChipStoryArgs> = {
       },
       description: 'Variante visiva del chip.',
     },
+    wrapLabel: {
+      control: { type: 'boolean' },
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+      description:
+        'Se attivo, le etichette lunghe vanno a capo su più righe. Altrimenti restano su una riga e vengono troncate con i puntini di sospensione.',
+    },
     'aria-label': {
       control: { type: 'text' },
       table: {
@@ -81,20 +99,29 @@ const meta: Meta<MIChipStoryArgs> = {
     },
   },
   render: (args) => {
-    const { deletable, color, variant, label, 'aria-label': ariaLabel, deleteIconAriaLabel } = args;
+    const {
+      deletable,
+      color,
+      variant,
+      label,
+      wrapLabel,
+      'aria-label': ariaLabel,
+      deleteIconAriaLabel,
+    } = args;
     if (color === 'neutral' && deletable) {
       return (
         <MIChip
           label={label}
           color="neutral"
           variant="filled"
+          wrapLabel={wrapLabel}
           onDelete={() => alert('Cliccato!')}
           aria-label={ariaLabel}
           deleteIconAriaLabel={deleteIconAriaLabel}
         />
       );
     }
-    return <MIChip label={label} color={color} variant={variant} />;
+    return <MIChip label={label} color={color} variant={variant} wrapLabel={wrapLabel} />;
   },
 };
 
@@ -161,6 +188,41 @@ export const Deletable: Story = {
       },
     },
   },
+};
+
+const LONG_LABEL = 'Pratica in attesa di verifica da parte dell’ente competente';
+const UNBROKEN_LABEL = 'Codiceidentificativopraticamoltolungosenzaspazi';
+
+const LongLabelGroup = ({ wrapLabel }: { wrapLabel: boolean }) => (
+  <Stack spacing={1} alignItems="flex-start" sx={{ width: 240 }}>
+    <MIChip label={LONG_LABEL} color="highlight" wrapLabel={wrapLabel} />
+    <MIChip label={UNBROKEN_LABEL} color="info" wrapLabel={wrapLabel} />
+    <MIChip
+      label="Filtro attivo con un’etichetta molto lunga"
+      color="neutral"
+      wrapLabel={wrapLabel}
+      onDelete={handleDelete}
+      aria-label="Rimuovi filtro"
+    />
+  </Stack>
+);
+
+export const LongLabel: Story = {
+  parameters: {
+    controls: { hideNoControlsWarning: true },
+    docs: {
+      description: {
+        story:
+          'Di default le etichette lunghe restano su una riga e vengono troncate. Con wrapLabel vanno a capo all’interno del contenitore.',
+      },
+    },
+  },
+  render: () => (
+    <Stack direction="row" spacing={4} alignItems="flex-start">
+      <LongLabelGroup wrapLabel={false} />
+      <LongLabelGroup wrapLabel />
+    </Stack>
+  ),
 };
 
 export const Accessibility: Story = {
