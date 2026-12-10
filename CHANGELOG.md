@@ -1,3 +1,18 @@
+# [2.9.0-RC.3](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **M20DS-129:** update button and chip in MIBanner ([#768](https://github.com/pagopa/mui-italia/issues/768)) ([9c8415f](https://github.com/pagopa/mui-italia/commit/9c8415f14df8d606ead5581ad8f6f2bae302d061))
+* **A2-5901:** improve HTML semantics in shared components to address heading a11y issues ([#817](https://github.com/pagopa/mui-italia/issues/817)) ([d7b5286](https://github.com/pagopa/mui-italia/commit/d7b52861c2175462265a101a3867b237da00795b))
+* **M20DS-178:** MISelect accessibility, width and Figma alignment ([#816](https://github.com/pagopa/mui-italia/issues/816)) ([34231e4](https://github.com/pagopa/mui-italia/commit/34231e4b31e2bddbf04e20532b8f7f93f9b14c32))
+* **A2-5301:** set aria-haspopup on desktop and mobile AccountDropdown buttons ([#815](https://github.com/pagopa/mui-italia/issues/815)) ([3174713](https://github.com/pagopa/mui-italia/commit/3174713337a68b91b3b2f97fce7395495147121e))
+* **A2-3523:** expose collapsed state in AccountDropdown ([#812](https://github.com/pagopa/mui-italia/issues/812)) ([de490cc](https://github.com/pagopa/mui-italia/commit/de490ccfbecbdbcdb69a26dd205b2ef3d29e6049))
+
+
+### Build System
+
+* **deps:** bump @fontsource/dm-mono from 4.5.10 to 5.3.0 ([#801](https://github.com/pagopa/mui-italia/issues/801)) ([b018e1c](https://github.com/pagopa/mui-italia/commit/b018e1c251f042da431a3c0753b27896fa57e749))
 # [2.9.0-RC.2](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.2) (2026-11-26)
 
 
