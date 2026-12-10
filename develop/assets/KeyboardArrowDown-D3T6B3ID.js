@@ -1,1 +1,0 @@
-import{j as o}from"./iframe-B9GV8ueC.js";import{c as r}from"./createSvgIcon-DXOCs4ci.js";const s=r(o.jsx("path",{d:"M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"}),"KeyboardArrowDown");export{s as K};

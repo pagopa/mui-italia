@@ -1,0 +1,1 @@
+import{s as t}from"./styled-C90VEp9A.js";import{c as r}from"./createStack-BPYB9sG0.js";import{u as s}from"./DefaultPropsProvider-DuIoK-Qf.js";const c=r({createStyledComponent:t("div",{name:"MuiStack",slot:"Root",overridesResolver:(o,e)=>e.root}),useThemeProps:o=>s({props:o,name:"MuiStack"})});export{c as S};
