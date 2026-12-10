@@ -3,7 +3,7 @@ import { ButtonProps } from '@mui/material/Button';
 
 type PickedButtonProps = Pick<
   ButtonProps,
-  'fullWidth' | 'endIcon' | 'startIcon' | 'size' | 'sx' | 'href' | 'target' | 'rel'
+  'fullWidth' | 'endIcon' | 'startIcon' | 'size' | 'sx' | 'href'
 >;
 
 export enum MIButtonLoaderType {
@@ -23,6 +23,8 @@ export type MIButtonVariant = 'contained' | 'outlined' | 'text';
 interface MIButtonBaseProps
   extends PickedButtonProps,
     React.ButtonHTMLAttributes<HTMLButtonElement> {
+  target?: React.AnchorHTMLAttributes<HTMLAnchorElement>['target'];
+  rel?: React.AnchorHTMLAttributes<HTMLAnchorElement>['rel'];
   color?: MIButtonColor;
   isLoading?: boolean;
   loaderType?: MIButtonLoaderType;
