@@ -1,7 +1,7 @@
 'use client';
 
 import { CloseRounded as CloseRoundedIcon } from '@mui/icons-material';
-import { ChipProps, Chip as MuiChip, styled, SxProps, useTheme } from '@mui/material';
+import { ChipProps, Chip as MuiChip, styled, SxProps, useTheme, CSSObject } from '@mui/material';
 import { EventHandler, forwardRef, KeyboardEvent } from 'react';
 
 type AllowedMIChipColors =
@@ -37,7 +37,7 @@ export type MIChipProps = StandardMIChipProps | DeletableMIChipProps;
 
 type StyledChipProps = { customColor: AllowedMIChipColors; wrapLabel: boolean };
 
-const getLabelWrapStyles = (wrapLabel: boolean) =>
+const getLabelWrapStyles = (wrapLabel: boolean): CSSObject =>
   wrapLabel
     ? {
         whiteSpace: 'normal',
