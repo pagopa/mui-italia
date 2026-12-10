@@ -1,7 +1,7 @@
 'use client';
 
 import { CloseRounded as CloseRoundedIcon } from '@mui/icons-material';
-import { ChipProps, Chip as MuiChip, styled, SxProps, useTheme } from '@mui/material';
+import { ChipProps, Chip as MuiChip, styled, SxProps, useTheme, CSSObject } from '@mui/material';
 import { EventHandler, forwardRef, KeyboardEvent } from 'react';
 
 type AllowedMIChipColors =
@@ -15,6 +15,7 @@ type AllowedMIChipColors =
 
 type BaseMIChipProps = Omit<ChipProps, 'color' | 'deleteIcon' | 'onClick' | 'onDelete' | 'size'> & {
   sx?: SxProps;
+  wrapLabel?: boolean;
 };
 
 // Props for the standard mode
@@ -34,9 +35,21 @@ type DeletableMIChipProps = BaseMIChipProps & {
 
 export type MIChipProps = StandardMIChipProps | DeletableMIChipProps;
 
+type StyledChipProps = { customColor: AllowedMIChipColors; wrapLabel: boolean };
+
+const getLabelWrapStyles = (wrapLabel: boolean): CSSObject =>
+  wrapLabel
+    ? {
+        whiteSpace: 'normal',
+        textOverflow: 'clip',
+        overflowWrap: 'anywhere',
+        wordBreak: 'break-word',
+      }
+    : { whiteSpace: 'nowrap', textOverflow: 'ellipsis' };
+
 const StyledChip = styled(MuiChip, {
-  shouldForwardProp: (prop) => prop !== 'customColor',
-})<{ customColor: AllowedMIChipColors }>(({ theme, customColor, variant = 'filled' }) => ({
+  shouldForwardProp: (prop) => prop !== 'customColor' && prop !== 'wrapLabel',
+})<StyledChipProps>(({ theme, customColor, wrapLabel, variant = 'filled' }) => ({
   height: 'auto',
   borderRadius: theme.spacing(5),
   wordWrap: 'break-word',
@@ -46,6 +59,7 @@ const StyledChip = styled(MuiChip, {
     lineHeight: 1.5,
     letterSpacing: 0.5,
     padding: `3px ${theme.spacing(1)}`,
+    ...getLabelWrapStyles(wrapLabel),
   },
   '& .MuiChip-deleteIcon': {
     color: theme.colors.blue[500],
@@ -126,6 +140,7 @@ const MIChip = forwardRef<HTMLDivElement, MIChipProps>((props, ref) => {
     sx,
     label,
     onDelete,
+    wrapLabel = false,
     'aria-label': ariaLabel,
     deleteIconAriaLabel,
     role,
@@ -165,6 +180,7 @@ const MIChip = forwardRef<HTMLDivElement, MIChipProps>((props, ref) => {
   return (
     <StyledChip
       customColor={color}
+      wrapLabel={wrapLabel}
       label={label}
       onDelete={onDelete}
       deleteIcon={<CloseRoundedIcon {...deleteIconProps} />}

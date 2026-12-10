@@ -34,4 +34,54 @@ describe('MIChip', () => {
 
     expect(handleDelete).toHaveBeenCalledTimes(1);
   });
+
+  describe('wrapLabel', () => {
+    const LONG_LABEL = 'Etichetta molto lunga '.repeat(8).trim();
+    const UNBROKEN_LABEL = 'EtichettaSenzaSpaziMoltoLungaChePotrebbeTracimare'.repeat(3);
+    const getLabel = (container: HTMLElement) => {
+      const label = container.querySelector('.MuiChip-label');
+      return label ? getComputedStyle(label) : undefined;
+    };
+
+    it.each([
+      ['default', undefined],
+      ['false', false],
+    ])('truncates long labels on a single line by default (%s)', (_, wrapLabel) => {
+      const { container } = render(<MIChip label={LONG_LABEL} wrapLabel={wrapLabel} />);
+      const style = getLabel(container);
+
+      expect(style?.whiteSpace).toBe('nowrap');
+      expect(style?.textOverflow).toBe('ellipsis');
+    });
+
+    it.each([LONG_LABEL, UNBROKEN_LABEL])('wraps long labels when wrapLabel is set', (label) => {
+      const { container } = render(<MIChip label={label} wrapLabel />);
+      const style = getLabel(container);
+
+      expect(style?.whiteSpace).toBe('normal');
+      expect(style?.overflowWrap).toBe('anywhere');
+    });
+
+    it('wraps long labels in a deletable chip', () => {
+      const { container } = render(
+        <MIChip label={LONG_LABEL} wrapLabel onDelete={vi.fn()} aria-label="Rimuovi" />
+      );
+
+      expect(getLabel(container)?.whiteSpace).toBe('normal');
+    });
+
+    it('updates the wrapping when the prop changes', () => {
+      const { container, rerender } = render(<MIChip label={LONG_LABEL} wrapLabel />);
+      expect(getLabel(container)?.whiteSpace).toBe('normal');
+
+      rerender(<MIChip label={LONG_LABEL} wrapLabel={false} />);
+      expect(getLabel(container)?.whiteSpace).toBe('nowrap');
+    });
+
+    it('does not forward wrapLabel to the DOM', () => {
+      const { container } = render(<MIChip label={LONG_LABEL} wrapLabel />);
+
+      expect(container.querySelector('[wraplabel]')).toBeNull();
+    });
+  });
 });
