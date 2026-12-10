@@ -71,13 +71,15 @@ describe('MIButton', () => {
   ])('renders an href as a link with the $name variant', ({ variant, variantClass }) => {
     const variantProps = variant === undefined ? {} : { variant };
     render(
-      <MIButton href="/destination" {...variantProps}>
+      <MIButton href="/destination" target="_blank" rel="noopener noreferrer" {...variantProps}>
         button-link
       </MIButton>
     );
 
     const link = screen.getByRole('link', { name: 'button-link' });
     expect(link).toHaveAttribute('href', '/destination');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     expect(link).toHaveClass(variantClass);
   });
 });
