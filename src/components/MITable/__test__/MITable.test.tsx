@@ -283,6 +283,65 @@ describe('MITable', () => {
     expect(screen.queryByText('Qui vedrai le tue notifiche')).not.toBeInTheDocument();
   });
 
+  describe('empty state', () => {
+    const emptyState = {
+      pictogram: <svg data-testid="pictogram" />,
+      title: 'Nessun avviso trovato',
+      description: 'Prova con altri filtri.',
+      action: <button type="button">Rimuovi filtri</button>,
+    };
+    const pagination = { count: 0, page: 1, onChange: vi.fn() };
+
+    it.each([1280, 400])(
+      'replaces the table and the pagination when there are no rows (%ipx)',
+      (width) => {
+        window.matchMedia = createMatchMedia(width);
+        render(
+          <MITable columns={columns} rows={[]} emptyState={emptyState} pagination={pagination} />
+        );
+
+        expect(screen.getByText('Nessun avviso trovato')).toBeInTheDocument();
+        expect(screen.getByText('Prova con altri filtri.')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Rimuovi filtri' })).toBeInTheDocument();
+        expect(screen.getByTestId('pictogram').parentElement).toHaveAttribute(
+          'aria-hidden',
+          'true'
+        );
+        expect(screen.queryByRole('table')).not.toBeInTheDocument();
+        expect(screen.queryByRole('columnheader')).not.toBeInTheDocument();
+        expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+      }
+    );
+
+    it('renders only the title when the other parts are not provided', () => {
+      window.matchMedia = createMatchMedia(1280);
+      const { container } = render(
+        <MITable columns={columns} rows={[]} emptyState={{ title: 'Nessun avviso' }} />
+      );
+
+      expect(screen.getByText('Nessun avviso')).toBeInTheDocument();
+      expect(container.querySelector('[aria-hidden="true"]')).not.toBeInTheDocument();
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    });
+
+    it('shows the loading rows, not the message, while loading', () => {
+      window.matchMedia = createMatchMedia(1280);
+      render(<MITable columns={columns} rows={[]} emptyState={emptyState} isLoading />);
+
+      expect(screen.queryByText('Nessun avviso trovato')).not.toBeInTheDocument();
+      expect(screen.getByRole('table')).toHaveAttribute('aria-busy', 'true');
+    });
+
+    it('shows the table when rows arrive', () => {
+      window.matchMedia = createMatchMedia(1280);
+      const { rerender } = render(<MITable columns={columns} rows={[]} emptyState={emptyState} />);
+
+      rerender(<MITable columns={columns} rows={rows} emptyState={emptyState} />);
+      expect(screen.queryByText('Nessun avviso trovato')).not.toBeInTheDocument();
+      expect(screen.getByRole('table')).toBeInTheDocument();
+    });
+  });
+
   it('passes each row and its index to getRowId', () => {
     const getRowId = vi.fn((row: Row) => row.id);
     render(<MITable columns={columns} rows={rows} getRowId={getRowId} />);
