@@ -1,3 +1,9 @@
+# [2.9.0-RC.4](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* **M20DS-129:** fix build about MIButton V2 ([#824](https://github.com/pagopa/mui-italia/issues/824)) ([76bf5a4](https://github.com/pagopa/mui-italia/commit/76bf5a4ab17da950de6a1b1f74f89e2a469f9345))
 # [2.9.0-RC.3](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.3) (2026-12-10)
 
 
