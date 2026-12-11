@@ -1,4 +1,13 @@
-import { styled, Stack, Box, TableBody, TableCell, TableHead, TableSortLabel } from '@mui/material';
+import {
+  styled,
+  Stack,
+  Box,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableSortLabel,
+} from '@mui/material';
 
 type StyledCellWidthProps = {
   ownerState: {
@@ -6,6 +15,20 @@ type StyledCellWidthProps = {
     maxWidth?: number | string;
   };
 };
+
+/*
+ * maxWidth limits the cell content and is the preferred width of the column. `break-word`, unlike
+ * `anywhere`, doesn't lower the column's minimum width: only a word longer than the column breaks,
+ * and when the space runs out the table scrolls instead of breaking the words of narrower columns.
+ */
+const cellWidthStyles = ({ minWidth, maxWidth }: StyledCellWidthProps['ownerState']) => ({
+  minWidth,
+  maxWidth,
+  ...(maxWidth !== undefined && {
+    width: maxWidth,
+    '& > *': { maxWidth, overflowWrap: 'break-word' as const },
+  }),
+});
 
 type StyledBodyCellProps = {
   ownerState: {
@@ -24,6 +47,17 @@ export const StyledRoot = styled(Box)(({ theme }) => ({
   width: '100%',
 }));
 
+/**
+ * @internal
+ * Focusable only while the table is wider than it (see useScrollableRegion).
+ */
+export const StyledTableContainer = styled(TableContainer)(({ theme }) => ({
+  '&:focus-visible': {
+    outline: `2px solid ${theme.palette.primary.main}`,
+    outlineOffset: 2,
+  },
+}));
+
 /** @internal */
 export const StyledTableHead = styled(TableHead)(({ theme }) => ({
   backgroundColor: theme.colors.neutral.grey[100],
@@ -35,14 +69,7 @@ export const StyledHeaderCell = styled(TableCell, {
 })<StyledCellWidthProps>(({ theme, ownerState }) => ({
   padding: theme.spacing(1.5, 2),
   borderBottom: 'none',
-  minWidth: ownerState.minWidth,
-  maxWidth: ownerState.maxWidth,
-  ...(ownerState.maxWidth !== undefined && {
-    width: ownerState.maxWidth,
-    overflowWrap: 'anywhere',
-    '& > *': { maxWidth: ownerState.maxWidth },
-    '& .MuiTableSortLabel-root > .MuiTypography-root': { minWidth: 0 },
-  }),
+  ...cellWidthStyles(ownerState),
 }));
 
 /** @internal */
@@ -69,13 +96,7 @@ export const StyledBodyCell = styled(TableCell, {
   shouldForwardProp: (prop) => prop !== 'ownerState',
 })<StyledBodyCellProps>(({ theme, ownerState }) => ({
   padding: theme.spacing(1.5, 2),
-  minWidth: ownerState.minWidth,
-  maxWidth: ownerState.maxWidth,
-  ...(ownerState.maxWidth !== undefined && {
-    width: ownerState.maxWidth,
-    overflowWrap: 'anywhere',
-    '& > *': { maxWidth: ownerState.maxWidth },
-  }),
+  ...cellWidthStyles(ownerState),
   borderBottom: ownerState.isLastRow ? 'none' : `1px solid ${theme.colors.neutral.grey[100]}`,
   ...(ownerState.isActionCell && {
     textAlign: 'right',

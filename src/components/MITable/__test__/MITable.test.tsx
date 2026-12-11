@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '../../../test-utils';
+import { act, fireEvent, render, screen, within } from '../../../test-utils';
 import { createMatchMedia } from '../../../test-utils';
 
 import MITable from '../MITable';
@@ -70,7 +70,7 @@ describe('MITable', () => {
     });
   });
 
-  it('applies column maxWidth and wrapping to desktop headers, cells, and loading rows', () => {
+  it('applies column maxWidth to desktop headers, cells, and loading rows', () => {
     window.matchMedia = createMatchMedia(1280);
     const sizedColumns: Array<MITableColumn<Row>> = [
       { ...columns[0], minWidth: 80, maxWidth: 160 },
@@ -79,31 +79,137 @@ describe('MITable', () => {
     ];
     const { container, rerender } = render(<MITable columns={sizedColumns} rows={rows} />);
 
-    expect(screen.getByRole('columnheader', { name: 'ID' })).toHaveStyle({
-      minWidth: '80px',
+    const idHeader = screen.getByRole('columnheader', { name: 'ID' });
+    expect(idHeader).toHaveStyle({ minWidth: '80px', maxWidth: '160px', width: '160px' });
+    expect(within(idHeader).getByRole('button', { name: 'ID' })).toHaveStyle({
       maxWidth: '160px',
-      width: '160px',
-      overflowWrap: 'anywhere',
+      overflowWrap: 'break-word',
     });
     expect(screen.getByText(rows[0].id).closest('td')).toHaveStyle({
       minWidth: '80px',
       maxWidth: '160px',
       width: '160px',
-      overflowWrap: 'anywhere',
     });
-    expect(screen.getByText(rows[0].id)).toHaveStyle({ maxWidth: '160px' });
+    expect(screen.getByText(rows[0].id)).toHaveStyle({
+      maxWidth: '160px',
+      overflowWrap: 'break-word',
+    });
     expect(screen.getByRole('columnheader', { name: 'Category' })).toHaveStyle({
       maxWidth: '12rem',
-      overflowWrap: 'anywhere',
     });
-    expect(screen.getByRole('columnheader', { name: 'Date' })).not.toHaveStyle({
-      overflowWrap: 'anywhere',
-    });
+    expect(screen.getByText('Date')).not.toHaveStyle({ overflowWrap: 'break-word' });
 
     rerender(<MITable columns={sizedColumns} rows={rows} isLoading />);
     const loadingCells = container.querySelectorAll('tbody tr:first-child td');
-    expect(loadingCells[0]).toHaveStyle({ maxWidth: '160px', overflowWrap: 'anywhere' });
-    expect(loadingCells[1]).toHaveStyle({ maxWidth: '12rem', overflowWrap: 'anywhere' });
+    expect(loadingCells[0]).toHaveStyle({ maxWidth: '160px' });
+    expect(loadingCells[0].firstElementChild).toHaveStyle({ overflowWrap: 'break-word' });
+    expect(loadingCells[1]).toHaveStyle({ maxWidth: '12rem' });
+  });
+
+  it('does not let maxWidth break the words of a column narrower than its content', () => {
+    window.matchMedia = createMatchMedia(1280);
+    render(<MITable columns={[{ ...columns[1], maxWidth: 40 }]} rows={rows} />);
+
+    // `anywhere` would lower the column's minimum width and break words instead of scrolling.
+    const cell = screen.getAllByText('Label')[0];
+    expect(cell.closest('td')).not.toHaveStyle({ overflowWrap: 'anywhere' });
+    expect(cell).not.toHaveStyle({ overflowWrap: 'anywhere' });
+  });
+
+  describe('horizontal scrolling', () => {
+    let resizeObserverCallback: ResizeObserverCallback | undefined;
+    const observe = vi.fn();
+    let scrollWidth = 0;
+    let clientWidth = 0;
+
+    beforeEach(() => {
+      window.matchMedia = createMatchMedia(1280);
+      observe.mockClear();
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          constructor(callback: ResizeObserverCallback) {
+            resizeObserverCallback = callback;
+          }
+
+          observe = observe;
+          disconnect = vi.fn();
+          unobserve = vi.fn();
+        }
+      );
+      // jsdom has no layout: the table and its container are given widths by the test.
+      vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockImplementation(() => scrollWidth);
+      vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(() => clientWidth);
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+      resizeObserverCallback = undefined;
+      scrollWidth = 0;
+      clientWidth = 0;
+    });
+
+    const resize = (nextScrollWidth: number, nextClientWidth: number) => {
+      scrollWidth = nextScrollWidth;
+      clientWidth = nextClientWidth;
+      act(() => resizeObserverCallback?.([], {} as ResizeObserver));
+    };
+
+    it('makes the container a focusable named region only while the table is wider', () => {
+      render(
+        <MITable columns={columns} rows={rows} desktopTableProps={{ 'aria-label': 'Payments' }} />
+      );
+      const table = screen.getByRole('table', { name: 'Payments' });
+      const tableContainer = table.parentElement;
+
+      expect(observe).toHaveBeenCalledWith(tableContainer);
+      expect(observe).toHaveBeenCalledWith(table);
+      expect(tableContainer).not.toHaveAttribute('tabindex');
+      expect(screen.queryByRole('region')).not.toBeInTheDocument();
+
+      resize(900, 600);
+      expect(screen.getByRole('region', { name: 'Payments' })).toBe(tableContainer);
+      expect(tableContainer).toHaveAttribute('tabindex', '0');
+
+      resize(600, 600);
+      expect(screen.queryByRole('region')).not.toBeInTheDocument();
+      expect(tableContainer).not.toHaveAttribute('tabindex');
+    });
+
+    it('uses the table aria-labelledby as the region name', () => {
+      render(
+        <>
+          <h2 id="payments-title">Payments</h2>
+          <MITable
+            columns={columns}
+            rows={rows}
+            desktopTableProps={{ 'aria-labelledby': 'payments-title' }}
+          />
+        </>
+      );
+
+      resize(900, 600);
+      expect(screen.getByRole('region', { name: 'Payments' })).toHaveAttribute(
+        'aria-labelledby',
+        'payments-title'
+      );
+    });
+
+    it('keeps an unnamed scrolling container focusable without the region role', () => {
+      render(<MITable columns={columns} rows={rows} />);
+
+      resize(900, 600);
+      expect(screen.queryByRole('region')).not.toBeInTheDocument();
+      expect(screen.getByRole('table').parentElement).toHaveAttribute('tabindex', '0');
+    });
+
+    it('does not observe the desktop container in the mobile layout', () => {
+      window.matchMedia = createMatchMedia(400);
+      render(<MITable columns={columns} rows={rows} />);
+
+      expect(observe).not.toHaveBeenCalled();
+    });
   });
 
   it('does not constrain mobile stacked content with desktop column maxWidth', () => {
