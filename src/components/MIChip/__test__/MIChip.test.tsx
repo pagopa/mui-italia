@@ -9,6 +9,20 @@ describe('MIChip', () => {
     expect(screen.getByText('Consegnata')).toBeInTheDocument();
   });
 
+  it('makes the X a 24×24 target, as the icon frame in the Figma', () => {
+    render(<MIChip label="Filtro" onDelete={vi.fn()} deleteIconAriaLabel="Rimuovi filtro" />);
+    // jsdom doesn't compute the SVG font size: check the emitted rule (measured in the browser)
+    const styles = Array.from(document.head.querySelectorAll('style[data-emotion]'))
+      .map((style) => style.textContent)
+      .join('')
+      .replace(/\s+/g, '');
+
+    expect(screen.getByRole('button', { name: 'Rimuovi filtro' })).toHaveClass(
+      'MuiChip-deleteIcon'
+    );
+    expect(styles).toMatch(/\.MuiChip-deleteIcon\{[^}]*font-size:24px;?[^}]*\}/);
+  });
+
   it('renders the neutral filled chip with the grey background', () => {
     const { container } = render(<MIChip label="Neutral" color="neutral" />);
     const chip = container.querySelector('.MuiChip-root');
