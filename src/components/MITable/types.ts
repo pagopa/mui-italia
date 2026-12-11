@@ -7,11 +7,9 @@ type DataAttributes = {
   [key: `data-${string}`]: string | number | boolean | undefined;
 };
 
-export type MITableColumn<RowData> = {
+type MITableColumnBase<RowData> = {
   id: string;
-  header: string;
   renderCell: (row: RowData) => ReactNode;
-  isAction?: boolean;
   align?: TableCellProps['align'];
   minWidth?: number | string;
   maxWidth?: number | string;
@@ -19,6 +17,30 @@ export type MITableColumn<RowData> = {
   sortDirection?: 'asc' | 'desc';
   onSort?: () => void;
 };
+
+export type MITableColumn<RowData> = MITableColumnBase<RowData> &
+  (
+    | {
+        isAction?: false;
+        header: string;
+      }
+    | {
+        isAction: true;
+        /**
+         * Not rendered: all action columns share one header, named by
+         * `localeText.actionsHeader`.
+         */
+        header?: string;
+      }
+  );
+
+export interface MITableLocaleText {
+  /**
+   * Visually hidden text of the header above the action columns, read by screen readers.
+   * @default 'Actions'
+   */
+  actionsHeader?: string;
+}
 
 export type MITableProps<RowData> = Pick<BoxProps, 'sx'> & {
   columns: Array<MITableColumn<RowData>>;
@@ -29,4 +51,5 @@ export type MITableProps<RowData> = Pick<BoxProps, 'sx'> & {
   containerProps?: Omit<HTMLAttributes<HTMLDivElement>, 'children'> & DataAttributes;
   desktopTableProps?: Omit<TableHTMLAttributes<HTMLTableElement>, 'children'> & DataAttributes;
   mobileTableProps?: Omit<HTMLAttributes<HTMLDivElement>, 'children'> & DataAttributes;
+  localeText?: MITableLocaleText;
 };
