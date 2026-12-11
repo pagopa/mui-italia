@@ -128,16 +128,16 @@ describe('MIPagination', () => {
         <MIPagination count={5} itemsPerPageOptions={itemsPerPageOptions} />
       );
 
-      expect(getByRole('combobox', { name: 'Rows per page' })).toHaveTextContent('10');
+      expect(getByRole('combobox', { name: 'Items per page' })).toHaveTextContent('10');
 
       rerender(
         <MIPagination
           count={5}
-          itemsPerPageOptions={{ ...itemsPerPageOptions, label: 'Righe per pagina' }}
+          itemsPerPageOptions={{ ...itemsPerPageOptions, label: 'Elementi per pagina' }}
         />
       );
 
-      expect(getByRole('combobox', { name: 'Righe per pagina' })).toHaveTextContent('10');
+      expect(getByRole('combobox', { name: 'Elementi per pagina' })).toHaveTextContent('10');
     });
 
     it('keeps ids unique and names distinct with two paginations in the same page', () => {

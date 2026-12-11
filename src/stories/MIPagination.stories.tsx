@@ -158,7 +158,7 @@ const meta: Meta<MIPaginationStoryArgs> = {
                   options,
                   limit,
                   onLimitChange: (nextLimit) => setLimit(normalizeLimit(nextLimit)),
-                  label: 'Righe per pagina',
+                  label: 'Elementi per pagina',
                 }
               : undefined
           }
@@ -258,7 +258,7 @@ export const CompactItemsPerPage: Story = {
           options: [5, 10, 20],
           limit,
           onLimitChange: (nextLimit) => setLimit(normalizeLimit(nextLimit)),
-          label: 'Righe per pagina',
+          label: 'Elementi per pagina',
         }}
       />
     );

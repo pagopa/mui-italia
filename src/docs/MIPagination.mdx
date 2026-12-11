@@ -92,7 +92,8 @@ import * as MIPaginationStories from '../stories/MIPagination.stories';
     <li>
       <strong>Migrazione dalle 2.9.0-RC:</strong> <code>itemsPerPageOptions.locale</code> non esiste
       più: passa il testo tradotto con <code>itemsPerPageOptions.label</code> (senza, il testo è
-      «Rows per page»). <code>aria-label</code> e <code>aria-labelledby</code> in
+      «Items per page»; nelle 2.9.0-RC.3 e RC.4 era «Rows per page»). <code>aria-label</code> e{' '}
+      <code>aria-labelledby</code> in
       <code>itemsPerPageOptions.inputProps</code> vengono ignorati: il nome della select è sempre il
       testo di <code>label</code>. La select non ha più <code>id="items-per-page-select"</code>: per
       i test usa <code>data-testid="items-per-page-select"</code>.
@@ -123,7 +124,7 @@ import * as MIPaginationStories from '../stories/MIPagination.stories';
     <ul>
       <li>
         <strong>itemsPerPageOptions.label</strong>: testo accanto alla select, che ne è anche il
-        nome accessibile. Il valore predefinito è in inglese, «Rows per page»: traducilo nel
+        nome accessibile. Il valore predefinito è in inglese, «Items per page»: traducilo nel
         prodotto. <code>aria-label</code> e <code>aria-labelledby</code> in
         <code>itemsPerPageOptions.inputProps</code> vengono ignorati.
       </li>
@@ -169,7 +170,7 @@ import * as MIPaginationStories from '../stories/MIPagination.stories';
       itemsPerPageOptions={{
         limit: 10,
         onLimitChange: setLimit,
-        label: 'Righe per pagina',
+        label: 'Elementi per pagina',
       }}
     />
     ```

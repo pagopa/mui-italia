@@ -48,8 +48,8 @@ import * as MIPaginationSelectStories from '../stories/MIPaginationSelect.storie
     <li>
       L'API espone <code>options</code>, <code>value</code> e <code>onChange</code>,
       selezionate dalle props di MISelect tramite Pick, oltre a <code>label</code> opzionale.
-      Senza <code>label</code>, il testo è «Rows per page», in inglese come gli altri testi
-      predefiniti della libreria: un prodotto italiano lo traduce, per esempio «Righe per pagina».
+      Senza <code>label</code>, il testo è «Items per page», in inglese come gli altri testi
+      predefiniti della libreria: un prodotto italiano lo traduce con «Elementi per pagina», il testo del Figma.
       <code>label</code> si passa anche da <code>itemsPerPageOptions</code> di
       <code>MIPagination</code>.
       Usa value e onChange per controllare la selezione dall'applicazione.
@@ -57,7 +57,7 @@ import * as MIPaginationSelectStories from '../stories/MIPaginationSelect.storie
     </li>
     <li>
       <strong>Migrazione dalle 2.9.0-RC:</strong> la prop <code>locale</code> è stata sostituita
-      da <code>label</code>, il cui valore predefinito è in inglese («Rows per page»).
+      da <code>label</code>, il cui valore predefinito è in inglese: «Items per page» (nelle 2.9.0-RC.3 e RC.4 era «Rows per page»).
     </li>
     <li>
       Il componente non cambia automaticamente il numero di pagina e non modifica MIPagination.
@@ -73,7 +73,7 @@ import { MIPagination } from '@pagopa/mui-italia';
 <MIPagination
   count={pageCount}
   itemsPerPageOptions={{
-    label: 'Righe per pagina',
+    label: 'Elementi per pagina',
     options: [10, 20],
     limit: pageSize,
     onLimitChange: setPageSize,

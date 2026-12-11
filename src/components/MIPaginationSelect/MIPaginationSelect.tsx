@@ -12,14 +12,14 @@ export type MIPaginationSelectProps = Pick<
 > & {
   /**
    * Visible text next to the select, which is also its accessible name. Translate it in the
-   * product (e.g. "Righe per pagina"). Default: "Rows per page".
+   * product (e.g. "Elementi per pagina"). Default: "Items per page".
    */
   label?: string;
   id?: string;
   'data-testid'?: string;
 };
 
-const DEFAULT_LABEL = 'Rows per page';
+const DEFAULT_LABEL = 'Items per page';
 const IGNORED_INPUT_PROPS = ['aria-label', 'aria-labelledby'];
 
 const paginationSelectSx: SxProps<Theme> = (theme) => ({
