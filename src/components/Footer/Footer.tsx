@@ -94,6 +94,7 @@ export const Footer = ({
   languages,
   onLanguageChanged,
   currentLangCode,
+  langSwitchAriaLabel,
   productsTitle,
   productsJsonUrl,
   onProductsJsonFetchError,
@@ -108,6 +109,7 @@ export const Footer = ({
         languages={languages}
         onLanguageChanged={onLanguageChanged}
         currentLangCode={currentLangCode}
+        langSwitchAriaLabel={langSwitchAriaLabel}
       />
     ) : (
       <FooterPreLogin
@@ -116,6 +118,7 @@ export const Footer = ({
         languages={languages}
         onLanguageChanged={onLanguageChanged}
         currentLangCode={currentLangCode}
+        langSwitchAriaLabel={langSwitchAriaLabel}
         productsTitle={productsTitle}
         productsJsonUrl={productsJsonUrl}
         onProductsJsonFetchError={onProductsJsonFetchError}
