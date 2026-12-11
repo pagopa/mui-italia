@@ -237,6 +237,33 @@ describe('MITable', () => {
     expect(screen.getByText('0123456')).toBeInTheDocument();
   });
 
+  it.each([
+    { breakpoint: 'md' as const, cardsAt: 800, tableAt: 1000 },
+    { breakpoint: 'lg' as const, cardsAt: 1100, tableAt: 1280 },
+  ])(
+    'shows cards below the $breakpoint breakpoint chosen by the product',
+    ({ breakpoint, cardsAt, tableAt }) => {
+      window.matchMedia = createMatchMedia(cardsAt);
+      const { unmount } = render(
+        <MITable columns={columns} rows={rows} mobileBreakpoint={breakpoint} />
+      );
+      expect(screen.queryByRole('table')).not.toBeInTheDocument();
+      expect(screen.getAllByRole('term')[0]).toHaveTextContent('ID');
+      unmount();
+
+      window.matchMedia = createMatchMedia(tableAt);
+      render(<MITable columns={columns} rows={rows} mobileBreakpoint={breakpoint} />);
+      expect(screen.getByRole('table')).toBeInTheDocument();
+    }
+  );
+
+  it('keeps the table from 640px with the default breakpoint', () => {
+    window.matchMedia = createMatchMedia(800);
+    render(<MITable columns={columns} rows={rows} />);
+
+    expect(screen.getByRole('table')).toBeInTheDocument();
+  });
+
   it('keeps mobile row actions outside the description list', () => {
     window.matchMedia = createMatchMedia(400);
     const actionColumns: Array<MITableColumn<Row>> = [
