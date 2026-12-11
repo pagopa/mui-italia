@@ -7,14 +7,14 @@ export const StyledInputLabel = styled(InputLabel)(({ theme }) => ({
     fontSize: theme.typography.fontSize,
   },
   // As in the Figma Select component, in error only the border and the message turn red: the
-  // label keeps its usual colors (MIFormControl colors every .Mui-error descendant red)
-  '&.MuiInputLabel-root.Mui-error': {
+  // label stays grey, also with the focus (MIFormControl colors every .Mui-error descendant red)
+  '&.MuiInputLabel-root.Mui-error, &.MuiInputLabel-root.Mui-error.Mui-focused': {
     color: theme.palette.text.secondary,
   },
-  '&.MuiInputLabel-root.Mui-error.Mui-focused': {
-    color: theme.palette.primary.main,
-  },
 }));
+
+// Class of the field while it has the keyboard focus with the menu closed (Figma "Focus" state)
+export const focusVisibleClassName = 'MISelect-focusVisible';
 
 // Default minimum width of a field without fullWidth: 272px, or the available width when it's
 // narrower (WCAG 1.4.10 Reflow). It goes on the form control, not on the select: the form control
@@ -35,12 +35,27 @@ export const StyledSelect = styled(MuiSelect)(({ theme }) => ({
   '&.MuiOutlinedInput-root.Mui-error, & .MuiSelect-select.Mui-error': {
     color: theme.palette.text.primary,
   },
-  // Arrow: text color, primary when the field is open, focused or in error (Figma Select)
+  // Arrow (Figma Select, "Hover & Focus"): text color; primary when the field is focused or open.
+  // In error it stays dark with the focus too, and turns primary only with the menu open.
   '& .MuiSelect-icon': {
     color: theme.palette.text.primary,
   },
-  '&.Mui-focused .MuiSelect-icon, & .MuiSelect-iconOpen, &.Mui-error .MuiSelect-icon': {
+  '&.Mui-focused:not(.Mui-error) .MuiSelect-icon, & .MuiSelect-iconOpen': {
     color: theme.palette.primary.main,
+  },
+  // Hover: a darker border, no blue. Not in error, focus or disabled, which keep their border
+  '&:hover:not(.Mui-focused):not(.Mui-error):not(.Mui-disabled) .MuiOutlinedInput-notchedOutline': {
+    borderColor: theme.colors.neutral.grey[850],
+  },
+  // Keyboard focus with the menu closed: a ring 2px outside the field, error color in error.
+  // Driven by MUI's focus-visible detection (a class), not by :focus-visible (Safari 15.4+).
+  // With the menu open the focus is in the list, so the ring goes away (Figma "Active" state).
+  [`&.${focusVisibleClassName}`]: {
+    outline: `2px solid ${theme.colors.blue[400]}`,
+    outlineOffset: '2px',
+  },
+  [`&.${focusVisibleClassName}.Mui-error`]: {
+    outlineColor: theme.colors.error[500],
   },
   '& .MuiSelect-icon.Mui-disabled': {
     color: theme.palette.action.disabled,

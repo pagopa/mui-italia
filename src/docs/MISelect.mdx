@@ -73,6 +73,29 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
   description="MISelect supporta selezione singola e multipla tramite la prop multiple. In modalità multipla, i valori selezionati vengono mostrati automaticamente come MIChip."
 >
   <Canvas of={MISelectStories.SingleAndMultiple} />
+  <ul>
+    <li>
+      Nel menu, la selezione singola segna l'opzione scelta con una spunta; la multipla ha un
+      riquadro pieno o vuoto su ogni opzione. Le icone sono decorative: lo stato arriva allo screen
+      reader da <code>aria-selected</code>. Valgono sia per le opzioni predefinite sia per
+      MISingleDropdownItem, che riceve la modalità da MISelect.
+    </li>
+  </ul>
+
+  <SubSection title="Valori scelti">
+    Come nell'Autocomplete, il prodotto sceglie come mostrare i valori scelti di una selezione
+    multipla:
+    <ul>
+      <li>
+        predefinito: una chip per valore; quando non stanno su una riga il campo cresce in altezza;
+      </li>
+      <li>
+        <code>showSelectionCountOnly</code>: con un valore la sua chip, da due in su una sola chip
+        con il numero, e il campo resta alto 48px. La X della chip toglie tutti i valori.
+      </li>
+    </ul>
+    <Canvas of={MISelectStories.SelectedValuesDisplay} />
+  </SubSection>
 </Section>
 
 <Section
@@ -131,6 +154,17 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
         se la label contiene markup, ricava il testo dai tuoi dati usando <code>option.value</code>.
         ```tsx
         getChipDeleteAriaLabel={(option) => `Rimuovi ${organizations[option.value].name}`}
+        ```
+      </li>
+      <li>
+        <strong>getSelectionCountLabel</strong> e <strong>getSelectionCountDeleteAriaLabel</strong>
+        (con <code>showSelectionCountOnly</code>): la chip mostra solo il numero, lo screen reader
+        legge il testo di <code>getSelectionCountLabel</code> (predefinito «3 selected», in
+        inglese) e la X si chiama come dice <code>getSelectionCountDeleteAriaLabel</code>
+        (predefinito «Delete»). Traducili nel prodotto, con la grammatica della lingua:
+        ```tsx
+        getSelectionCountLabel={(count) => `${count} stati selezionati`}
+        getSelectionCountDeleteAriaLabel={(count) => `Rimuovi i ${count} stati selezionati`}
         ```
       </li>
     </ul>
@@ -195,9 +229,13 @@ import * as MISelectStories from '../stories/MISelect.stories.tsx';
 </SubSection>
 
 <SubSection title="Focus da tastiera">
-  Lo stato di focus è visibile: il bordo e l'icona passano a una colorazione dedicata quando il
-  componente riceve focus. Dai test risulta inoltre che il menu può essere aperto da tastiera con
-  ArrowDown, ArrowUp, Enter e Space.
+  Con il focus da tastiera e il menu chiuso il campo ha un anello di 2px staccato di 2px (Blue 400,
+  rosso in errore), oltre al bordo e alla freccia blu. L'anello segue il focus da tastiera di MUI,
+  non <code>:focus-visible</code> (Safari lo supporta solo dalla 15.4): dopo un click non compare.
+  Quando il menu si apre il focus passa alla lista e l'anello sparisce; alla chiusura con Esc o
+  Enter il focus torna sul campo, con l'anello, mentre dopo aver scelto un'opzione con il mouse
+  l'anello non torna. Con il focus sulla X di una chip l'anello è solo sulla X. Il menu si apre da
+  tastiera con ArrowDown, ArrowUp, Enter e Space.
   <br />
   Nel menu, l'opzione con il focus da tastiera ha un bordo blu di 2px (contrasto di almeno 3:1), sia
   con le opzioni predefinite (MISelectItem) sia con MISingleDropdownItem. Lo sfondo da solo non
@@ -336,13 +374,24 @@ const options: Array<MISelectOption> = [
   <ul>
     <li>Il campo è alto 48px, come nel componente Select del Figma.</li>
     <li>
-      La freccia ha il colore del testo; diventa blu (primary) quando il campo è aperto, ha il focus
-      o è in errore.
+      Gli stati seguono la tavola "Hover &amp; Focus" del componente Select nel Figma:
+      <ul>
+        <li>hover: bordo Grey 850, nessun blu (non in errore né disabilitato);</li>
+        <li>
+          focus da tastiera a menu chiuso: bordo e freccia blu più un anello di 2px Blue 400
+          staccato di 2px;
+        </li>
+        <li>menu aperto: bordo blu, freccia blu verso l'alto, nessun anello;</li>
+        <li>
+          errore: bordo e messaggio rossi; etichetta, valore e freccia nei loro colori, anche con il
+          focus (anello rosso); la freccia diventa blu solo a menu aperto.
+        </li>
+      </ul>
     </li>
+    <li>L'errore resta riconoscibile non solo dal colore, grazie al messaggio con l'icona.</li>
     <li>
-      In errore diventano rossi solo il bordo e il messaggio: l'etichetta e il valore mantengono i
-      loro colori. L'errore resta riconoscibile non solo dal colore, grazie al messaggio con
-      l'icona.
+      Nel menu: spunta sull'opzione scelta (selezione singola), riquadro pieno o vuoto su ogni
+      opzione (multipla), icone da 24px.
     </li>
   </ul>
 </Section>

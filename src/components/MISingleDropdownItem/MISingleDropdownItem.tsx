@@ -2,7 +2,8 @@
 
 import type { SxProps, Theme } from '@mui/material/styles';
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-import { CentralSlot, LeftSlot, RightSlot, Root, SelectedIcon } from './styles';
+import { SelectionIndicator, useSelectMultiple } from '../MISelect/SelectionIndicator';
+import { CentralSlot, LeftSlot, RightSlot, Root } from './styles';
 
 export type MISingleDropdownItemProps = Omit<HTMLAttributes<HTMLLIElement>, 'children'> & {
   value: string | number;
@@ -10,7 +11,17 @@ export type MISingleDropdownItemProps = Omit<HTMLAttributes<HTMLLIElement>, 'chi
   leftSlot?: ReactNode;
   rightSlot?: ReactNode;
   disabled?: boolean;
+  /**
+   * Whether the option is selected. Inside MISelect it comes from MISelect. When it's set (true or
+   * false) the item shows the selection indicator; left undefined, no indicator and no space for it.
+   */
   selected?: boolean;
+  /**
+   * Whether the option belongs to a multiple selection: a filled or empty box on every option
+   * instead of a check mark on the selected one. Inside MISelect it comes from MISelect; set it
+   * only when the item is used on its own.
+   */
+  multiple?: boolean;
   sx?: SxProps<Theme>;
 };
 
@@ -21,6 +32,7 @@ const MISingleDropdownItem = forwardRef<HTMLLIElement, MISingleDropdownItemProps
       className,
       disabled,
       leftSlot,
+      multiple,
       rightSlot,
       selected,
       style,
@@ -32,6 +44,7 @@ const MISingleDropdownItem = forwardRef<HTMLLIElement, MISingleDropdownItemProps
     ref
   ) => {
     const rightContent = rightSlot != null && <RightSlot>{rightSlot}</RightSlot>;
+    const isMultiple = useSelectMultiple(multiple);
 
     return (
       <Root
@@ -49,10 +62,11 @@ const MISingleDropdownItem = forwardRef<HTMLLIElement, MISingleDropdownItemProps
           <CentralSlot>{centralSlot}</CentralSlot>
           {rightContent}
         </>
-        {/* A decorative icon, not a form control: an <input> inside role="option" is a nested
+        {/* Decorative icons, not a form control: an <input> inside role="option" is a nested
             interactive element (axe nested-interactive), and aria-selected already tells
-            screen readers that the option is selected */}
-        {selected && <SelectedIcon aria-hidden="true" />}
+            screen readers that the option is selected. Only in a selection (MISelect always
+            passes selected): an item used as a plain menu entry keeps its whole width */}
+        {selected !== undefined && <SelectionIndicator selected={selected} multiple={isMultiple} />}
       </Root>
     );
   }

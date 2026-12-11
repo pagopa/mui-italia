@@ -5,6 +5,7 @@ import { alpha, styled } from '@mui/material/styles';
 import { forwardRef, type ReactNode } from 'react';
 
 import { optionFocusVisibleStyles } from './optionStyles';
+import { SelectionIndicator, useSelectMultiple } from './SelectionIndicator';
 
 export type MISelectItemProps = Omit<MenuItemProps, 'children'> & {
   children: ReactNode;
@@ -49,13 +50,25 @@ const StartIcon = styled('span')(({ theme }) => ({
   },
 }));
 
+const Label = styled('span')({
+  flex: '1 1 auto',
+  minWidth: 0,
+});
+
+// The option of MISelect without renderOptions. MUI adds `selected`; the selection indicator
+// (check mark or box) follows the select mode, given by MISelect.
 const MISelectItem = forwardRef<HTMLLIElement, MISelectItemProps>(
-  ({ children, startIcon, ...props }, ref) => (
-    <StyledMenuItem ref={ref} {...props}>
-      {startIcon != null && <StartIcon aria-hidden="true">{startIcon}</StartIcon>}
-      {children}
-    </StyledMenuItem>
-  )
+  ({ children, startIcon, ...props }, ref) => {
+    const multiple = useSelectMultiple();
+
+    return (
+      <StyledMenuItem ref={ref} {...props}>
+        {startIcon != null && <StartIcon aria-hidden="true">{startIcon}</StartIcon>}
+        <Label>{children}</Label>
+        <SelectionIndicator selected={props.selected} multiple={multiple} />
+      </StyledMenuItem>
+    );
+  }
 );
 
 MISelectItem.displayName = 'MISelectItem';
