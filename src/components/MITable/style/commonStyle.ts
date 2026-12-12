@@ -92,7 +92,4 @@ export const StyledActionStack = styled(Stack)({
 /** @internal */
 export const StyledPaginationWrapper = styled(Box)(({ theme }) => ({
   paddingTop: theme.spacing(1),
-  '& .mipagination-items-per-page-select': {
-    backgroundColor: theme.palette.common.white,
-  },
 }));
