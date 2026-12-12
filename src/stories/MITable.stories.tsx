@@ -6,6 +6,7 @@ import { useState } from 'react';
 import type { ChangeEvent, ComponentType } from 'react';
 
 import { MIButton } from '@components/MIButton';
+import { IllusMIInbox } from '@illustrations/MIInbox';
 import { MITable, type MITableColumn } from '@components/MITable';
 
 import { MIChip } from '@components/MIChip';
@@ -183,6 +184,26 @@ export const Loading: Story = {
       isLoading
       desktopTableProps={{ 'aria-label': 'Transactions' }}
       mobileTableProps={{ 'aria-label': 'Transactions' }}
+    />
+  ),
+};
+
+export const EmptyState: Story = {
+  parameters: {
+    controls: {
+      disable: true,
+    },
+  },
+  render: () => (
+    <MITable
+      columns={[...columns, ...actionColumns]}
+      rows={[]}
+      emptyState={{
+        pictogram: <IllusMIInbox />,
+        title: 'No transactions for the selected filters',
+        description: 'Remove them or try another combination.',
+        action: <MIButton variant="text">Remove filters</MIButton>,
+      }}
     />
   ),
 };
