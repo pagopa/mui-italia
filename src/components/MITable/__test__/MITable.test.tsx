@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '../../../test-utils';
+import { act, fireEvent, render, screen, within } from '../../../test-utils';
 import { createMatchMedia } from '../../../test-utils';
 
 import MITable from '../MITable';
@@ -200,7 +200,7 @@ describe('MITable', () => {
 
     const idHeader = screen.getByRole('columnheader', { name: 'ID' });
     const idSortButton = within(idHeader).getByRole('button', { name: 'ID' });
-    expect(idSortButton).toHaveClass('Mui-active');
+    expect(idSortButton).not.toHaveClass('Mui-active');
     expect(idHeader).not.toHaveAttribute('aria-sort');
     expect(screen.getByRole('columnheader', { name: 'Category' })).toHaveAttribute(
       'aria-sort',
@@ -210,6 +210,54 @@ describe('MITable', () => {
       'aria-sort',
       'descending'
     );
+  });
+
+  // jsdom ignores CSS specificity, so these tests check the state classes the arrow styles use.
+  it('marks only the sorted column as active, with the arrow up when ascending', () => {
+    window.matchMedia = createMatchMedia(1280);
+    const sortColumns: Array<MITableColumn<Row>> = [
+      columns[0],
+      { ...columns[2], sortable: true, sortDirection: 'asc' },
+    ];
+    const { rerender } = render(<MITable columns={sortColumns} rows={rows} />);
+
+    const idButton = screen.getByRole('button', { name: 'ID' });
+    const dateButton = screen.getByRole('button', { name: 'Date' });
+    const idArrow = idButton.querySelector('.MuiTableSortLabel-icon');
+    const dateArrow = dateButton.querySelector('.MuiTableSortLabel-icon');
+
+    expect(idButton.tagName).toBe('BUTTON');
+    expect(idButton).toHaveAttribute('type', 'button');
+    expect(idButton).not.toHaveClass('Mui-active');
+    expect(dateButton).toHaveClass('Mui-active');
+    expect(dateArrow).toHaveClass('MuiTableSortLabel-iconDirectionAsc');
+    expect(idArrow).toHaveAttribute('aria-hidden', 'true');
+
+    rerender(
+      <MITable columns={[columns[0], { ...sortColumns[1], sortDirection: 'desc' }]} rows={rows} />
+    );
+    expect(dateArrow).toHaveClass('MuiTableSortLabel-iconDirectionDesc');
+  });
+
+  it('marks an unsorted header focused with the keyboard as focus-visible', () => {
+    window.matchMedia = createMatchMedia(1280);
+    render(<MITable columns={columns} rows={rows} />);
+
+    const idButton = screen.getByRole('button', { name: 'ID' });
+    fireEvent.keyDown(document.body, { key: 'Tab' });
+    act(() => idButton.focus());
+
+    expect(idButton).toHaveClass('Mui-focusVisible');
+    expect(idButton).not.toHaveClass('Mui-active');
+  });
+
+  it('calls onSort when a sortable header is activated', () => {
+    window.matchMedia = createMatchMedia(1280);
+    const onSort = vi.fn();
+    render(<MITable columns={[{ ...columns[0], onSort }]} rows={rows} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'ID' }));
+    expect(onSort).toHaveBeenCalledTimes(1);
   });
 
   it('renders mobile stacked layout below sm breakpoint', () => {
