@@ -719,6 +719,20 @@ describe('MISelect', () => {
     expect(ref.current).toHaveStyle({ minHeight: '48px', padding: '11px 12px' });
   });
 
+  it('puts the label of an empty field where the value goes, centered in the 48px field', () => {
+    const { rerender } = render(
+      <MISelect label="Select" options={options} value="" onChange={vi.fn()} />
+    );
+    const label = screen.getByText('Select', { selector: 'label' });
+
+    expect(label).toHaveStyle({ transform: 'translate(12px, 12px) scale(1)' });
+
+    rerender(<MISelect label="Select" options={options} value="1" onChange={vi.fn()} />);
+
+    // With a value the label moves onto the border, as MUI does
+    expect(label).toHaveStyle({ transform: 'translate(14px, -9px) scale(0.75)' });
+  });
+
   it('colors only the border and the message in error, as in the Figma', () => {
     const { container } = render(
       <MISelect

@@ -6,6 +6,11 @@ export const StyledInputLabel = styled(InputLabel)(({ theme }) => ({
   '&.MuiInputLabel-root': {
     fontSize: theme.typography.fontSize,
   },
+  // At rest (empty field) the label sits where the value goes: 12px from the left and centered in
+  // the 48px field. MUI's default, translate(14px, 16px), is for its 56px outlined field.
+  '&.MuiInputLabel-outlined:not(.MuiInputLabel-shrink)': {
+    transform: `translate(${theme.spacing(1.5)}, ${theme.spacing(1.5)}) scale(1)`,
+  },
   // As in the Figma Select component, in error only the border and the message turn red: the
   // label stays grey, also with the focus (MIFormControl colors every .Mui-error descendant red)
   '&.MuiInputLabel-root.Mui-error, &.MuiInputLabel-root.Mui-error.Mui-focused': {
