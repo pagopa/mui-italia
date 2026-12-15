@@ -1,0 +1,91 @@
+import { Meta, Title, Primary, Controls } from '@storybook/addon-docs/blocks';
+
+import Overview from './components/Overview';
+import Section from './components/Section';
+import SubSection from './components/SubSection';
+import * as MISkipLinkStories from '../stories/MISkipLink.stories.tsx';
+
+<Meta of={MISkipLinkStories} />
+
+<Title />
+
+<Overview>
+  <strong>MISkipLink</strong> è il link "Vai al contenuto principale": permette a chi usa la
+  tastiera o un lettore di schermo di saltare i blocchi ripetuti della pagina (header, menu) e
+  arrivare direttamente al contenuto. Il link è nascosto visivamente e compare solo quando riceve il
+  focus.
+</Overview>
+
+<Section
+  title="Playground"
+  description="Premi Tab dentro l'anteprima per far comparire il link, poi Invio per spostare il focus sul contenuto principale."
+>
+  <Primary />
+  <Controls />
+</Section>
+
+<Section title="Integrazione">
+  <SubSection title="Posizione nella pagina">
+    Il link deve essere il <strong>primo elemento focusabile</strong> della pagina, prima
+    dell'header e del menu: è il primo elemento raggiunto con il tasto Tab.
+  </SubSection>
+
+  <SubSection title="Elemento di destinazione">
+    La pagina deve contenere un elemento con l'id indicato in <code>targetId</code>, di solito il
+    contenuto principale (<code>main</code>). Senza l'elemento il link non fa nulla.
+
+    ```tsx
+    <>
+      <MISkipLink />
+      <Header />
+      <main id="main-content">...</main>
+    </>
+    ```
+
+  </SubSection>
+
+  <SubSection title="Testo tradotto">
+    Il testo di default è in italiano. Nelle pagine in altre lingue va passato il testo tradotto
+    con la prop <code>label</code>; con <code>targetId</code> si può indicare un altro elemento di
+    destinazione.
+
+    ```tsx
+    <MISkipLink label={t('skip-to-main-content')} targetId="content" />
+    ```
+
+  </SubSection>
+</Section>
+
+<Section title="Props">
+  <ul>
+    <li>
+      <code>targetId</code>: id dell'elemento che riceve il focus, senza <code>#</code>. Default{' '}
+      <code>main-content</code>.
+    </li>
+    <li>
+      <code>label</code>: testo del link, nella lingua della pagina. Default{' '}
+      <code>Vai al contenuto principale</code>.
+    </li>
+    <li>
+      Le altre props vengono passate all'elemento <code>a</code>.
+    </li>
+  </ul>
+</Section>
+
+<Section title="Comportamento da tastiera">
+  <ul>
+    <li>
+      <strong>Tab</strong> dall'inizio della pagina: il link compare in alto a sinistra.
+    </li>
+    <li>
+      <strong>Invio</strong>: il focus si sposta sull'elemento di destinazione e la pagina scorre
+      fino a lui. Il Tab successivo parte dal contenuto.
+    </li>
+    <li>
+      Se la destinazione non è focusabile (ad esempio <code>main</code>) riceve{' '}
+      <code>tabindex="-1"</code>: prende il focus dal link ma non entra nell'ordine di Tab. Una
+      destinazione già focusabile (link, pulsante, campo) non viene modificata.
+    </li>
+    <li>Testi lunghi o ingranditi vanno a capo invece di uscire dallo schermo.</li>
+  </ul>
+</Section>

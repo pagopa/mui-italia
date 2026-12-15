@@ -62,6 +62,21 @@ describe('MISkipLink', () => {
     expect(content).toHaveFocus();
   });
 
+  it('does not add a tabindex to a target that is already focusable', () => {
+    render(
+      <>
+        <MISkipLink targetId="first-action" />
+        <button id="first-action">Azione</button>
+      </>
+    );
+
+    fireEvent.click(screen.getByRole('link'));
+
+    const button = screen.getByRole('button', { name: 'Azione' });
+    expect(button).not.toHaveAttribute('tabindex');
+    expect(button).toHaveFocus();
+  });
+
   it('calls onClick and does nothing else if the default is prevented', () => {
     const handleClick = vi.fn((event) => event.preventDefault());
     render(

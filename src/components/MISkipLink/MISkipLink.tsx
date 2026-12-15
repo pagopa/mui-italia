@@ -29,6 +29,9 @@ const StyledSkipLink = styled('a')(({ theme }) => ({
     alignItems: 'center',
     width: 'auto',
     height: 'auto',
+    // a long or enlarged label wraps instead of going out of a narrow viewport
+    maxWidth: `calc(100% - ${theme.spacing(4)})`,
+    whiteSpace: 'normal',
     minHeight: 48,
     margin: 0,
     padding: theme.spacing(1, 2),
@@ -40,7 +43,7 @@ const StyledSkipLink = styled('a')(({ theme }) => ({
     fontFamily: theme.typography.fontFamily,
     fontSize: '1rem',
     fontWeight: 600,
-    lineHeight: '21px',
+    lineHeight: 1.3,
     textDecoration: 'underline',
     outline: `2px solid ${theme.colors.blue[300]}`,
     outlineOffset: 2,
@@ -63,11 +66,15 @@ const MISkipLink = forwardRef<HTMLAnchorElement, MISkipLinkProps>(
       }
       // the focus is moved to the target, so the next Tab starts from the content
       event.preventDefault();
-      if (!target.hasAttribute('tabindex')) {
-        target.setAttribute('tabindex', '-1');
-      }
       // focus() also scrolls the target into view
       target.focus();
+      // a target that is not focusable (e.g. main) gets tabindex="-1": it can receive the
+      // focus from the link but it stays out of the Tab order. Focusable targets (links,
+      // buttons, inputs) are left as they are, so they stay in the Tab order
+      if (document.activeElement !== target && !target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1');
+        target.focus();
+      }
     };
 
     return (
