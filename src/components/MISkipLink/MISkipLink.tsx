@@ -10,7 +10,7 @@ export type MISkipLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'hre
   label?: string;
 };
 
-/*visually hidden until it receives the focus: it stays reachable with the keyboard*/
+// visually hidden until it receives the focus: it stays reachable with the keyboard
 const StyledSkipLink = styled('a')(({ theme }) => ({
   position: 'absolute',
   top: theme.spacing(2),
