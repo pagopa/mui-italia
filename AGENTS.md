@@ -49,9 +49,14 @@ Leggile prima di modificare codice: non sono ripetute qui.
 ## Skill
 
 In `.github/skills/`:
+
+- `new-component`: crea un nuovo componente `MI*` completo (codice, test, export, story,
+  MDX). Chiede se esiste un design, verifica il risultato con una review visuale e di
+  accessibilità e non modifica componenti già esistenti senza permesso.
 - `storybook-documentation`: crea o aggiorna story e MDX di un componente.
 
-Componente di riferimento per struttura e convenzioni: `MIAccordion`.
+Per creare un componente nuovo usa `new-component`. Componente di riferimento per
+struttura e convenzioni: `MIAccordion`.
 
 ## Git e PR
 
@@ -64,6 +69,8 @@ Componente di riferimento per struttura e convenzioni: `MIAccordion`.
 ## Cosa non fare
 
 - Non aggiungere dipendenze senza chiedere.
+- Non modificare file di componenti esistenti mentre ne crei uno nuovo senza chiedere
+  prima il permesso.
 - Non modificare soglie di coverage o limiti del peso build per far passare i controlli.
 - Non rimuovere o rinominare export pubblici senza segnalarlo come breaking change.
 - Non inventare link Figma o GitHub: lascia un TODO esplicito.
