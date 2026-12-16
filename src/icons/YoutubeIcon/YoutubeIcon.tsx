@@ -1,3 +1,5 @@
+'use client';
+
 import SvgIcon, { SvgIconProps } from "@mui/material/SvgIcon";
 
 export const YoutubeIcon = (props: SvgIconProps): JSX.Element => (

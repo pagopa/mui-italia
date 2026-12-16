@@ -1,3 +1,5 @@
+'use client';
+
 import {
   type FormHelperTextProps,
   FormHelperText as MuiFormHelperText,

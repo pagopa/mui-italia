@@ -1,3 +1,5 @@
+'use client';
+
 import { Illustration } from '@components/Illustration';
 import { MIIllustrationProps, useIllustrationColors } from '../utils/useIllustrations';
 

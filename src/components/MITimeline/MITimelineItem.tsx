@@ -1,3 +1,5 @@
+'use client';
+
 import { MIPaper } from '@components/MIPaper';
 import { TimelineConnector, TimelineContent, TimelineItem, TimelineSeparator } from '@mui/lab';
 import { Box, Typography } from '@mui/material';

@@ -1,3 +1,5 @@
+'use client';
+
 import { MIChip } from '@components/MIChip';
 import { Box } from '@mui/material';
 

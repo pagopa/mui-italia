@@ -1,3 +1,5 @@
+'use client';
+
 import { MIButton } from '@components/MIButton';
 import { MIChip } from '@components/MIChip';
 import { MIIconButton } from '@components/MIIconButton';

@@ -1,3 +1,5 @@
+'use client';
+
 // Components
 import { styled, Theme } from '@mui/material';
 

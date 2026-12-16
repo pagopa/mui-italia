@@ -1,3 +1,5 @@
+'use client';
+
 import { Drawer as MuiDrawer, alpha, styled } from '@mui/material';
 
 import { pxToRem } from '@theme';

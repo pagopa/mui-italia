@@ -1,3 +1,5 @@
+'use client';
+
 import { ListItemIcon, ListItemText, MenuItemProps } from '@mui/material';
 import { FC, ReactNode } from 'react';
 import { StyledMenuItem } from './StyledMenuItem';

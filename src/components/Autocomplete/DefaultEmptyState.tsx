@@ -1,3 +1,5 @@
+'use client';
+
 import { ErrorOutlineOutlined } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
 

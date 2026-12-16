@@ -1,3 +1,5 @@
+'use client';
+
 import { styled, Alert as MUIAlert } from '@mui/material';
 import { AllowedAlertSeverity } from '@lib-types/alert.types';
 
