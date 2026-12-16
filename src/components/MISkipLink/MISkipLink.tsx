@@ -12,10 +12,12 @@ export type MISkipLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'hre
 
 // visually hidden until it receives the focus: it stays reachable with the keyboard
 const StyledSkipLink = styled('a')(({ theme }) => ({
-  position: 'absolute',
+  // fixed: always in the top left corner of the window, whatever the container of the link is
+  position: 'fixed',
   top: theme.spacing(2),
   left: theme.spacing(2),
   zIndex: theme.zIndex.tooltip + 1,
+  boxSizing: 'border-box',
   width: 1,
   height: 1,
   padding: 0,

@@ -8,6 +8,8 @@ const meta: Meta<typeof MISkipLink> = {
   parameters: {
     layout: 'fullscreen',
     controls: { include: ['label', 'targetId'] },
+    // the link is fixed in the window: in the docs page the story needs its own iframe
+    docs: { story: { inline: false, height: '280px' } },
   },
   args: {
     label: 'Vai al contenuto principale',
@@ -33,7 +35,7 @@ type Story = StoryObj<typeof MISkipLink>;
 
 export const Default: Story = {
   render: (args) => (
-    <Box sx={{ position: 'relative', p: 2 }}>
+    <Box sx={{ p: 2 }}>
       <MISkipLink {...args} />
       <Typography variant="body2" sx={{ mb: 2 }}>
         Premi Tab: il link compare in alto a sinistra. Premi Invio per spostare il focus sul

@@ -27,7 +27,7 @@ describe('MISkipLink', () => {
     render(<MISkipLink />);
 
     const link = screen.getByRole('link');
-    expect(link).toHaveStyle({ position: 'absolute', width: '1px', height: '1px' });
+    expect(link).toHaveStyle({ position: 'fixed', width: '1px', height: '1px' });
   });
 
   it('moves the focus to the target on click', () => {
