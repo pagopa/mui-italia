@@ -1,3 +1,5 @@
+'use client';
+
 import { MISpinner } from '@components/MISpinner';
 import { Skeleton } from '@mui/material';
 import { Box } from '@mui/system';

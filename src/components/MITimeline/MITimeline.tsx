@@ -1,3 +1,5 @@
+'use client';
+
 import { Timeline } from '@mui/lab';
 import React, { ReactElement } from 'react';
 import { checkChildren } from 'utils/children.utility';

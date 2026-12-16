@@ -1,3 +1,5 @@
+'use client';
+
 import SvgIcon, { SvgIconProps } from "@mui/material/SvgIcon";
 
 export const PNIcon = (props: SvgIconProps): JSX.Element => (

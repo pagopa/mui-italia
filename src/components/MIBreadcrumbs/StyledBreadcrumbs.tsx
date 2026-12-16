@@ -1,3 +1,5 @@
+'use client';
+
 import { styled } from '@mui/material';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import { pxToRem } from '@theme';

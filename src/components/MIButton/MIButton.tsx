@@ -1,3 +1,5 @@
+'use client';
+
 import Button, { ButtonProps } from '@mui/material/Button';
 import { SxProps, Theme, useTheme } from '@mui/material/styles';
 import { FC } from 'react';

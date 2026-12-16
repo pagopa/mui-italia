@@ -1,3 +1,5 @@
+'use client';
+
 import { MenuProps } from '@mui/material';
 import { FC, MouseEventHandler } from 'react';
 import { MIDivider } from '@components/MIDivider';

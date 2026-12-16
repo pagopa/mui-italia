@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Accordion as MuiAccordion,
   AccordionDetails as MuiAccordionDetails,

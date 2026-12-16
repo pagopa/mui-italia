@@ -1,3 +1,5 @@
+'use client';
+
 import SvgIcon, { SvgIconProps } from "@mui/material/SvgIcon";
 
 export const Circle_9_16 = (props: SvgIconProps): JSX.Element => (

@@ -1,3 +1,5 @@
+'use client';
+
 export const SvgColorDark = () => (
   <>
     <path d="M7.563 259.088h378.135V6.996H7.563v252.092Z" fill="#264CA4" />

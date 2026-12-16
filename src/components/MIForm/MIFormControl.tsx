@@ -1,3 +1,5 @@
+'use client';
+
 import { type FormControlProps, FormControl as MuiFormControl, styled } from '@mui/material';
 
 export type MIFormControlProps = FormControlProps;

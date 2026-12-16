@@ -1,3 +1,5 @@
+'use client';
+
 import { Close as CloseIcon } from '@mui/icons-material';
 import { Box, Typography, styled } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';

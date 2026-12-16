@@ -1,3 +1,5 @@
+'use client';
+
 import { Theme } from '@mui/material';
 import MuiCircularProgress, { CircularProgressProps } from '@mui/material/CircularProgress';
 import { styled } from '@mui/material/styles';

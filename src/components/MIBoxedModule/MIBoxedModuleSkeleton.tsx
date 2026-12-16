@@ -1,3 +1,5 @@
+'use client';
+
 import { Skeleton } from '@mui/material';
 import { FC } from 'react';
 
