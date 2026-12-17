@@ -12,7 +12,7 @@ type MIAvatarStoryArgs = ComponentProps<typeof MIAvatar> & {
 };
 
 const meta: Meta<MIAvatarStoryArgs> = {
-  title: 'Components/MIAvatar',
+  title: 'MI Components/MIAvatar',
   component: MIAvatar,
   tags: ['!dev'],
   parameters: {

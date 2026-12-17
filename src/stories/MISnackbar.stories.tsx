@@ -44,7 +44,7 @@ const MISnackbarStoryExample = (props: MISnackbarExampleProps) => {
 
 const meta: Meta<MISnackbarStoryArgs> = {
   component: MISnackbar,
-  title: 'Components/MISnackbar',
+  title: 'MI Components/MISnackbar',
   tags: ['!dev'],
   parameters: {
     layout: 'fullscreen',

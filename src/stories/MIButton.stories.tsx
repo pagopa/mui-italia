@@ -27,7 +27,7 @@ const getIcon = (iconPosition: MIButtonStoryArgs['iconPosition']) => {
 };
 
 const meta: Meta<MIButtonStoryArgs> = {
-  title: 'Components/MIButton',
+  title: 'MI Components/MIButton',
   component: MIButton,
   tags: ['!dev'],
   parameters: {

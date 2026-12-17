@@ -52,7 +52,7 @@ const ORGANIZATION_OPTIONS = [
 ];
 
 const meta: Meta<MISelectStoryArgs> = {
-  title: 'Components/MISelect',
+  title: 'MI Components/MISelect',
   component: MISelect,
   tags: ['!dev'],
   parameters: {
