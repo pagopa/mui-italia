@@ -7,24 +7,18 @@ const meta: Meta<typeof MISkipLink> = {
   component: MISkipLink,
   parameters: {
     layout: 'fullscreen',
-    controls: { include: ['label', 'targetId'] },
+    controls: { include: ['label'] },
     // the link is fixed in the window: in the docs page the story needs its own iframe
     docs: { story: { inline: false, height: '280px' } },
   },
   args: {
     label: 'Vai al contenuto principale',
-    targetId: 'main-content',
   },
   argTypes: {
     label: {
       control: { type: 'text' },
       table: { type: { summary: 'string' } },
       description: 'Testo del link, nella lingua della pagina.',
-    },
-    targetId: {
-      control: { type: 'text' },
-      table: { type: { summary: 'string' } },
-      description: 'Id dell’elemento che riceve il focus (di solito il contenuto principale).',
     },
   },
 };
@@ -46,7 +40,7 @@ export const Default: Story = {
           Nome del prodotto
         </Typography>
       </Box>
-      <Box component="main" id={args.targetId} sx={{ py: 2 }}>
+      <Box component="main" sx={{ py: 2 }}>
         <Typography>Contenuto principale della pagina.</Typography>
       </Box>
     </Box>

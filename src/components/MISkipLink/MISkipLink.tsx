@@ -4,8 +4,6 @@ import { styled } from '@mui/material';
 import { AnchorHTMLAttributes, forwardRef, MouseEvent } from 'react';
 
 export type MISkipLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'children'> & {
-  /** Id of the element that receives the focus, usually the main content (without "#") */
-  targetId?: string;
   /** Text of the link, in the language of the page */
   label?: string;
 };
@@ -53,34 +51,34 @@ const StyledSkipLink = styled('a')(({ theme }) => ({
 }));
 
 /**
- * Link to skip the repeated blocks of the page (header, menu) and go to the main content. It is visible only when it receives the focus, so it must be the first focusable element of the page.
+ * Link to skip the repeated blocks of the page (header, menu) and go to the main content, the `main` element of the page. It is visible only when it receives the focus, so it must be the first focusable element of the page.
  */
 const MISkipLink = forwardRef<HTMLAnchorElement, MISkipLinkProps>(
-  (
-    { targetId = 'main-content', label = 'Vai al contenuto principale', onClick, ...props },
-    ref
-  ) => {
+  ({ label = 'Vai al contenuto principale', onClick, ...props }, ref) => {
     const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
       onClick?.(event);
-      const target = document.getElementById(targetId);
-      if (event.defaultPrevented || !target) {
+      if (event.defaultPrevented) {
         return;
       }
-      // the focus is moved to the target, so the next Tab starts from the content
+      // the link has no id to point to: the focus is moved to the main element of the page, so the
+      // next Tab starts from the content
       event.preventDefault();
-      // focus() also scrolls the target into view
-      target.focus();
-      // a target that is not focusable (e.g. main) gets tabindex="-1": it can receive the
-      // focus from the link but it stays out of the Tab order. Focusable targets (links,
-      // buttons, inputs) are left as they are, so they stay in the Tab order
-      if (document.activeElement !== target && !target.hasAttribute('tabindex')) {
-        target.setAttribute('tabindex', '-1');
-        target.focus();
+      const main = document.querySelector('main');
+      if (!main) {
+        console.error('MISkipLink: main element not found in the page');
+        return;
       }
+      // main is not focusable: with tabindex="-1" it can receive the focus from the link but it
+      // stays out of the Tab order
+      if (!main.hasAttribute('tabindex')) {
+        main.setAttribute('tabindex', '-1');
+      }
+      // focus() also scrolls the main content into view
+      main.focus();
     };
 
     return (
-      <StyledSkipLink ref={ref} href={`#${targetId}`} onClick={handleClick} {...props}>
+      <StyledSkipLink ref={ref} href="#main" onClick={handleClick} {...props}>
         {label}
       </StyledSkipLink>
     );

@@ -10,17 +10,13 @@ describe('MISkipLink', () => {
   it('renders a link to the main content with the default label', () => {
     render(<MISkipLink />);
 
-    const link = screen.getByRole('link', { name: 'Vai al contenuto principale' });
-    expect(link).toHaveAttribute('href', '#main-content');
+    expect(screen.getByRole('link', { name: 'Vai al contenuto principale' })).toBeInTheDocument();
   });
 
-  it('renders the given label and target', () => {
-    render(<MISkipLink label="Skip to main content" targetId="content" />);
+  it('renders the given label', () => {
+    render(<MISkipLink label="Skip to main content" />);
 
-    expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute(
-      'href',
-      '#content'
-    );
+    expect(screen.getByRole('link', { name: 'Skip to main content' })).toBeInTheDocument();
   });
 
   it('is visually hidden until it receives the focus', () => {
@@ -30,11 +26,11 @@ describe('MISkipLink', () => {
     expect(link).toHaveStyle({ position: 'fixed', width: '1px', height: '1px' });
   });
 
-  it('moves the focus to the target on click', () => {
+  it('moves the focus to the main element on click', () => {
     render(
       <>
         <MISkipLink />
-        <main id="main-content">Contenuto</main>
+        <main>Contenuto</main>
       </>
     );
 
@@ -45,36 +41,37 @@ describe('MISkipLink', () => {
     expect(main).toHaveFocus();
   });
 
-  it('keeps the tabindex of a target that already has one', () => {
+  it('keeps the tabindex of a main element that already has one', () => {
     render(
       <>
-        <MISkipLink targetId="content" />
-        <div id="content" tabIndex={0}>
-          Contenuto
-        </div>
+        <MISkipLink />
+        <main tabIndex={0}>Contenuto</main>
       </>
     );
 
     fireEvent.click(screen.getByRole('link'));
 
-    const content = screen.getByText('Contenuto');
-    expect(content).toHaveAttribute('tabindex', '0');
-    expect(content).toHaveFocus();
+    const main = screen.getByRole('main');
+    expect(main).toHaveAttribute('tabindex', '0');
+    expect(main).toHaveFocus();
   });
 
-  it('does not add a tabindex to a target that is already focusable', () => {
+  it('logs an error and keeps the focus if the page has no main element', () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     render(
       <>
-        <MISkipLink targetId="first-action" />
-        <button id="first-action">Azione</button>
+        <MISkipLink />
+        <div>Contenuto</div>
       </>
     );
 
-    fireEvent.click(screen.getByRole('link'));
+    const link = screen.getByRole('link');
+    link.focus();
+    fireEvent.click(link);
 
-    const button = screen.getByRole('button', { name: 'Azione' });
-    expect(button).not.toHaveAttribute('tabindex');
-    expect(button).toHaveFocus();
+    expect(consoleError).toHaveBeenCalledWith('MISkipLink: main element not found in the page');
+    expect(link).toHaveFocus();
+    consoleError.mockRestore();
   });
 
   it('calls onClick and does nothing else if the default is prevented', () => {
@@ -82,7 +79,7 @@ describe('MISkipLink', () => {
     render(
       <>
         <MISkipLink onClick={handleClick} />
-        <main id="main-content">Contenuto</main>
+        <main>Contenuto</main>
       </>
     );
 
