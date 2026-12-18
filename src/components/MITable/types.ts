@@ -26,6 +26,12 @@ export type MITableProps<RowData> = Pick<BoxProps, 'sx'> & {
   isLoading?: boolean;
   getRowId?: (row: RowData, index: number) => string | number;
   pagination?: MIPaginationProps;
+  /**
+   * Below this breakpoint each row is shown as a card instead of a table row: 'sm' (640px),
+   * 'md' (900px) or 'lg' (1200px). Choose a wider one for tables with many columns.
+   * @default 'sm'
+   */
+  mobileBreakpoint?: 'sm' | 'md' | 'lg';
   containerProps?: Omit<HTMLAttributes<HTMLDivElement>, 'children'> & DataAttributes;
   desktopTableProps?: Omit<TableHTMLAttributes<HTMLTableElement>, 'children'> & DataAttributes;
   mobileTableProps?: Omit<HTMLAttributes<HTMLDivElement>, 'children'> & DataAttributes;
