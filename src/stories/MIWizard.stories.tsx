@@ -11,7 +11,7 @@ import { MIWizard } from '@components/MIWizard';
 const componentMaxWidth = 900;
 
 const meta = {
-  title: 'Components/MIWizard',
+  title: 'MI Components/MIWizard',
   parameters: {
     chromatic: {
       viewports: breakpointsChromaticValues.filter((resolution) => resolution <= componentMaxWidth),

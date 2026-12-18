@@ -26,7 +26,7 @@ const UpdatesRadioGroup = ({ children, ...props }: RadioGroupProps) => {
 };
 
 const meta: Meta<typeof MIRadio> = {
-  title: 'Components/MIRadio',
+  title: 'MI Components/MIRadio',
   component: MIRadio,
   tags: ['!dev'],
   parameters: {

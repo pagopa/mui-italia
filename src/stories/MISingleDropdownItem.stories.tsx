@@ -117,7 +117,7 @@ const warningChip = (
 );
 
 const meta: Meta<MISingleDropdownItemStoryArgs> = {
-  title: 'Components/MISingleDropdownItem',
+  title: 'MI Components/MISingleDropdownItem',
   component: MISingleDropdownItem,
   tags: ['!dev'],
   args: {

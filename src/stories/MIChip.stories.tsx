@@ -21,7 +21,7 @@ type MIChipStoryArgs = React.ComponentProps<typeof MIChip> & {
 };
 
 const meta: Meta<MIChipStoryArgs> = {
-  title: 'Components/MIChip',
+  title: 'MI Components/MIChip',
   component: MIChip,
   parameters: {
     layout: 'centered',

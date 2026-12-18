@@ -38,7 +38,7 @@ type MITimelineStoryArgs = React.ComponentProps<typeof MITimeline> & {
 };
 
 const meta: Meta<MITimelineStoryArgs> = {
-  title: 'Components/MITimeline',
+  title: 'MI Components/MITimeline',
   component: MITimeline,
   parameters: {
     controls: {

@@ -5,7 +5,7 @@ import { Box, Button } from '@mui/material';
 import MITooltip from './MITooltip';
 
 export default {
-  title: 'Components/MITooltip',
+  title: 'MI Components/MITooltip',
   component: MITooltip,
   args: {
     title: 'This is a test',
