@@ -1,15 +1,6 @@
 'use client';
 
-import {
-  Box,
-  SkeletonProps,
-  Stack,
-  StackProps,
-  styled,
-  Typography,
-  useMediaQuery,
-  useTheme,
-} from '@mui/material';
+import { Box, SkeletonProps, Stack, StackProps, styled, Typography } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import { ComponentType, FC, HTMLAttributes, ReactNode } from 'react';
 
@@ -61,9 +52,6 @@ const MIBoxedModule: FC<MIBoxedModuleProps> = ({
   localeText,
   ...rest
 }) => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-
   const Skeleton = slots?.skeleton ?? MIBoxedModuleSkeleton;
 
   if (loading) {
@@ -80,10 +68,10 @@ const MIBoxedModule: FC<MIBoxedModuleProps> = ({
     <StyledStack
       {...rest}
       direction="row"
-      spacing={2}
+      spacing={1.5}
       sx={{
         ...rest.sx,
-        alignItems: isMobile ? 'flex-start' : 'center',
+        alignItems: 'center',
       }}
     >
       {icon}

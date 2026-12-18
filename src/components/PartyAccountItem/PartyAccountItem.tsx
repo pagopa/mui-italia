@@ -83,9 +83,10 @@ export const PartyAccountItem = ({
             <Tooltip arrow title={maxCharacter ? parentPartyName : ''}>
               <Typography
                 variant="caption"
-                component="h6"
+                component="span"
                 color="colorTextPrimary"
                 sx={{
+                  display: 'block',
                   fontWeight: theme.typography.fontWeightMedium,
                   lineHeight: 1.25,
                   ...(maxCharacter && {
@@ -102,9 +103,10 @@ export const PartyAccountItem = ({
             <Tooltip arrow title={maxCharacter ? partyName : ''}>
               <Typography
                 variant="body1"
-                component="h6"
+                component="span"
                 sx={{
                   textAlign: 'start',
+                  display: 'block',
                   fontWeight: theme.typography.fontWeightBold,
                   lineHeight: 1.25,
                   ...(noWrap && {

@@ -1,4 +1,3 @@
-import { MarginSxProps } from '@lib-types/shared.types';
 import { IconButton, IconButtonProps } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { focusWidth, pxToRem } from '@theme';
@@ -6,10 +5,8 @@ import { FC } from 'react';
 
 export interface MIIconButtonProps extends Pick<
   IconButtonProps,
-  'onClick' | 'size' | 'edge' | 'aria-label' | 'children'
-> {
-  sx?: MarginSxProps;
-}
+  'onClick' | 'size' | 'edge' | 'aria-label' | 'children' | 'disabled' | 'sx'
+> {}
 
 const StyledIconButton = styled(IconButton)(({ theme }) => ({
   color: theme.colors.blue[500],

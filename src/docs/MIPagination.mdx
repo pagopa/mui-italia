@@ -1,0 +1,178 @@
+import { Meta, Title, Primary, Controls, Story } from '@storybook/addon-docs/blocks';
+
+import Overview from './components/Overview';
+import Section from './components/Section';
+import SubSection from './components/SubSection';
+
+import * as MIPaginationStories from '../stories/MIPagination.stories';
+
+<Meta of={MIPaginationStories} />
+
+<Title />
+
+<Overview>
+  <strong>MIPagination</strong> estende il componente Pagination di MUI con stile del Design System
+  e comportamento responsive: su mobile mantiene visibili solo la pagina selezionata e i pulsanti di
+  navigazione. Opzionalmente integra un selettore per il numero di righe per pagina.
+</Overview>
+
+<Section
+  title="Riferimenti"
+  description="Risorse utili per allineare implementazione e specifiche."
+>
+  <ul>
+    <li>
+      🎨
+      [Figma](https://www.figma.com/design/pvhsJpPGQbEwNLiyP7BOIw/MUI-Italia-Next---Design-System?node-id=127-1510&m=dev)
+    </li>
+    <li>💻 Link sorgente GitHub: {/* TODO: confermare con lo sviluppatore */}</li>
+  </ul>
+</Section>
+
+<Section
+  title="Playground"
+  description="Usa i controlli per verificare configurazioni principali, navigazione e selettore righe per pagina."
+>
+  <Primary />
+  <Controls />
+</Section>
+
+<Section
+  title="Varianti e stati"
+  description="Stories statiche utili per review visuale e regressioni."
+>
+  <SubSection title="Default">
+    Configurazione base con navigazione pagine.
+
+    <Story of={MIPaginationStories.Default} />
+
+  </SubSection>
+
+  <SubSection title="WithItemsPerPage">
+    Mostra il selettore righe per pagina con opzioni di default del componente.
+
+    <Story of={MIPaginationStories.WithItemsPerPage} />
+
+  </SubSection>
+
+  <SubSection title="CompactItemsPerPage">
+    Esempio con set di opzioni personalizzato per il selettore righe per pagina.
+
+    <Story of={MIPaginationStories.CompactItemsPerPage} />
+
+  </SubSection>
+
+  <SubSection title="MobileBehavior">
+    Su mobile il componente visualizza pagina corrente e pulsanti precedente/successiva.
+
+    <Story of={MIPaginationStories.MobileBehavior} />
+
+  </SubSection>
+</Section>
+
+<Section
+  title="Note per gli sviluppatori"
+  description="Indicazioni tecniche per integrazione e configurazione."
+>
+  <ul>
+    <li>
+      La prop <code>itemsPerPageOptions</code> è opzionale e abilita il selettore righe per pagina.
+    </li>
+    <li>
+      Se <code>itemsPerPageOptions.limit</code> non è presente nelle opzioni, il componente richiama
+      <code>onLimitChange</code> con la prima opzione disponibile.
+    </li>
+    <li>
+      Il componente può essere usato in modalità controllata tramite <code>page</code> e
+      <code>onChange</code>.
+    </li>
+    <li>
+      La resa mobile dipende dal breakpoint <code>sm</code> del tema attivo.
+    </li>
+    <li>
+      <strong>Migrazione dalle 2.9.0-RC:</strong> <code>itemsPerPageOptions.locale</code> non esiste
+      più: passa il testo tradotto con <code>itemsPerPageOptions.label</code> (senza, il testo è
+      «Rows per page»). <code>aria-label</code> e <code>aria-labelledby</code> in
+      <code>itemsPerPageOptions.inputProps</code> vengono ignorati: il nome della select è sempre il
+      testo di <code>label</code>. La select non ha più <code>id="items-per-page-select"</code>: per
+      i test usa <code>data-testid="items-per-page-select"</code>.
+    </li>
+  </ul>
+</Section>
+
+<Section title="Note per i designer" description="Informazioni utili per la revisione visiva.">
+  <ul>
+    <li>Gli item pagina usano stati hover, selected e focusVisible con token del tema.</li>
+    <li>Su mobile i numeri pagina non selezionati non vengono mostrati per ridurre ingombro.</li>
+    <li>
+      La select "elementi per pagina" è compatta (circa 96px, come nel componente .RowsPerPage del
+      Figma). Quando lo spazio non basta, le pagine vanno sotto la select invece di stringersi.
+    </li>
+    <li>
+      Il set viewport Chromatic proposto usa <code>componentMaxWidth = 1280</code> (euristica
+      full-width) per coprire anche il comportamento responsive.
+    </li>
+  </ul>
+</Section>
+
+<Section
+  title="Accessibilità"
+  description="Elementi verificabili dal codice e dai test del componente."
+>
+  <SubSection title="Props rilevanti">
+    <ul>
+      <li>
+        <strong>itemsPerPageOptions.label</strong>: testo accanto alla select, che ne è anche il
+        nome accessibile. Il valore predefinito è in inglese, «Rows per page»: traducilo nel
+        prodotto. <code>aria-label</code> e <code>aria-labelledby</code> in
+        <code>itemsPerPageOptions.inputProps</code> vengono ignorati.
+      </li>
+      <li>
+        La pagina corrente è marcata con <code>aria-current="true"</code> (comportamento
+        verificato dai test).
+      </li>
+      <li>
+        <strong>aria-label</strong>: il nome della nav. Il valore predefinito di MUI è in inglese,
+        «pagination navigation»: traducilo, e con più paginazioni nella stessa pagina dai a ognuna
+        un nome diverso (per esempio «Paginazione delle notifiche»).
+      </li>
+      <li>
+        <strong>getItemAriaLabel</strong>: i nomi dei bottoni di pagina. Quelli predefiniti di MUI
+        sono in inglese («Go to next page», «page 1»): traducili con questa prop, che MIPagination
+        passa al componente Pagination di MUI. Alla pagina corrente basta il numero: lo screen
+        reader annuncia già <code>aria-current</code>.
+      </li>
+    </ul>
+  </SubSection>
+
+  <SubSection title="Esempio accessibile">
+    ```tsx
+    const itemLabels: Partial<Record<string, string>> = {
+      first: 'Vai alla prima pagina',
+      last: 'Vai all’ultima pagina',
+      next: 'Vai alla pagina successiva',
+      previous: 'Vai alla pagina precedente',
+    };
+
+    <MIPagination
+      aria-label="Paginazione delle notifiche"
+      getItemAriaLabel={(type, page, selected) =>
+        type === 'page'
+          ? selected
+            ? `Pagina ${page}`
+            : `Vai alla pagina ${page}`
+          : itemLabels[type] ?? ''
+      }
+      count={20}
+      page={2}
+      onChange={handlePageChange}
+      itemsPerPageOptions={{
+        limit: 10,
+        onLimitChange: setLimit,
+        label: 'Righe per pagina',
+      }}
+    />
+    ```
+
+  </SubSection>
+</Section>
