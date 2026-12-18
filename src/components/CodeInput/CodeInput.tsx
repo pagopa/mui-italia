@@ -8,7 +8,15 @@ import {
   alpha,
   FormLabel,
 } from '@mui/material';
-import { ChangeEvent, ReactNode, useId, useLayoutEffect, useRef, useState } from 'react';
+import {
+  ChangeEvent,
+  ClipboardEvent,
+  ReactNode,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 /**
  * Layout constants used to size the code input component.
@@ -242,6 +250,24 @@ const CodeInput = ({
     onChange(filtered);
   };
 
+  const handlePaste = (e: ClipboardEvent<HTMLInputElement>) => {
+    // When the input is full the browser discards the pasted text (maxLength),
+    // so a full code replaces the current value instead
+    const raw = e.clipboardData.getData('text').trim();
+
+    if (raw.length < length) {
+      return;
+    }
+
+    e.preventDefault();
+    const filtered = raw.slice(0, length);
+
+    if (!isControlled) {
+      setInternalValue(filtered);
+    }
+    onChange(filtered);
+  };
+
   const updateCaretPosition = (pos: number, valueLen: number = sanitizedValue.length) => {
     if (pos < 0 || pos > length) {
       return;
@@ -395,6 +421,7 @@ const CodeInput = ({
             setCaretPosition(null); // Avoid showing a stale caret when re-focusing after a reset
           }}
           onChange={handleChange}
+          onPaste={handlePaste}
           sx={encrypted ? { fontSize: '1.5em' } : undefined}
         />
 
