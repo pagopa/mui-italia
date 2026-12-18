@@ -63,7 +63,9 @@ const MISkipLink = forwardRef<HTMLAnchorElement, MISkipLinkProps>(
       // the link has no id to point to: the focus is moved to the main element of the page, so the
       // next Tab starts from the content
       event.preventDefault();
-      const main = document.querySelector('main');
+      const main = Array.from(document.querySelectorAll('main')).find(
+        (element) => !element.closest('[hidden]')
+      );
       if (!main) {
         console.error('MISkipLink: main element not found in the page');
         return;

@@ -41,6 +41,24 @@ describe('MISkipLink', () => {
     expect(main).toHaveFocus();
   });
 
+  it('skips the hidden main elements', () => {
+    render(
+      <>
+        <MISkipLink />
+        <main hidden>Pagina precedente</main>
+        <div hidden>
+          <main>Altra pagina</main>
+        </div>
+        <main>Contenuto</main>
+      </>
+    );
+
+    fireEvent.click(screen.getByRole('link'));
+
+    expect(screen.getByRole('main')).toHaveTextContent('Contenuto');
+    expect(screen.getByRole('main')).toHaveFocus();
+  });
+
   it('keeps the tabindex of a main element that already has one', () => {
     render(
       <>

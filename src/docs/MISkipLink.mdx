@@ -32,7 +32,9 @@ import * as MISkipLinkStories from '../stories/MISkipLink.stories.tsx';
 
   <SubSection title="Elemento di destinazione">
     Il link porta al tag <code>main</code> della pagina: non serve aggiungere un id. La pagina deve
-    avere un solo <code>main</code> visibile; senza <code>main</code> il link non sposta il focus e scrive un errore in console.
+    avere un solo <code>main</code> visibile: quelli nascosti con <code>hidden</code> (anche da un elemento
+    che li contiene) vengono saltati. Senza <code>main</code> il link non sposta il focus e scrive un
+    errore in console.
 
     ```tsx
     <>
