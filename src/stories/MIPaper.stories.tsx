@@ -11,7 +11,7 @@ const borderRadiusOptions = [8, 16, 24] as const;
 const paddingOptions = [16, 24] as const;
 
 const meta: Meta<MIPaperStoryArgs> = {
-  title: 'Components/MIPaper',
+  title: 'MI Components/MIPaper',
   component: MIPaper,
   parameters: {
     layout: 'centered',

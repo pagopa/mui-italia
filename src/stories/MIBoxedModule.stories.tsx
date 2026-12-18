@@ -75,7 +75,7 @@ const EntityAvatar: FC = () => {
 };
 
 const meta: Meta<MIBoxedModuleStoryArgs> = {
-  title: 'Components/MIBoxedModule',
+  title: 'MI Components/MIBoxedModule',
   component: MIBoxedModule,
   parameters: {
     layout: 'padded',

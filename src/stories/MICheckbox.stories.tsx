@@ -8,7 +8,7 @@ import { MICheckbox, type MICheckboxProps } from '@components/MICheckbox';
 const componentMaxWidth = 400;
 
 const meta: Meta<typeof MICheckbox> = {
-  title: 'Components/MICheckbox',
+  title: 'MI Components/MICheckbox',
   component: MICheckbox,
   tags: ['!dev'],
   parameters: {

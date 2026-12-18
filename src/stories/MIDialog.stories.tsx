@@ -235,7 +235,7 @@ function DelegationRevokedSuccessExample() {
 }
 
 const meta: Meta<MIDialogStoryArgs> = {
-  title: 'Components/MIDialog',
+  title: 'MI Components/MIDialog',
   component: MIDialog,
   tags: ['!dev'],
   parameters: {
