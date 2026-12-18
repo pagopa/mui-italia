@@ -8,7 +8,7 @@ superata.
 Se l'ambiente permette di avviare un revisore indipendente (un subagente o una
 sessione separata), affidagli la review: parte senza il contesto delle tue scelte e vede
 meglio i difetti. Altrimenti falla tu, in modo critico, come se non avessi scritto il
-codice. Dagli: percorso del componente, titolo della story, design allegato (se c'è)
+codice. Dagli: percorso del componente, titolo della story, design (screenshot Figma o allegati, se ci sono)
 e queste istruzioni.
 
 ## 1. Render del componente
