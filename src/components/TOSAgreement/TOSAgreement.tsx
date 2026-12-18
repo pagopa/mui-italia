@@ -8,7 +8,6 @@ type TOSAgreementProps = {
   productName: string;
   description: ReactNode | string;
   onConfirm: VoidFunction;
-  titleComponent?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   children?: ReactNode;
   sx?: SxProps;
   confirmBtnDisabled?: boolean;
@@ -21,12 +20,11 @@ export function TOSAgreement({
   description,
   children,
   onConfirm,
-  titleComponent = 'h1',
   sx,
   confirmBtnDisabled,
   confirmBtnError = false,
   confirmBtnLabel = 'Accedi',
-}: Readonly<TOSAgreementProps>) {
+}: TOSAgreementProps) {
   const isDescriptionComponentAString = typeof description === 'string';
 
   return (
@@ -37,9 +35,7 @@ export function TOSAgreement({
     >
       <Stack sx={{ maxWidth: 680, mx: 'auto', px: { xs: 3, lg: 4 } }} spacing={{ xs: 4, lg: 8 }}>
         <Stack sx={{ textAlign: 'center' }} spacing={1}>
-          <Typography component={titleComponent} variant="h3">
-            {productName}
-          </Typography>
+          <Typography variant="h3">{productName}</Typography>
           <Typography component={isDescriptionComponentAString ? 'p' : 'span'}>
             {description}
           </Typography>

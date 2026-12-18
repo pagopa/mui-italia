@@ -45,17 +45,6 @@ const meta: Meta<typeof Footer> = {
         },
       },
     },
-    langSwitchAriaLabel: {
-      control: { type: 'text' },
-      description:
-        'Accessible name of the language button, in the current language. It is followed by the current language label (e.g. "Seleziona lingua: Italiano").',
-      table: {
-        type: { summary: 'string' },
-        defaultValue: {
-          summary: 'Seleziona lingua',
-        },
-      },
-    },
     productsTitle: {
       table: {
         defaultValue: {
@@ -294,7 +283,6 @@ export const PreLogin: Story = {
     postLoginLinks,
     preLoginLinks,
     currentLangCode: 'it',
-    langSwitchAriaLabel: 'Seleziona lingua',
     onLanguageChanged: () => {
       console.log('Changed Language');
     },
@@ -317,7 +305,6 @@ export const PostLogin: Story = {
     postLoginLinks,
     preLoginLinks,
     currentLangCode: 'it',
-    langSwitchAriaLabel: 'Seleziona lingua',
     onLanguageChanged: () => {
       console.log('Changed Language');
     },

@@ -5,9 +5,9 @@ import MuiPagination, { PaginationProps } from '@mui/material/Pagination';
 import { styled } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import { InputBaseComponentProps, Stack } from '@mui/material';
+import { InputBaseComponentProps, MenuItem, Stack } from '@mui/material';
+import { MISelect } from '@components/MISelect';
 import { useEffect } from 'react';
-import { MIPaginationSelect, type MIPaginationSelectProps } from '@components/MIPaginationSelect';
 
 export type MIPaginationProps = Omit<
   PaginationProps,
@@ -27,7 +27,7 @@ export type MIPaginationProps = Omit<
   | 'rowPerPageOptions'
   | 'disabled'
 > & {
-  itemsPerPageOptions?: Pick<MIPaginationSelectProps, 'label'> & {
+  itemsPerPageOptions?: {
     options?: Array<number>;
     onLimitChange: (limit: number) => void;
     limit: number;
@@ -115,25 +115,30 @@ export const MIPagination: React.FC<MIPaginationProps> = ({
   }
 
   return (
-    // The row wraps: when there isn't enough space, the pages go below the items per page select
-    // instead of shrinking to one number per line (WCAG 1.4.10 Reflow)
     <Stack
       direction={'row'}
-      flexWrap="wrap"
-      gap={2}
       justifyContent={itemsPerPageOptions ? 'space-between' : 'flex-end'}
       alignItems={'center'}
       width="100%"
     >
       {itemsPerPageOptions && (
-        <MIPaginationSelect
-          label={itemsPerPageOptions.label}
-          options={pageOptionsValues.map((option) => ({ value: option, label: option }))}
+        <MISelect
+          labelId="items-per-page-select"
+          id="items-per-page-select"
           data-testid="items-per-page-select"
-          inputProps={itemsPerPageOptions.inputProps}
+          inputProps={{
+            'aria-label': 'Select number of items per page',
+            ...itemsPerPageOptions.inputProps,
+          }}
           value={limit}
           onChange={(event) => itemsPerPageOptions.onLimitChange(event.target.value as number)}
-        />
+        >
+          {pageOptionsValues.map((option) => (
+            <MenuItem key={option} value={option}>
+              {option}
+            </MenuItem>
+          ))}
+        </MISelect>
       )}
       <StyledPagination
         siblingCount={0}

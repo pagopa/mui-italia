@@ -52,7 +52,10 @@ import * as MIButtonStories from '../stories/MIButton.stories.tsx';
   <Story of={MIButtonStories.Icons} />
 </Section>
 
-<Section title="Link" description="La prop href è ammessa con qualsiasi variant">
+<Section
+  title="Link"
+  description="La prop href è ammessa solo quando variant è impostata a text. Le altre varianti non supportano href a livello di tipi."
+>
   <Story of={MIButtonStories.Link} />
 </Section>
 
