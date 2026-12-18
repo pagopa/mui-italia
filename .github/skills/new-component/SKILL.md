@@ -44,17 +44,26 @@ importala. Se non è possibile, duplicare è meglio che modificare: segnalalo ne
 
 ## 0. Input
 
-**Chiedi sempre il design.** Una sola volta, così:
+**Il design può arrivare in due modi**, anche combinati:
+- **URL Figma** (nella richiesta o nel ticket Jira): se è disponibile l'MCP Figma, usalo
+  in sola lettura (`get_design_context`, `get_screenshot`, `get_variable_defs`,
+  `get_metadata`) partendo da `fileKey` e `node-id` dell'URL. Non chiedere allegati
+  se l'URL basta. Se l'MCP non è disponibile o l'accesso fallisce, segnala
+  "Figma non letto" e chiedi gli allegati.
+- **Allegati**: PNG 2x per stato, specifiche Dev Mode, token JSON.
 
-> Esiste un design Figma per questo componente? Se sì, allega (non serve darmi accesso al file):
+**Chiedi il design solo se non è già stato fornito** (URL o allegati), una sola volta:
+
+> Esiste un design Figma per questo componente? Se sì, indica l'URL del nodo (lo leggo
+> tramite MCP Figma) oppure allega:
 > 1. i frame in PNG a 2x, uno per stato (default, hover, focus, disabled, error, loading...);
 > 2. le specifiche copiate da Dev Mode (colori, spacing, raggi, tipografia);
-> 3. se disponibili, i token/variabili esportati in JSON;
-> 4. il link Figma, solo come riferimento per la documentazione.
+> 3. se disponibili, i token/variabili esportati in JSON.
 > Se non c'è un design, procedo dal codice e dai requisiti.
 
-La domanda non è bloccante: se manca il design si procede. Non chiedere accesso al file e
-non aprire link Figma. Se il design c'è, segui `references/design-input.md`.
+La domanda non è bloccante: se manca il design si procede. Se il design c'è, segui
+`references/design-input.md`. Non aprire link Figma con altri mezzi (browser, fetch):
+solo MCP Figma.
 
 **Chiedi sempre il ticket Jira.** Una sola volta, insieme alla domanda sul design:
 
@@ -137,7 +146,7 @@ Se uno fallisce, correggi e rilancia. Non abbassare soglie di coverage o di peso
 Quando il passo 6 è verde, esegui una review visuale e di accessibilità seguendo
 `references/review.md`. Il lavoro non è finito finché la review non è superata.
 
-- **Visuale:** se è stato allegato un design (immagini o specifiche), verifica come farebbe
+- **Visuale:** se è disponibile un design (URL Figma letto via MCP, immagini o specifiche), verifica come farebbe
   un designer che il componente renderizzato corrisponde al design, stato per stato.
   Senza design, controlla solo che ogni stato renda correttamente e senza difetti.
 - **Accessibilità:** sempre, con o senza design.
