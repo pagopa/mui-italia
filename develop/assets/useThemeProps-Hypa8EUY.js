@@ -1,1 +1,0 @@
-import{d as m}from"./styled-B_jG8kcf.js";import{T as o}from"./iframe-CeLBc0dz.js";import{u as s}from"./useThemeProps-BwPrxi-O.js";function a({props:e,name:r}){return s({props:e,name:r,defaultTheme:m,themeId:o})}export{a as u};

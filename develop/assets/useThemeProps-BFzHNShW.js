@@ -1,0 +1,1 @@
+import{d as m}from"./styled-BoBES9fg.js";import{T as o}from"./iframe-Bf4sUc16.js";import{u as s}from"./useThemeProps-Bo0AhRqs.js";function a({props:e,name:r}){return s({props:e,name:r,defaultTheme:m,themeId:o})}export{a as u};
