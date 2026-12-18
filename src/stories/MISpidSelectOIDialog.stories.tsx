@@ -17,7 +17,7 @@ const customDisplayNames = {
 };
 
 const meta: Meta<StoryArgs> = {
-  title: 'MI Components/MISpidSelectOIDialog'
+  title: 'MI Components/MISpidSelectOIDialog',
   component: MISpidSelectOIDialog,
   tags: ['!dev'],
   parameters: {
