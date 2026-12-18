@@ -282,7 +282,7 @@ export const MobileBehavior: Story = {
 
     return (
       <Stack spacing={1.5} sx={{ width: '100%', maxWidth: 400 }}>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
           Verifica questa story anche su viewport mobile in Chromatic.
         </Typography>
 

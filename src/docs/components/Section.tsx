@@ -14,7 +14,7 @@ const Section: FC<Props> = ({ title, description, children }) => (
       {title}
     </Typography>
     {description && (
-      <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
+      <Typography variant="body1" sx={{ mb: 2, color: 'text.secondary' }}>
         {description}
       </Typography>
     )}

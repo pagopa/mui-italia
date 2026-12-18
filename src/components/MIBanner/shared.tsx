@@ -134,7 +134,6 @@ export function Title({
     <Typography
       id={id}
       component={titleComponent}
-      color={(theme) => theme.colors.neutral.black}
       sx={{
         fontWeight: 700,
         fontSize,

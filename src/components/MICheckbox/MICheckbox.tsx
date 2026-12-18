@@ -1,10 +1,10 @@
 'use client';
 
+import { Report } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
 import { type CheckboxProps } from '@mui/material/Checkbox';
-import { forwardRef, useId, type AriaAttributes } from 'react';
 import { pxToRem } from '@theme';
-import { Report } from '@mui/icons-material';
+import { forwardRef, useId, type AriaAttributes } from 'react';
 import { StyledCheckbox, StyledFormControlLabel } from './styles';
 
 type MICheckboxContentProps =
@@ -25,7 +25,8 @@ export type MICheckboxProps = Omit<
   MICheckboxContentProps;
 
 export const MICheckbox = forwardRef<HTMLButtonElement, MICheckboxProps>(
-  ({ error, inputProps, label, sx, ...props }, ref) => {
+  ({ error, slotProps, label, sx, ...props }, ref) => {
+    const inputSlotProps = slotProps?.input;
     const ariaProps = Object.fromEntries(
       Object.entries(props).filter(([key]) => key.startsWith('aria-'))
     ) as AriaAttributes;
@@ -35,25 +36,41 @@ export const MICheckbox = forwardRef<HTMLButtonElement, MICheckboxProps>(
     const id = useId();
     const labelId = label ? `${id}-label` : undefined;
     const errorId = error ? `${id}-error` : undefined;
-    const describedBy = [ariaProps['aria-describedby'], inputProps?.['aria-describedby'], errorId]
-      .filter(Boolean)
-      .join(' ');
-
-    const labelledBy = [ariaProps['aria-labelledby'], inputProps?.['aria-labelledby'], labelId]
-      .filter(Boolean)
-      .join(' ');
 
     const checkbox = (
       <StyledCheckbox
         ref={ref}
         hasError={Boolean(error)}
         {...checkboxProps}
-        inputProps={{
-          ...inputProps,
-          ...ariaProps,
-          ...(labelledBy ? { 'aria-labelledby': labelledBy } : {}),
-          ...(describedBy ? { 'aria-describedby': describedBy } : {}),
-          ...(error ? { 'aria-invalid': true } : {}),
+        slotProps={{
+          ...slotProps,
+          input: (ownerState) => {
+            const inputProps =
+              typeof inputSlotProps === 'function' ? inputSlotProps(ownerState) : inputSlotProps;
+            const describedBy = [
+              ariaProps['aria-describedby'],
+              inputProps?.['aria-describedby'],
+              errorId,
+            ]
+              .filter(Boolean)
+              .join(' ');
+
+            const labelledBy = [
+              ariaProps['aria-labelledby'],
+              inputProps?.['aria-labelledby'],
+              labelId,
+            ]
+              .filter(Boolean)
+              .join(' ');
+
+            return {
+              ...inputProps,
+              ...ariaProps,
+              ...(labelledBy ? { 'aria-labelledby': labelledBy } : {}),
+              ...(describedBy ? { 'aria-describedby': describedBy } : {}),
+              ...(error ? { 'aria-invalid': true } : {}),
+            };
+          },
         }}
       />
     );
@@ -82,12 +99,12 @@ export const MICheckbox = forwardRef<HTMLButtonElement, MICheckboxProps>(
           <Stack
             id={errorId}
             direction="row"
-            alignItems="center"
-            gap={0.5}
             sx={{
               color: (theme) => theme.palette.error.main,
               marginLeft: (theme) => theme.spacing(4),
               marginTop: (theme) => theme.spacing(0.25),
+              alignItems: 'center',
+              gap: 0.5,
             }}
           >
             <Report color="inherit" fontSize="small" aria-hidden="true" />
