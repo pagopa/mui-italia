@@ -91,7 +91,7 @@ export const PrimaryChecked: Story = {
 export const PrimaryDisabled: Story = {
   parameters: { controls: { include: [] } },
   render: () => (
-    <Stack direction="row" alignItems="center" gap={4}>
+    <Stack direction="row" sx={{ alignItems: 'center', gap: 4 }}>
       <MISwitch label="Notifiche attive" checked disabled />
       <MISwitch label="Notifiche disattive" disabled />
     </Stack>

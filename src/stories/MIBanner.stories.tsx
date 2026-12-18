@@ -1,11 +1,11 @@
-import { ReactNode } from 'react';
+import type { BannerCTA } from '@components/MIBanner';
+import { MIBanner } from '@components/MIBanner';
+import { IllusEmail } from '@illustrations/Email';
 import { InfoOutlined as InfoOutlinedIcon } from '@mui/icons-material';
 import { Box, Stack, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { breakpointsChromaticValues } from '@theme';
-import { MIBanner } from '@components/MIBanner';
-import type { BannerCTA } from '@components/MIBanner';
-import { IllusEmail } from '@illustrations/Email';
+import { ReactNode } from 'react';
 
 const componentMaxWidth = 900;
 
@@ -220,8 +220,8 @@ const staticStoryParameters = {
 };
 
 const LabeledExample = ({ label, children }: { label: string; children: ReactNode }) => (
-  <Stack gap={1}>
-    <Typography variant="caption" color="text.secondary">
+  <Stack sx={{ gap: 1 }}>
+    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
       {label}
     </Typography>
     {children}
@@ -233,7 +233,7 @@ export const Playground: Story = {};
 export const Variants: Story = {
   parameters: staticStoryParameters,
   render: () => (
-    <Stack gap={4}>
+    <Stack sx={{ gap: 4 }}>
       <LabeledExample label="Primary">
         <MIBanner
           variant="primary"
@@ -272,7 +272,7 @@ export const Variants: Story = {
 export const Colors: Story = {
   parameters: staticStoryParameters,
   render: () => (
-    <Stack gap={4}>
+    <Stack sx={{ gap: 4 }}>
       {(['white', 'info'] as const).map((color) => (
         <LabeledExample key={color} label={color === 'white' ? 'White' : 'Info'}>
           <MIBanner
@@ -291,7 +291,7 @@ export const Colors: Story = {
 export const CtaTypes: Story = {
   parameters: staticStoryParameters,
   render: () => (
-    <Stack gap={4}>
+    <Stack sx={{ gap: 4 }}>
       <LabeledExample label="Secondary con CTA button (onClick)">
         <MIBanner
           variant="secondary"
@@ -315,7 +315,7 @@ export const CtaTypes: Story = {
 export const CustomContent: Story = {
   parameters: staticStoryParameters,
   render: () => (
-    <Stack gap={4}>
+    <Stack sx={{ gap: 4 }}>
       <LabeledExample label="Primary con illustrazione personalizzata">
         <MIBanner
           title={DEFAULT_TITLE}
@@ -339,7 +339,7 @@ export const CustomContent: Story = {
 export const LongContent: Story = {
   parameters: staticStoryParameters,
   render: () => (
-    <Stack gap={4}>
+    <Stack sx={{ gap: 4 }}>
       <LabeledExample label="Primary">
         <MIBanner
           title={`Very long title ${LONG_UNBROKEN}`}

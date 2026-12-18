@@ -29,7 +29,7 @@ const MIBreadcrumbItem: React.FC<MIBreadcrumbItemProps> = ({
   }
   if (href) {
     return (
-      <Link {...props} underline="hover" href={href} fontWeight="bold">
+      <Link {...props} underline="hover" href={href} sx={{ ...props.sx, fontWeight: 'bold' }}>
         {label}
       </Link>
     );
@@ -40,9 +40,9 @@ const MIBreadcrumbItem: React.FC<MIBreadcrumbItemProps> = ({
         {...props}
         component={Button}
         underline="hover"
-        fontWeight="bold"
         onClick={onClickHandler}
         startIcon={type === 'back' && <ArrowBackIcon className="MIBreadcrumbBackIcon" />}
+        sx={{ ...props.sx, fontWeight: 'bold' }}
       >
         {label}
       </Link>

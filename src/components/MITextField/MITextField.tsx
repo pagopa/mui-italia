@@ -1,13 +1,12 @@
 'use client';
 
-import React from 'react';
-import { Theme, useMediaQuery } from '@mui/material';
 import {
   CheckCircleRounded as CheckCircleRoundedIcon,
   Close as CloseIcon,
   ReportRounded as ReportRoundedIcon,
 } from '@mui/icons-material';
-import { InputAdornment, TextFieldProps } from '@mui/material';
+import { InputAdornment, TextFieldProps, Theme, useMediaQuery } from '@mui/material';
+import React from 'react';
 import { MIIconButton } from '../MIIconButton';
 import { StyledTextField } from './StyledTextField';
 
@@ -22,7 +21,7 @@ export type MITextFieldProps = Omit<TextFieldProps, 'size'> & {
 };
 
 export const MITextField: React.FC<MITextFieldProps> = ({
-  InputProps,
+  slotProps,
   error,
   success,
   fullWidth,
@@ -30,6 +29,7 @@ export const MITextField: React.FC<MITextFieldProps> = ({
   onDelete,
   ...props
 }) => {
+  const inputSlotProps = slotProps?.input;
   const isSuccess = !error && Boolean(success);
   const validationIcon = error
     ? validationIcons.error
@@ -77,8 +77,6 @@ export const MITextField: React.FC<MITextFieldProps> = ({
     <InputAdornment position="end">{validationIcon}</InputAdornment>
   ) : undefined;
 
-  const endAdornment = InputProps?.endAdornment ?? actionIconsAdornment ?? validationAdornment;
-
   const isMobileResolution = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'));
   const effectiveFullWidth = isMobileResolution ? true : (fullWidth ?? true);
 
@@ -90,9 +88,17 @@ export const MITextField: React.FC<MITextFieldProps> = ({
       disabled={disabled}
       successState={isSuccess}
       fullWidth={effectiveFullWidth}
-      InputProps={{
-        ...InputProps,
-        endAdornment,
+      slotProps={{
+        ...slotProps,
+        input: (ownerState) => {
+          const inputProps =
+            typeof inputSlotProps === 'function' ? inputSlotProps(ownerState) : inputSlotProps;
+
+          const endAdornment =
+            inputProps?.endAdornment ?? actionIconsAdornment ?? validationAdornment;
+
+          return { ...inputProps, endAdornment };
+        },
       }}
     />
   );

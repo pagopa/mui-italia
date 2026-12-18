@@ -10,11 +10,11 @@ type Props = {
 
 const Section: FC<Props> = ({ title, description, children }) => (
   <Box sx={{ mt: 5 }}>
-    <Typography variant="h2" gutterBottom fontSize={26} fontWeight={600}>
+    <Typography variant="h2" gutterBottom sx={{ fontSize: 26, fontWeight: 600 }}>
       {title}
     </Typography>
     {description && (
-      <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
+      <Typography variant="body1" sx={{ mb: 2, color: 'text.secondary' }}>
         {description}
       </Typography>
     )}

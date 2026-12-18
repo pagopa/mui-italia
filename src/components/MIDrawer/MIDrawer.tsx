@@ -2,8 +2,8 @@
 
 import { Close as CloseIcon } from '@mui/icons-material';
 import { useMediaQuery, useTheme } from '@mui/material';
-import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 
 import { MIIconButton } from '@components/MIIconButton';
 
@@ -171,14 +171,16 @@ const MIDrawer = forwardRef<HTMLDivElement, MIDrawerProps>((props, ref) => {
       anchor={isMobile ? 'bottom' : anchor}
       // MUI applies ModalProps last: the guarantees of the modal dialog hold even if the omitted props are passed with a spread
       ModalProps={MODAL_DIALOG_GUARANTEES}
-      PaperProps={{
-        ref: setPaper,
-        // MUI Drawer is a Modal without the dialog semantics
-        role: 'dialog',
-        'aria-modal': true,
-        'aria-labelledby': titleId,
-        ...ariaProps,
-        'aria-describedby': describedBy,
+      slotProps={{
+        paper: {
+          ref: setPaper,
+          // MUI Drawer is a Modal without the dialog semantics
+          role: 'dialog',
+          'aria-modal': true,
+          'aria-labelledby': titleId,
+          ...ariaProps,
+          'aria-describedby': describedBy,
+        },
       }}
     >
       <div ref={headerRef} className="MIDrawer-header">
