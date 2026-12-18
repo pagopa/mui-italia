@@ -10,25 +10,25 @@ const options = [
 ];
 
 describe('MIPaginationSelect', () => {
-  it('defaults to the English "Rows per page" and takes a translated label', () => {
+  it('defaults to the English "Items per page" and takes a translated label', () => {
     const { rerender } = render(<MIPaginationSelect options={options} value={20} />);
-    expect(screen.getByText('Rows per page')).toBeVisible();
-    expect(screen.getByRole('combobox', { name: 'Rows per page' })).toHaveTextContent('20');
+    expect(screen.getByText('Items per page')).toBeVisible();
+    expect(screen.getByRole('combobox', { name: 'Items per page' })).toHaveTextContent('20');
 
-    rerender(<MIPaginationSelect label="Righe per pagina" options={options} value={20} />);
-    expect(screen.getByRole('combobox', { name: 'Righe per pagina' })).toHaveTextContent('20');
-    expect(screen.queryByText('Rows per page')).not.toBeInTheDocument();
+    rerender(<MIPaginationSelect label="Elementi per pagina" options={options} value={20} />);
+    expect(screen.getByRole('combobox', { name: 'Elementi per pagina' })).toHaveTextContent('20');
+    expect(screen.queryByText('Items per page')).not.toBeInTheDocument();
   });
 
   it('uses the default label instead of an empty one', () => {
     render(<MIPaginationSelect label="" options={options} value={10} />);
-    expect(screen.getByRole('combobox', { name: 'Rows per page' })).toHaveTextContent('10');
+    expect(screen.getByRole('combobox', { name: 'Items per page' })).toHaveTextContent('10');
   });
 
   it('takes its name only from the text, ignoring aria-label and aria-labelledby in inputProps', () => {
     render(
       <MIPaginationSelect
-        label="Righe per pagina"
+        label="Elementi per pagina"
         options={options}
         value={10}
         inputProps={{
@@ -39,17 +39,17 @@ describe('MIPaginationSelect', () => {
       />
     );
 
-    const select = screen.getByRole('combobox', { name: 'Righe per pagina' });
+    const select = screen.getByRole('combobox', { name: 'Elementi per pagina' });
     expect(select).not.toHaveAttribute('aria-label');
-    expect(select).toHaveAttribute('aria-labelledby', screen.getByText('Righe per pagina').id);
+    expect(select).toHaveAttribute('aria-labelledby', screen.getByText('Elementi per pagina').id);
     expect(document.querySelector('[data-custom="kept"]')).toBeInTheDocument();
   });
 
   it('keeps the text in the DOM below the sm breakpoint, hidden only visually', () => {
     window.matchMedia = createMatchMedia(400);
-    render(<MIPaginationSelect label="Righe per pagina" options={options} value={10} />);
+    render(<MIPaginationSelect label="Elementi per pagina" options={options} value={10} />);
 
-    expect(screen.getByRole('combobox', { name: 'Righe per pagina' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Elementi per pagina' })).toBeInTheDocument();
     const emotionStyles = Array.from(document.head.querySelectorAll('style[data-emotion]'))
       .map((style) => style.textContent)
       .join('')

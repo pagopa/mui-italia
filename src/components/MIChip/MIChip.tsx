@@ -64,6 +64,10 @@ const StyledChip = styled(MuiChip, {
   '& .MuiChip-deleteIcon': {
     color: theme.colors.blue[500],
     opacity: 1,
+    // The X is the button: a 24×24 target (WCAG 2.5.8), as the icon frame in the Figma; the
+    // glyph inside stays smaller. MUI's default is 22px. In px, not pxToRem: with the theme
+    // typography pxToRem(24) is about 27px.
+    fontSize: '24px',
   },
   '&&': {
     // outlined variant

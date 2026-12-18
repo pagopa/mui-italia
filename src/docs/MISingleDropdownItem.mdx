@@ -83,12 +83,19 @@ import * as MISingleDropdownItemStories from '../stories/MISingleDropdownItem.st
   description="Queste configurazioni sono supportate dall'API corrente."
 >
   <SubSection title="Selezionato">
-    La prop <code>selected</code> applica lo stato selezionato e mostra un'icona decorativa a
-    forma di checkbox spuntato (non un controllo: dentro un'opzione non ci sono campi
-    interattivi). Nel frame Figma il riquadro è disponibile anche nello stato non selezionato:
-    il componente non lo disegna, e chi lo vuole lo aggiunge con <code>rightSlot</code> come icona
-    decorativa (<code>aria-hidden</code>), mai con una checkbox vera.
+    Il componente disegna l'indicatore della selezione, come icona decorativa
+    (<code>aria-hidden</code>, non un controllo: dentro un'opzione non ci sono campi interattivi):
+    <ul>
+      <li>selezione singola: una spunta sull'opzione selezionata;</li>
+      <li>selezione multipla: un riquadro pieno o vuoto su ogni opzione (variante Check del Figma).</li>
+    </ul>
+    Dentro MISelect la modalità arriva da MISelect; usato da solo, si indica con la prop
+    <code>multiple</code>. Non serve più aggiungere il riquadro con <code>rightSlot</code>.
+    L'indicatore compare quando <code>selected</code> è indicato (<code>true</code> o
+    <code>false</code>), come fa sempre MISelect: senza <code>selected</code>, per esempio in un
+    elenco di voci che non si selezionano, non c'è indicatore e non c'è spazio riservato.
 
+    <Story of={MISingleDropdownItemStories.SelectedSingle} />
     <Story of={MISingleDropdownItemStories.Selected} />
 
   </SubSection>
@@ -141,7 +148,15 @@ import * as MISingleDropdownItemStories from '../stories/MISingleDropdownItem.st
       paragrafi o titoli.
     </li>
     <li>
-      <code>selected</code> controlla la resa selezionata e l'icona decorativa.
+      <code>selected</code> controlla la resa selezionata e l'icona decorativa: con{' '}
+      <code>false</code> l'opzione non scelta tiene lo spazio della spunta, o mostra il riquadro
+      vuoto; senza <code>selected</code> non c'è indicatore. <code>multiple</code> sceglie tra la
+      spunta e il riquadro, solo quando l'elemento è usato fuori da MISelect.
+    </li>
+    <li>
+      <strong>Migrazione dalle 2.9.0-RC:</strong> l'opzione selezionata di una selezione singola
+      mostra una spunta invece del riquadro spuntato, e nella multipla il riquadro vuoto lo disegna
+      il componente: togli quello aggiunto con <code>rightSlot</code>.
     </li>
     <li>
       <code>disabled</code> disabilita l’elemento.

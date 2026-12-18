@@ -86,7 +86,7 @@ describe('MISingleDropdownItem', () => {
     expect(screen.getByRole('menuitem', { name: 'PagoPA' })).toHaveClass('Mui-selected');
   });
 
-  it('shows a decorative icon, not a form control, only for a selected option', () => {
+  it('shows a decorative check mark on the selected option of a single selection', () => {
     const { rerender } = render(
       <MISingleDropdownItem
         value="pagopa"
@@ -99,15 +99,31 @@ describe('MISingleDropdownItem', () => {
     const item = screen.getByTestId('dropdown-item');
     expect(item.querySelector('input')).not.toBeInTheDocument();
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
-    expect(screen.getByTestId('CheckBoxIcon')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('CheckIcon')).toHaveAttribute('aria-hidden', 'true');
     expect(item).toHaveAccessibleName('PagoPA');
 
     rerender(
       <MISingleDropdownItem value="pagopa" centralSlot="PagoPA" data-testid="dropdown-item" />
     );
 
-    expect(screen.queryByTestId('CheckBoxIcon')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('CheckIcon')).not.toBeInTheDocument();
     expect(screen.getByTestId('dropdown-item')).toHaveStyle({ alignItems: 'center' });
+  });
+
+  it('shows a filled or empty box on every option of a multiple selection', () => {
+    const { rerender } = render(
+      <MISingleDropdownItem value="pagopa" centralSlot="PagoPA" multiple selected />
+    );
+
+    expect(screen.getByTestId('CheckBoxIcon')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.queryByTestId('CheckIcon')).not.toBeInTheDocument();
+
+    rerender(
+      <MISingleDropdownItem value="pagopa" centralSlot="PagoPA" multiple selected={false} />
+    );
+
+    expect(screen.getByTestId('CheckBoxOutlineBlankIcon')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.queryByTestId('CheckBoxIcon')).not.toBeInTheDocument();
   });
 
   it('uses selection state injected by MISelect, with no input inside the options', () => {
@@ -138,6 +154,11 @@ describe('MISingleDropdownItem', () => {
     );
     expect(unselectedOption).toHaveAttribute('aria-selected', 'false');
     expect(within(unselectedOption).queryByTestId('CheckBoxIcon')).not.toBeInTheDocument();
+    // MISelect tells the item that the selection is multiple: an empty box on the other options
+    expect(within(unselectedOption).getByTestId('CheckBoxOutlineBlankIcon')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
     expect(screen.getByRole('listbox').querySelector('input')).not.toBeInTheDocument();
 
     fireEvent.click(unselectedOption);
@@ -152,8 +173,18 @@ describe('MISingleDropdownItem', () => {
     const option = screen.getByRole('menuitem', { name: 'PagoPA' });
 
     expect(option).toHaveAttribute('data-testid', 'dropdown-item');
-    expect(option.querySelectorAll('span[aria-hidden="true"]')).toHaveLength(0);
+    // Without selected (a plain menu entry) there is no selection indicator either
+    expect(option.querySelectorAll('[aria-hidden="true"]')).toHaveLength(0);
     expect(option.children).toHaveLength(1);
+  });
+
+  it('keeps the space of the check mark on an unselected option of a single selection', () => {
+    render(<MISingleDropdownItem value="pagopa" centralSlot="PagoPA" selected={false} />);
+
+    const option = screen.getByRole('menuitem', { name: 'PagoPA' });
+
+    expect(option.children).toHaveLength(2);
+    expect(option.querySelector('[aria-hidden="true"]')).toBeEmptyDOMElement();
   });
 
   it('renders left, central and right slots in order with custom translated content', () => {

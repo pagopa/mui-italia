@@ -129,6 +129,7 @@ const meta: Meta<MISingleDropdownItemStoryArgs> = {
     showDescription: true,
     showChip: true,
     selected: false,
+    multiple: false,
     disabled: false,
   },
   argTypes: {
@@ -156,6 +157,11 @@ const meta: Meta<MISingleDropdownItemStoryArgs> = {
     showChip: {
       control: 'boolean',
       description: 'Controllo Storybook: mostra o nasconde il chip di stato.',
+    },
+    multiple: {
+      control: 'boolean',
+      description:
+        'Selezione multipla: riquadro pieno o vuoto su ogni opzione invece della spunta sulla selezionata. Dentro MISelect arriva da MISelect.',
     },
     selected: {
       control: 'boolean',
@@ -192,6 +198,7 @@ const meta: Meta<MISingleDropdownItemStoryArgs> = {
         'showDescription',
         'showChip',
         'selected',
+        'multiple',
         'disabled',
       ],
     },
@@ -207,9 +214,10 @@ const meta: Meta<MISingleDropdownItemStoryArgs> = {
     showDescription,
     showChip,
     selected,
+    multiple,
     disabled,
   }) => (
-    <Listbox>
+    <Listbox multiple={multiple}>
       <MISingleDropdownItem
         value={value}
         role="option"
@@ -218,6 +226,7 @@ const meta: Meta<MISingleDropdownItemStoryArgs> = {
         leftSlot={createLeftContent(leftContent)}
         rightSlot={showChip ? warningChip : undefined}
         selected={selected}
+        multiple={multiple}
         disabled={disabled}
       />
     </Listbox>
@@ -331,6 +340,7 @@ export const Selected: Story = {
         value="roma"
         role="option"
         aria-selected
+        multiple
         centralSlot={
           <>
             Comune di Roma
@@ -355,6 +365,25 @@ export const Selected: Story = {
   ),
 };
 
+export const SelectedSingle: Story = {
+  name: 'Selected (selezione singola)',
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => (
+    <Listbox>
+      <MISingleDropdownItem
+        value="roma"
+        role="option"
+        aria-selected
+        centralSlot={createCentralContent('Comune di Roma', 'Amministrazione comunale', true)}
+        leftSlot={createLeftContent('location')}
+        selected
+      />
+    </Listbox>
+  ),
+};
+
 export const SecondLevel: Story = {
   parameters: {
     controls: { disable: true },
@@ -365,6 +394,7 @@ export const SecondLevel: Story = {
         value="services"
         role="option"
         aria-selected
+        multiple
         centralSlot={
           <>
             Servizi digitali
