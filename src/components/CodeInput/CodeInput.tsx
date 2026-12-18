@@ -252,15 +252,9 @@ const CodeInput = ({
 
   const handlePaste = (e: ClipboardEvent<HTMLInputElement>) => {
     // When the input is full the browser discards the pasted text (maxLength),
-    // so a full code replaces the current value instead
-    const raw = e.clipboardData.getData('text').trim();
-
-    if (raw.length < length) {
-      return;
-    }
-
+    // so the pasted text always replaces the current value
     e.preventDefault();
-    const filtered = raw.slice(0, length);
+    const filtered = e.clipboardData.getData('text').trim().slice(0, length);
 
     if (!isControlled) {
       setInternalValue(filtered);

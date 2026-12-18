@@ -14,7 +14,7 @@ describe('CodeInput', () => {
     expect(handleChange).toHaveBeenCalledWith('12345');
   });
 
-  it('keeps the native behaviour when a partial code is pasted', () => {
+  it('replaces the current code when a shorter code is pasted', () => {
     const handleChange = vi.fn();
     render(<CodeInput label="Code" length={5} value="00000" onChange={handleChange} />);
 
@@ -22,6 +22,6 @@ describe('CodeInput', () => {
       clipboardData: { getData: () => '12' },
     });
 
-    expect(handleChange).not.toHaveBeenCalled();
+    expect(handleChange).toHaveBeenCalledWith('12');
   });
 });
