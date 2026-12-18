@@ -54,4 +54,14 @@ describe('getSpidDisplayName', () => {
 
     expect(result).toBe('');
   });
+
+  it('should use the provided display names instead of the default mapping', () => {
+    const idp = createMockIDP({ entityID: 'https://idp.uat.oneid.pagopa.it' });
+    const custom = { 'https://custom.it': 'Custom ID' };
+
+    expect(getSpidDisplayName(idp, custom)).toBe('Original Fallback Name');
+    expect(getSpidDisplayName(createMockIDP({ entityID: 'https://custom.it' }), custom)).toBe(
+      'Custom ID'
+    );
+  });
 });
