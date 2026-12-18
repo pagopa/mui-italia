@@ -55,6 +55,7 @@ export * from './Walkthrough';
 export * from './MIPagination';
 export * from './MISelect';
 export * from './MISingleDropdownItem';
+export * from './MISkipLink';
 export * from './MIForm';
 export * from './MITextField';
 export * from './MISwitch';
