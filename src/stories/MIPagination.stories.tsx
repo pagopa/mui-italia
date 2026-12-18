@@ -41,7 +41,7 @@ const getItemAriaLabel: MIPaginationProps['getItemAriaLabel'] = (type, page, sel
 };
 
 const meta: Meta<MIPaginationStoryArgs> = {
-  title: 'Components/MIPagination',
+  title: 'MI Components/MIPagination',
   component: MIPagination,
   tags: ['!dev'],
   parameters: {

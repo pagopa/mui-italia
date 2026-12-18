@@ -42,7 +42,7 @@ type MIBannerStoryArgs = React.ComponentProps<typeof MIBanner> & {
 };
 
 const meta: Meta<MIBannerStoryArgs> = {
-  title: 'Components/MIBanner',
+  title: 'MI Components/MIBanner',
   component: MIBanner,
   tags: ['!dev'],
   parameters: {

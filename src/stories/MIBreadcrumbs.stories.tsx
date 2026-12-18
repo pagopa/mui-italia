@@ -12,7 +12,7 @@ type MIBreadcrumbsStoryArgs = ComponentProps<typeof MIBreadcrumbs> & {
 };
 
 const meta: Meta<MIBreadcrumbsStoryArgs> = {
-  title: 'Components/MIBreadcrumbs',
+  title: 'MI Components/MIBreadcrumbs',
   component: MIBreadcrumbs,
   tags: ['!dev'],
   parameters: {

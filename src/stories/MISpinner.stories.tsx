@@ -3,7 +3,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta: Meta<typeof MISpinner> = {
-  title: 'Components/MISpinner',
+  title: 'MI Components/MISpinner',
   component: MISpinner,
   parameters: {
     layout: 'centered',

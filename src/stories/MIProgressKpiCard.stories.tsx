@@ -25,7 +25,7 @@ const KpiIcon = () => (
 );
 
 const meta: Meta<MIProgressKpiCardStoryArgs> = {
-  title: 'Components/MIProgressKpiCard',
+  title: 'MI Components/MIProgressKpiCard',
   component: MIProgressKpiCard,
   tags: ['!dev'],
   parameters: {
