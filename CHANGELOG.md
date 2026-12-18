@@ -1,3 +1,14 @@
+# [2.9.0](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0) (2026-12-18)
+
+
+### Features
+
+* **A2-5309:** add MISkipLink component ([#827](https://github.com/pagopa/mui-italia/issues/827)) ([3a38d90](https://github.com/pagopa/mui-italia/commit/3a38d90466efa21eeca97d27a218b801e63a8c3c))
+
+
+### Bug Fixes
+
+* **A2-5292:** LangSwitch: add prop langSwitchAriaLabel to translate the button accessible name ([#825](https://github.com/pagopa/mui-italia/issues/825)) ([c33ae1d](https://github.com/pagopa/mui-italia/commit/c33ae1d833a6e3b3fbf60d028b896a1833dc8734))
 # [2.9.0-RC.4](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.4) (2026-12-10)
 
 
