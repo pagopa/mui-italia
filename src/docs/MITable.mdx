@@ -127,6 +127,134 @@ Il nome accessibile resta configurabile tramite <code>desktopTableProps</code> e
 </Section>
 
 <Section
+  title="Tabella o schede"
+  description="Con mobileBreakpoint il prodotto sceglie sotto quale larghezza le righe diventano schede."
+>
+  Sotto la soglia di <code>mobileBreakpoint</code> ogni riga è una scheda con le coppie
+  intestazione/valore; dalla soglia in su è una tabella. Il valore predefinito è <code>sm</code>
+  (640px); con molte colonne scegli <code>md</code> (900px) o <code>lg</code> (1200px), così la
+  tabella non deve scorrere in orizzontale su tablet. La soglia segue la larghezza della finestra
+  (o dell'iframe) in cui la pagina è mostrata, non quella del contenitore della tabella.
+
+  <SubSection title="Ordinare le schede">
+    Nelle schede non ci sono intestazioni da attivare. Per ordinare, mostra sopra la tabella un
+    bottone "Ordina" solo sotto la stessa soglia: apre un <code>MIDrawer</code> con titolo
+    "Ordina", un gruppo di <code>MIRadio</code> con le opzioni e un bottone principale "Ordina".
+
+    <ul>
+      <li>Il bottone principale applica la scelta e chiude il drawer; X, Esc e il clic fuori chiudono senza applicarla.</li>
+      <li>
+        L'ordine attuale è visibile solo nel drawer: aggiungi al bottone che lo apre un testo
+        visivamente nascosto con l'ordine (es. "Ordina: data, dal più recente").
+      </li>
+      <li>
+        Alla chiusura il focus torna al bottone. Annuncia il risultato una volta sola, dalla live
+        region della pagina in <code>onTransitionExited</code>: mentre il drawer è aperto la pagina è
+        nascosta agli screen reader.
+      </li>
+      <li>Usa <code>getRowId</code>, così React sposta le righe esistenti invece di ricrearle.</li>
+    </ul>
+
+    <Canvas of={MITableStories.CardsWithSortDrawer} />
+
+    ```tsx
+    import { useState } from 'react';
+    import { Box, RadioGroup, useMediaQuery, useTheme } from '@mui/material';
+    import { visuallyHidden } from '@mui/utils';
+    import { MIButton, MIDrawer, MIRadio, MITable, type MITableColumn } from '@pagopa/mui-italia';
+
+    type Notice = { id: string; code: string; date: string };
+    type Sort = 'date-desc' | 'date-asc';
+
+    const sortLabels: Record<Sort, string> = {
+      'date-desc': 'data, dal più recente',
+      'date-asc': 'data, dal meno recente',
+    };
+
+    export const NoticesTable = ({ rows }: { rows: Array<Notice> }) => {
+      const theme = useTheme();
+      // Stessa soglia di mobileBreakpoint
+      const showsCards = useMediaQuery(theme.breakpoints.down('md'));
+      const [sort, setSort] = useState<Sort>('date-desc');
+      const [draft, setDraft] = useState<Sort>(sort);
+      const [open, setOpen] = useState(false);
+      const [pendingAnnouncement, setPendingAnnouncement] = useState('');
+      const [announcement, setAnnouncement] = useState('');
+
+      const sortedRows = [...rows].sort((a, b) => {
+        const order = Date.parse(a.date) - Date.parse(b.date);
+        return sort === 'date-asc' ? order : -order;
+      });
+
+      const columns: Array<MITableColumn<Notice>> = [
+        { id: 'code', header: 'Codice avviso', renderCell: (row) => row.code },
+        {
+          id: 'date',
+          header: 'Data',
+          renderCell: (row) => row.date,
+          // Sopra la soglia si ordina dall'intestazione
+          sortable: true,
+          sortDirection: sort === 'date-asc' ? 'asc' : 'desc',
+          onSort: () => setSort(sort === 'date-asc' ? 'date-desc' : 'date-asc'),
+        },
+      ];
+
+      const openDrawer = () => {
+        setDraft(sort);
+        setAnnouncement('');
+        setOpen(true);
+      };
+      const applySort = () => {
+        setSort(draft);
+        setPendingAnnouncement(`Avvisi ordinati per ${sortLabels[draft]}`);
+        setOpen(false);
+      };
+
+      return (
+        <>
+          {showsCards && (
+            <MIButton variant="text" onClick={openDrawer}>
+              Ordina
+              <Box component="span" sx={visuallyHidden}>
+                : {sortLabels[sort]}
+              </Box>
+            </MIButton>
+          )}
+          <MIDrawer
+            open={open}
+            onClose={() => setOpen(false)}
+            onTransitionExited={() => setAnnouncement(pendingAnnouncement)}
+            title="Ordina"
+            actions={<MIButton onClick={applySort}>Ordina</MIButton>}
+          >
+            <RadioGroup
+              aria-label="Criterio di ordinamento"
+              value={draft}
+              onChange={(_, value) => setDraft(value as Sort)}
+            >
+              <MIRadio value="date-desc" label="Data, dal più recente" />
+              <MIRadio value="date-asc" label="Data, dal meno recente" />
+            </RadioGroup>
+          </MIDrawer>
+          <MITable
+            columns={columns}
+            rows={sortedRows}
+            getRowId={(row) => row.id}
+            mobileBreakpoint="md"
+          />
+          {/* Nella pagina reale: la live region della pagina, montata una volta sola */}
+          <Box role="status" sx={visuallyHidden}>
+            {announcement}
+          </Box>
+        </>
+      );
+    };
+    ```
+
+  </SubSection>
+</Section>
+
+<Section
   title="Accessibilità"
   description="L’accessibilità finale dipende dalla configurazione di label e azioni fornite dal consumatore."
 >
@@ -150,6 +278,11 @@ Il nome accessibile resta configurabile tramite <code>desktopTableProps</code> e
         <strong>containerProps</strong>: permette di passare attributi HTML/ARIA al contenitore
         esterno del componente (ad esempio <code>id</code>, <code>className</code>,
         <code>aria-labelledby</code>).
+      </li>
+      <li>
+        <strong>mobileBreakpoint</strong>: sotto questa soglia (<code>sm</code> di default) le
+        righe sono schede. Gli strumenti per ordinare le schede, come il bottone "Ordina", vanno
+        mostrati con la stessa soglia.
       </li>
       <li>
         <strong>desktopTableProps</strong> e <strong>mobileTableProps</strong>: permettono di

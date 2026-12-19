@@ -35,6 +35,7 @@ const MITable = <RowData,>({
   isLoading = false,
   getRowId,
   pagination,
+  mobileBreakpoint = 'sm',
   sx,
   containerProps,
   desktopTableProps,
@@ -42,7 +43,7 @@ const MITable = <RowData,>({
 }: MITableProps<RowData>) => {
   const tableId = useId();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const isMobile = useMediaQuery(theme.breakpoints.down(mobileBreakpoint));
   const contentColumns = columns.filter((column) => !column.isAction);
   const actionColumns = columns.filter((column) => column.isAction);
   const hasActionColumns = actionColumns.length > 0;
