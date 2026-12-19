@@ -45,11 +45,19 @@ import * as MITableStories from '../stories/MITable.stories';
 <Section title="Larghezza delle colonne">
   Su desktop, le colonne non di azione possono impostare <code>minWidth</code> e
   <code>maxWidth</code> con un numero in pixel o una stringa CSS. Con <code>maxWidth</code>,
-  il contenuto è limitato a tale larghezza e il testo lungo va a capo anche in assenza di spazi;
-  i contenuti personalizzati devono consentire il ritorno a capo. La larghezza è riferita al
-  contenuto, esclusa la spaziatura della cella, ed è usata anche come larghezza preferita della
-  colonna: la disposizione automatica della tabella può comunque distribuire lo spazio disponibile
-  tra le colonne. Le larghezze non si applicano al layout mobile a blocchi.
+  il contenuto è limitato a tale larghezza e va a capo tra le parole; una parola più lunga della
+  colonna, come un codice senza spazi, va a capo al suo interno. I contenuti personalizzati devono
+  consentire il ritorno a capo. La larghezza è riferita al contenuto, esclusa la spaziatura della
+  cella, ed è usata anche come larghezza preferita della colonna: la disposizione automatica della
+  tabella può comunque distribuire lo spazio disponibile tra le colonne. Le larghezze non si
+  applicano al layout mobile a blocchi.
+
+  Quando lo spazio non basta, le parole non vengono spezzate: la tabella scorre in orizzontale. In
+  quel caso il contenitore della tabella riceve il focus (<code>tabindex="0"</code>), così si può
+  scorrere con le frecce della tastiera. Se la tabella ha un nome (<code>aria-label</code> o
+  <code>aria-labelledby</code> in <code>desktopTableProps</code>), il contenitore diventa una
+  region con lo stesso nome. Nelle 2.9.0-RC, con <code>maxWidth</code>, le parole venivano
+  spezzate per far stare la tabella nel suo spazio, e il contenitore non riceveva il focus.
 
   ```tsx
   const columns = [
