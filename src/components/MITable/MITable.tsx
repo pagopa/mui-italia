@@ -46,15 +46,6 @@ const MITable = <RowData,>({
   const contentColumns = columns.filter((column) => !column.isAction);
   const actionColumns = columns.filter((column) => column.isAction);
   const hasActionColumns = actionColumns.length > 0;
-
-  const paginationItemsPerPageOptions = pagination?.itemsPerPageOptions
-    ? {
-        ...pagination.itemsPerPageOptions,
-        inputProps: {
-          ...pagination.itemsPerPageOptions.inputProps,
-        },
-      }
-    : undefined;
   const hasMobileAccessibleName =
     mobileTableProps?.['aria-label'] !== undefined ||
     mobileTableProps?.['aria-labelledby'] !== undefined;
@@ -224,8 +215,9 @@ const MITable = <RowData,>({
         )}
 
         {pagination && (
-          <StyledPaginationWrapper hidden={isLoading}>
-            <MIPagination {...pagination} itemsPerPageOptions={paginationItemsPerPageOptions} />
+          // Stays mounted while loading, so the page button that was just pressed keeps the focus.
+          <StyledPaginationWrapper>
+            <MIPagination {...pagination} />
           </StyledPaginationWrapper>
         )}
       </Box>
