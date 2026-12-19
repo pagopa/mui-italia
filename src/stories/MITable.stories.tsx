@@ -1,5 +1,6 @@
 import { MoreVert as MoreVertIcon } from '@mui/icons-material';
-import { IconButton, Typography } from '@mui/material';
+import { Box, IconButton, Typography } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { breakpointsChromaticValues } from '@theme';
 import { useState } from 'react';
@@ -67,19 +68,25 @@ const columns: Array<MITableColumn<TableRow>> = [
   },
 ];
 
+// Each action says which row it acts on: the visible text plus a visually hidden part.
 const actionColumns: Array<MITableColumn<TableRow>> = [
   {
     id: 'action',
-    header: '',
     isAction: true,
-    renderCell: () => <MIButton variant="text">Action</MIButton>,
+    renderCell: (row) => (
+      <MIButton variant="text">
+        Details
+        <Box component="span" sx={visuallyHidden}>
+          {` of ${row.id}`}
+        </Box>
+      </MIButton>
+    ),
   },
   {
     id: 'context-action',
-    header: '',
     isAction: true,
-    renderCell: () => (
-      <IconButton aria-label="Open row actions">
+    renderCell: (row) => (
+      <IconButton aria-label={`More actions for ${row.id}`}>
         <MoreVertIcon />
       </IconButton>
     ),

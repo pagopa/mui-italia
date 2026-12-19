@@ -79,6 +79,60 @@ import * as MITableStories from '../stories/MITable.stories';
     <Canvas of={MITableStories.WithoutActions} />
 
   </SubSection>
+
+  <SubSection title="Colonne di azioni">
+    Le colonne con <code>isAction</code> condividono un'unica intestazione, con un testo visibile
+    solo agli screen reader: "Actions" se non viene tradotto con{' '}
+    <code>localeText.actionsHeader</code>. Per queste colonne <code>header</code> è facoltativo e
+    non viene mostrato. Nelle 2.9.0-RC l'intestazione era vuota e le colonne di azioni passavano{' '}
+    <code>header: ''</code>, che non serve più.
+
+    Migrazione dalle 2.9.0-RC: <code>MITableColumn</code> ora distingue le colonne di azioni dalle
+    altre, quindi <code>column.header</code> letto da una colonna generica è{' '}
+    <code>string | undefined</code>. Per estendere il tipo serve un'intersezione,{' '}
+    <code>{'MITableColumn<Row> & { … }'}</code>, invece di <code>interface … extends</code>.
+
+    Ogni azione deve dire su quale riga agisce, anche quando ha un testo visibile: per esempio il
+    testo visibile più una parte nascosta alla vista con <code>visuallyHidden</code>, o un{' '}
+    <code>aria-label</code> che contiene il testo visibile.
+
+    ```tsx
+    import { MoreVert as MoreVertIcon } from '@mui/icons-material';
+    import { Box, IconButton } from '@mui/material';
+    import { visuallyHidden } from '@mui/utils';
+    import { MIButton, MITable, type MITableColumn } from '@pagopa/mui-italia';
+
+    type Notice = { id: string; code: string };
+
+    const rows: Array<Notice> = [{ id: '1', code: '3021 0000 0000 0001' }];
+
+    const columns: Array<MITableColumn<Notice>> = [
+      { id: 'code', header: 'Codice avviso', renderCell: (row) => row.code },
+      {
+        id: 'details',
+        isAction: true,
+        renderCell: (row) => (
+          <MIButton variant="text">
+            Dettaglio
+            <Box component="span" sx={visuallyHidden}>{` dell'avviso ${row.code}`}</Box>
+          </MIButton>
+        ),
+      },
+      {
+        id: 'more',
+        isAction: true,
+        renderCell: (row) => (
+          <IconButton aria-label={`Altre azioni per l'avviso ${row.code}`}>
+            <MoreVertIcon />
+          </IconButton>
+        ),
+      },
+    ];
+
+    <MITable columns={columns} rows={rows} localeText={{ actionsHeader: 'Azioni' }} />
+    ```
+
+  </SubSection>
 </Section>
 
 <Section
@@ -157,8 +211,12 @@ Il nome accessibile resta configurabile tramite <code>desktopTableProps</code> e
         mobile, inclusi i riferimenti per il nome accessibile.
       </li>
       <li>
-        <strong>isAction</strong> sulle colonne: i contenuti interattivi delle colonne azione devono
-        avere un nome accessibile appropriato, specialmente nei casi icon-only.
+        <strong>isAction</strong> sulle colonne: ogni azione deve avere un nome che dica la riga,
+        anche quando ha un testo visibile (vedi "Colonne di azioni").
+      </li>
+      <li>
+        <strong>localeText.actionsHeader</strong>: testo dell'intestazione delle colonne di azioni,
+        letto dagli screen reader. Predefinito "Actions": va tradotto nella lingua della pagina.
       </li>
       <li>
         <strong>renderCell</strong> su ciascuna colonna: in layout mobile il contenuto mostrato è
@@ -186,7 +244,6 @@ Il nome accessibile resta configurabile tramite <code>desktopTableProps</code> e
         },
         {
           id: 'actions',
-          header: '',
           isAction: true,
           renderCell: (row) => (
             <IconButton aria-label={`Open row actions for ${row.id}`}>

@@ -1,2 +1,2 @@
 export { default as MITable } from './MITable';
-export type { MITableColumn, MITableProps } from './types';
+export type { MITableColumn, MITableLocaleText, MITableProps } from './types';

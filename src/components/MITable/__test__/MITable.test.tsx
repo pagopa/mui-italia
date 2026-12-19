@@ -259,6 +259,28 @@ describe('MITable', () => {
     });
   });
 
+  it('names the action column header with a visually hidden, translatable text', () => {
+    window.matchMedia = createMatchMedia(1280);
+    const actionColumns: Array<MITableColumn<Row>> = [
+      ...columns,
+      {
+        id: 'action',
+        isAction: true,
+        renderCell: (row) => <button type="button">Open {row.id}</button>,
+      },
+    ];
+    const { rerender } = render(<MITable columns={actionColumns} rows={rows} />);
+
+    expect(screen.getAllByRole('columnheader')).toHaveLength(columns.length + 1);
+    expect(screen.getByRole('columnheader', { name: 'Actions' })).toBeInTheDocument();
+
+    rerender(
+      <MITable columns={actionColumns} rows={rows} localeText={{ actionsHeader: 'Azioni' }} />
+    );
+    expect(screen.getByRole('columnheader', { name: 'Azioni' })).toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Actions' })).not.toBeInTheDocument();
+  });
+
   it('does not wrap mobile cell content in typography when renderCell returns a React element', () => {
     window.matchMedia = createMatchMedia(400);
     const elementColumns: Array<MITableColumn<Row>> = [
