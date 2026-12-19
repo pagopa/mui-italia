@@ -110,6 +110,55 @@ Il nome accessibile resta configurabile tramite <code>desktopTableProps</code> e
 </Section>
 
 <Section
+  title="Stato vuoto"
+  description="Usa emptyState per spiegare perché non ci sono righe da mostrare."
+>
+  Quando <code>rows</code> è vuoto e <code>isLoading</code> non è attivo, il messaggio di{' '}
+  <code>emptyState</code> prende il posto della tabella, delle intestazioni e della paginazione,
+  sia su desktop sia su mobile. Il prodotto sceglie il pittogramma, il titolo, la descrizione e
+  l'azione facoltativa, un link o un bottone testuale (per esempio "Rimuovi filtri"). Il
+  pittogramma è decorativo ed è nascosto agli screen reader. Senza <code>emptyState</code> la
+  tabella vuota mostra solo le intestazioni.
+
+  Il componente non annuncia nulla: se il risultato vuoto arriva dopo una ricerca o un filtro,
+  annuncialo con la live region della pagina. Se l'azione fa ricomparire le righe (per esempio
+  "Rimuovi filtri"), il bottone sparisce: sposta il focus su un elemento che resta, come il titolo
+  della sezione o il campo dei filtri.
+
+  <Canvas of={MITableStories.EmptyState} />
+
+  ```tsx
+  import { IllusMIInbox, MIButton, MITable, type MITableColumn } from '@pagopa/mui-italia';
+
+  type Notice = { id: string; code: string };
+
+  const columns: Array<MITableColumn<Notice>> = [
+    { id: 'code', header: 'Codice avviso', renderCell: (row) => row.code },
+  ];
+
+  type NoticesTableProps = { rows: Array<Notice>; onRemoveFilters: () => void };
+
+  const NoticesTable = ({ rows, onRemoveFilters }: NoticesTableProps) => (
+    <MITable
+      columns={columns}
+      rows={rows}
+      emptyState={{
+        pictogram: <IllusMIInbox />,
+        title: 'Nessun avviso per i filtri selezionati',
+        description: 'Rimuovili o prova con un’altra combinazione.',
+        action: (
+          <MIButton variant="text" onClick={onRemoveFilters}>
+            Rimuovi filtri
+          </MIButton>
+        ),
+      }}
+    />
+  );
+  ```
+
+</Section>
+
+<Section
   title="Paginazione"
   description="La paginazione è opzionale e integra il componente MIPagination."
 >
@@ -134,8 +183,9 @@ Il nome accessibile resta configurabile tramite <code>desktopTableProps</code> e
     <ul>
       <li>
         <strong>rows</strong>: array dei dati da mostrare. Ogni elemento viene passato a{' '}
-        <code>renderCell</code> delle colonne. Con un array vuoto vengono mostrate solo le
-        intestazioni, salvo quando <code>isLoading</code> è attivo.
+        <code>renderCell</code> delle colonne. Con un array vuoto viene mostrato il messaggio di{' '}
+        <code>emptyState</code> o, senza, solo le intestazioni, salvo quando{' '}
+        <code>isLoading</code> è attivo.
       </li>
       <li>
         <strong>isLoading</strong>: mostra 10 righe skeleton ed espone lo stato
