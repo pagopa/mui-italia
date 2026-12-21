@@ -4,10 +4,10 @@ import { breakpointsChromaticValues } from '@theme';
 import { useState, type ComponentProps } from 'react';
 import { useArgs } from 'storybook/preview-api';
 
+import { CopyToClipboardButton } from '@components/CopyToClipboardButton';
 import { MIButton } from '@components/MIButton';
 import { MIDialog } from '@components/MIDialog';
 import { MITextField } from '@components/MITextField';
-import { CopyToClipboardButton } from '@components/CopyToClipboardButton';
 import successCheckIcon from '../assets/MIDialogSuccessCheck.svg';
 
 const componentMaxWidth = 800;
@@ -106,7 +106,9 @@ function DialogExample({
         disabled
         defaultValue="[Codice errore]"
         onDelete={() => alert('Non visibile: sovrascritto da endAdornment custom')}
-        InputProps={{ endAdornment: <CopyToClipboardButton value="nome.cognome@example.it" /> }}
+        slotProps={{
+          input: { endAdornment: <CopyToClipboardButton value="nome.cognome@example.it" /> },
+        }}
       />
     ) : content === 'accessible-name' ? (
       <span id="dialog-content-label">Dettagli della richiesta</span>

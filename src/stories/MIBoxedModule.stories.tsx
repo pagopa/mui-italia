@@ -286,11 +286,15 @@ export const Action: Story = {
           </MIButton>
         }
       >
-        <Stack direction="row" alignItems="center" spacing={1}>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <MIBoxedModuleTitle>Product title</MIBoxedModuleTitle>
           <MIChip label="Default" />
         </Stack>
-        <Typography component="p" variant="caption" mt="2px" color={theme.colors.neutral.grey[700]}>
+        <Typography
+          component="p"
+          variant="caption"
+          sx={{ mt: '2px', color: theme.colors.neutral.grey[700] }}
+        >
           Description
         </Typography>
       </MIBoxedModule>

@@ -7,7 +7,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { breakpointsChromaticValues } from '@theme';
 import { useState } from 'react';
 
-import { MIMenu, type MIMenuItemProps, type MIMenuProps } from '@components/MIMenu';
+import { MIMenu, type MIMenuProps } from '@components/MIMenu';
 
 const componentMaxWidth = 400;
 
@@ -18,7 +18,7 @@ type MIMenuStoryArgs = MIMenuProps & {
   scenario: MenuScenario;
 };
 
-const buildItems = (scenario: MenuScenario, closeMenu: () => void): Array<MIMenuItemProps> => {
+const buildItems = (scenario: MenuScenario, closeMenu: () => void): MIMenuProps['items'] => {
   if (scenario === 'withIcons') {
     return [
       {

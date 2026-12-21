@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 
-import { ArrowForward, MailOutline as MailOutlineIcon } from '@mui/icons-material';
+import { ArrowForward, MailOutlined as MailOutlineIcon } from '@mui/icons-material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { MIButton } from '@components/MIButton';

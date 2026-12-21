@@ -295,7 +295,7 @@ export const Link: Story = {
     },
   },
   render: () => (
-    <Stack direction="row" spacing={2} alignItems="center">
+    <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
       <MIButton variant="contained" href="https://example.com">
         Vai al sito
       </MIButton>

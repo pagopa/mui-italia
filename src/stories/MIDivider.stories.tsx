@@ -31,7 +31,6 @@ const meta: Meta<MIDividerStoryArgs> = {
   args: {
     htmlElement: 'hr',
     variant: 'fullWidth',
-    light: false,
     showLabel: false,
     label: 'Dettagli',
   },
@@ -94,7 +93,7 @@ export const Default: Story = {
     ...noControlsParameters,
     docs: {
       description: {
-        story: 'Configurazione base del divider con componente hr'
+        story: 'Configurazione base del divider con componente hr',
       },
     },
   },
