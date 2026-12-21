@@ -102,13 +102,7 @@ const meta: Meta<MIMenuStoryArgs> = {
   tags: ['!dev'],
   parameters: {
     controls: {
-      include: [
-        'triggerLabel',
-        'scenario',
-        'keepMounted',
-        'disablePortal',
-        'disableAutoFocusItem',
-      ],
+      include: ['triggerLabel', 'scenario', 'keepMounted', 'disablePortal', 'disableAutoFocusItem'],
     },
     chromatic: {
       viewports: breakpointsChromaticValues.filter((resolution) => resolution <= componentMaxWidth),
@@ -248,8 +242,8 @@ const meta: Meta<MIMenuStoryArgs> = {
           items={items}
           keepMounted={keepMounted}
           disablePortal={disablePortal}
-          MenuListProps={{
-            'aria-labelledby': triggerId,
+          slotProps={{
+            list: { 'aria-labelledby': triggerId },
           }}
         />
       </>
@@ -330,4 +324,3 @@ export const WithLongLabels: Story = {
     },
   },
 };
-

@@ -55,7 +55,7 @@ describe('MIPaginationSelect', () => {
       .join('')
       .replace(/\s+/g, '');
     expect(emotionStyles).toMatch(
-      /@media\(max-width:639\.95px\)\{[^}]*clip:rect\(0000\);[^}]*position:absolute/
+      /@media\(max-width:639\.95px\)\{[^}]*clip-path:inset\(50%\);[^}]*position:absolute/
     );
     Reflect.deleteProperty(window, 'matchMedia');
   });

@@ -17,7 +17,6 @@ const MODAL_DIALOG_GUARANTEES = {
   disableEnforceFocus: false,
   disableAutoFocus: false,
   disableRestoreFocus: false,
-  disableEscapeKeyDown: false,
   hideBackdrop: false,
 } as const;
 

@@ -5,9 +5,8 @@ import { forwardRef, SyntheticEvent, useId, useState } from 'react';
 
 import { MIChip } from '@components/MIChip';
 
-import MIAccordionHeading from './MIAccordionHeading';
 import MIAccordionSkeleton from './MIAccordionSkeleton';
-import { StyledAccordion, StyledAccordionDetails } from './StyledAccordion';
+import { StyledAccordion, StyledAccordionDetails, StyledAccordionSummary } from './StyledAccordion';
 import type { MIAccordionProps } from './types';
 
 const MIAccordion = forwardRef<HTMLDivElement, MIAccordionProps>((props, ref) => {
@@ -71,10 +70,12 @@ const MIAccordion = forwardRef<HTMLDivElement, MIAccordionProps>((props, ref) =>
       disableGutters
       elevation={0}
       square
+      slotProps={{
+        heading: { component: `h${headingLevel}` },
+      }}
     >
-      <MIAccordionHeading
+      <StyledAccordionSummary
         {...ariaProps}
-        level={headingLevel}
         id={buttonId}
         aria-controls={regionId}
         expandIcon={<KeyboardArrowDownIcon />}
@@ -100,7 +101,7 @@ const MIAccordion = forwardRef<HTMLDivElement, MIAccordionProps>((props, ref) =>
             />
           )}
         </span>
-      </MIAccordionHeading>
+      </StyledAccordionSummary>
 
       {/* No live region here: loading is announced by the page through a single shared live region, as several regions updating together behave unpredictably with screen readers */}
       <StyledAccordionDetails aria-busy={loading || undefined}>

@@ -5,7 +5,9 @@ import MIRadio from '../MIRadio';
 
 describe('MIRadio', () => {
   it('renders without a visible label when an accessible name is provided', () => {
-    const { getByRole } = render(<MIRadio inputProps={{ 'aria-label': 'Email updates' }} />);
+    const { getByRole } = render(
+      <MIRadio slotProps={{ input: { 'aria-label': 'Email updates' } }} />
+    );
 
     expect(getByRole('radio', { name: 'Email updates' })).toBeInTheDocument();
   });
@@ -58,7 +60,9 @@ describe('MIRadio', () => {
 
   it('calls onChange with the selected value', () => {
     const handleChange = vi.fn();
-    const { getByRole } = render(<MIRadio label="Email updates" value="email" onChange={handleChange} />);
+    const { getByRole } = render(
+      <MIRadio label="Email updates" value="email" onChange={handleChange} />
+    );
 
     fireEvent.click(getByRole('radio', { name: 'Email updates' }));
 
@@ -77,7 +81,7 @@ describe('MIRadio', () => {
       <MIRadio
         label="Email updates"
         error="A translated error."
-        inputProps={{ 'aria-describedby': 'additional-help' }}
+        slotProps={{ input: { 'aria-describedby': 'additional-help' } }}
       />
     );
     const radio = getByRole('radio', { name: 'Email updates' });
@@ -119,7 +123,7 @@ describe('MIRadio', () => {
     expect(radioRoot).toHaveStyle({ color: themeNext.palette.primary.main });
   });
 
-   it('applies sx to the wrapper around the radio, label and error', () => {
+  it('applies sx to the wrapper around the radio, label and error', () => {
     const { getByRole, getByText, rerender } = render(
       <MIRadio label="Email updates" error="Required field" sx={{ mb: 2 }} />
     );

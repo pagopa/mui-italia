@@ -1,5 +1,4 @@
-import { fireEvent, render, screen, within } from '../../../test-utils';
-import { createMatchMedia } from '../../../test-utils';
+import { createMatchMedia, fireEvent, render, screen, within } from '../../../test-utils';
 
 import MITable from '../MITable';
 import type { MITableColumn } from '../types';
@@ -355,15 +354,15 @@ describe('MITable', () => {
     const { container, rerender } = render(<MITable {...props} />);
 
     fireEvent.click(screen.getByText('3'));
-    expect(screen.getByText('3')).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByText('3')).toHaveAttribute('aria-current', 'page');
     expect(pagination.onChange).toHaveBeenLastCalledWith(expect.anything(), 3);
 
     rerender(<MITable {...props} isLoading />);
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
-    expect(container.querySelector('[hidden] button[aria-current="true"]')).toHaveTextContent('3');
+    expect(container.querySelector('[hidden] button[aria-current="page"]')).toHaveTextContent('3');
 
     rerender(<MITable {...props} isLoading={false} />);
-    expect(screen.getByText('3')).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByText('3')).toHaveAttribute('aria-current', 'page');
   });
 
   it('forwards container attributes separately from desktop table labeling attributes', () => {
