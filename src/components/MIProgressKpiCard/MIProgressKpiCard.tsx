@@ -9,7 +9,7 @@ import { type MIProgressKpiCardProps } from './utils';
 
 export type { MIProgressKpiCardProps };
 
-const MIProgressKpiCard: FC<MIProgressKpiCardProps> = ({ title, icon, tooltipText, tooltipAriaLabel, bars, denominator, localeFormat='it-IT' }) => {
+const MIProgressKpiCard: FC<MIProgressKpiCardProps> = ({ title, icon, tooltipText, tooltipAriaLabel, bars, denominator, localeFormat='it-IT', sx }) => {
   const isZeroTotal = !denominator || denominator <= 0;
 
   const totalNumerator = bars.reduce((acc, bar) => acc + bar.numerator, 0);
@@ -25,7 +25,12 @@ const MIProgressKpiCard: FC<MIProgressKpiCardProps> = ({ title, icon, tooltipTex
   const headerLabelId = useId();
 
   return (
-    <MIPaper padding={24} variant='outlined' sx={{ width: '204px', boxSizing: 'border-box' }} borderRadius={16}>
+    <MIPaper
+      padding={24}
+      variant='outlined'
+      sx={[{ width: '204px', boxSizing: 'border-box' }, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]}
+      borderRadius={16}
+    >
       <MIProgressKpiCardHeader title={title} icon={icon} tooltipText={tooltipText} tooltipAriaLabel={tooltipAriaLabel} headerLabelId={headerLabelId} />
 
       <MIProgressKpiCardPercentage percentage={totalPercentage} localeFormat={localeFormat} />
