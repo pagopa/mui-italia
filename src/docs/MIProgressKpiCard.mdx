@@ -83,6 +83,11 @@ import * as MIProgressKpiCardStories from '../stories/MIProgressKpiCard.stories.
 			<strong><code>localeFormat</code></strong> - il locale usato per formattare i numeri
 			(predefinito <code>it-IT</code>).
 		</li>
+		<li>
+			<strong><code>sx</code></strong> - stili applicati al contenitore radice della card, utili per
+			personalizzazioni come la larghezza al 100%. Le proprietà di <code>sx</code> hanno precedenza
+			sugli stili predefiniti.
+		</li>
 	</ul>
 
 	<SubSection title="Dati di una barra">
@@ -158,6 +163,13 @@ import * as MIProgressKpiCardStories from '../stories/MIProgressKpiCard.stories.
 
 		<Story of={MIProgressKpiCardStories.LongTitle} />
 	</SubSection>
+
+	<SubSection title="Larghezza personalizzata">
+		Usa la prop <code>sx</code> per personalizzare gli stili della card, ad esempio per renderla a
+		pieno spazio disponibile. Gli stili passati sovrascrivono quelli predefiniti.
+
+		<Story of={MIProgressKpiCardStories.CustomWidth} />
+	</SubSection>
 </Section>
 
 <Section
@@ -182,7 +194,7 @@ import * as MIProgressKpiCardStories from '../stories/MIProgressKpiCard.stories.
 	description="Informazioni utili per la revisione visuale e il confronto con Figma."
 >
 	<ul>
-		<li>Card MIPaper outlined con larghezza fissa di 204px, padding 24px e border radius 16px.</li>
+		<li>Card MIPaper outlined con larghezza predefinita di 204px, personalizzabile tramite la prop <code>sx</code>, padding 24px e border radius 16px.</li>
 		<li>
 			Barra: traccia <code>neutral.grey[100]</code>, avanzamento <code>blue[500]</code>,
 			completamento <code>success[700]</code> con icona di conferma.

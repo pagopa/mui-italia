@@ -115,6 +115,7 @@ const meta: Meta<MIProgressKpiCardStoryArgs> = {
     },
     icon: { control: false, table: { disable: true } },
     bars: { control: false, table: { disable: true } },
+    sx: { control: false, table: { disable: true } },
   },
   render: ({
     title,
@@ -270,5 +271,20 @@ export const LongTitle: Story = {
       localeFormat="it-IT"
       bars={[{ numerator: 4500 }]}
     />
+  ),
+};
+
+export const CustomWidth: Story = {
+  parameters: staticParameters,
+  render: () => (
+    <Stack sx={{ width: 400, maxWidth: '100%' }}>
+      <MIProgressKpiCard
+        title="Inviate"
+        denominator={10000}
+        localeFormat="it-IT"
+        bars={[{ numerator: 6000 }]}
+        sx={{ width: '100%' }}
+      />
+    </Stack>
   ),
 };

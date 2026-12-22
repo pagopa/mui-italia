@@ -216,6 +216,39 @@ describe('MIProgressKpiCard', () => {
     expect(consoleError).not.toHaveBeenCalled();
   });
 
+  it('forwards sx styles to the root card and lets them override defaults', () => {
+    render(
+      <MIProgressKpiCard
+        localeFormat="it-IT"
+        title="Pratiche"
+        denominator={10}
+        bars={[{ numerator: 5 }]}
+        sx={{ width: '100%', backgroundColor: 'red' }}
+      />
+    );
+
+    const card = screen.getByText('Pratiche').closest('.MuiPaper-root')!;
+    const cardStyles = window.getComputedStyle(card);
+    expect(cardStyles.width).toBe('100%');
+    expect(cardStyles.boxSizing).toBe('border-box');
+    expect(cardStyles.backgroundColor).toBe('rgb(255, 0, 0)');
+  });
+
+  it('supports an array sx prop', () => {
+    render(
+      <MIProgressKpiCard
+        localeFormat="it-IT"
+        title="Pratiche"
+        denominator={10}
+        bars={[{ numerator: 5 }]}
+        sx={[{ width: '100%' }, { boxSizing: 'content-box' }]}
+      />
+    );
+
+    const card = screen.getByText('Pratiche').closest('.MuiPaper-root');
+    expect(card).toHaveStyle({ width: '100%', boxSizing: 'content-box' });
+  });
+
   it('does not log an error when the denominator is zero', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 

@@ -1,3 +1,5 @@
+import type { SxProps, Theme } from '@mui/material/styles';
+
 interface MIProgressKpiCardData {
   label?: string;
   numerator: number;
@@ -12,6 +14,8 @@ interface MIProgressKpiCardProps {
   denominator: number;
   bars: Array<MIProgressKpiCardData>;
   localeFormat?: string;
+  /** Style to override the root element */
+  sx?: SxProps<Theme>;
 }
 
 type MIProgressKpiCardBarProps = { headerLabelId: string; localeFormat: string } & Pick<MIProgressKpiCardProps, 'denominator'> & Pick<MIProgressKpiCardData, 'numerator' | 'variant' | 'label'>;
