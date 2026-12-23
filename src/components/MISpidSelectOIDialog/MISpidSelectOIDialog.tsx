@@ -62,6 +62,12 @@ export type MISpidSelectOIDialogProps = {
    * which is replaced at runtime with the unavailable Identity Provider's name.
    */
   translationsMap?: Partial<typeof defaultTranslationsMap>;
+  /**
+   * Optional map of Identity Provider display names keyed by `entityID`.
+   * When provided it fully replaces the built-in map; providers missing from it
+   * fall back to their `friendlyName`.
+   */
+  spidDisplayNames?: Record<string, string>;
 };
 
 /**
@@ -83,6 +89,7 @@ const MISpidSelectOIDialog: React.FC<MISpidSelectOIDialogProps> = ({
   handleSelectIDP,
   onUnavailableIdpClick,
   translationsMap,
+  spidDisplayNames,
 }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -97,7 +104,7 @@ const MISpidSelectOIDialog: React.FC<MISpidSelectOIDialogProps> = ({
 
   const onSpidSelect = (idp: IDP) => {
     if (!idp.active || idp.status !== 'OK') {
-      setUnavailableIdp(getSpidDisplayName(idp));
+      setUnavailableIdp(getSpidDisplayName(idp, spidDisplayNames));
       dialogContentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
       onUnavailableIdpClick?.(idp);
       return;
@@ -182,6 +189,7 @@ const MISpidSelectOIDialog: React.FC<MISpidSelectOIDialogProps> = ({
             authorizingEntityId={authorizingEntityId}
             oneIdentityCdnBaseUrl={oneIdentityCdnBaseUrl}
             onSelect={onSpidSelect}
+            spidDisplayNames={spidDisplayNames}
           />
         )}
       </DialogContent>

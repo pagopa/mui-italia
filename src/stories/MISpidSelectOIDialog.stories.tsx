@@ -1,48 +1,48 @@
 import { Button } from '@mui/material';
-import { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { breakpointsChromaticValues } from '@theme';
 import { useEffect, useState } from 'react';
 
 import { MISpidSelectOIDialog } from '@components/MISpidSelectOIDialog';
+import type { MISpidSelectOIDialogProps } from '@components/MISpidSelectOIDialog';
 import { IDPS_MOCK, MOCK_IDP_UNAVAILABLE } from './__mocks__/IDPS.mock';
 
-const meta: Meta<typeof MISpidSelectOIDialog> = {
+type StoryArgs = MISpidSelectOIDialogProps & {
+  useCustomDisplayNames: boolean;
+};
+
+const customDisplayNames = {
+  'https://id.lepida.it/idp/shibboleth': 'Lepida personalizzato',
+};
+
+const getStoryDisplayNames = ({ useCustomDisplayNames, spidDisplayNames }: StoryArgs) =>
+  useCustomDisplayNames ? spidDisplayNames : undefined;
+
+const meta: Meta<StoryArgs> = {
   title: 'MI Components/MISpidSelectOIDialog',
   component: MISpidSelectOIDialog,
+  tags: ['!dev'],
   parameters: {
+    controls: {
+      include: ['show', 'loading', 'error', 'oneIdentityCdnBaseUrl',
+        'useCustomDisplayNames',
+        'spidDisplayNames',
+      ],
+    },
     chromatic: {
       viewports: breakpointsChromaticValues,
     },
     docs: {
       description: {
         component:
-          'Modal dialog that lets the user authenticate with SPID by choosing one of the available Identity Providers. It handles the loading, error and "provider unavailable" states internally, renders fullscreen on mobile and locks while an authentication request is in flight. All copy can be localized through `translationsMap`.',
+          'Modale per scegliere un provider di identità e accedere con SPID. La prop `spidDisplayNames` consente di sostituire i nomi predefiniti con una mappa basata su `entityID`; per gli IDP non presenti nella mappa viene mostrato `friendlyName`.',
       },
-      // The dialog portals to `document.body`. Rendering each doc preview in its own
-      // iframe keeps the (potentially fullscreen) dialog contained within the canvas
-      // instead of covering the whole Docs page.
       story: {
         inline: false,
         iframeHeight: 600,
       },
     },
   },
-  argTypes: {
-    show: { table: { disable: true } },
-    idps: { control: false },
-    translationsMap: { control: false },
-    oneIdentityCdnBaseUrl: {
-      control: 'radio',
-      options: ['https://assets.uat.oneid.pagopa.it', 'https://assets.oneid.pagopa.it'],
-    },
-  },
-};
-
-export default meta;
-
-type Story = StoryObj<typeof MISpidSelectOIDialog>;
-
-export const Default: Story = {
   args: {
     show: true,
     idps: IDPS_MOCK,
@@ -51,11 +51,76 @@ export const Default: Story = {
     oneIdentityCdnBaseUrl: 'https://assets.oneid.pagopa.it',
     onClose: () => {},
     handleSelectIDP: () => {},
+    useCustomDisplayNames: false,
+    spidDisplayNames: customDisplayNames,
   },
+  argTypes: {
+    show: {
+      control: 'boolean',
+      description: 'Determina se la modale è aperta.',
+    },
+    loading: {
+      control: 'boolean',
+      description: 'Mostra lo stato di caricamento al posto della lista.',
+    },
+    error: {
+      control: 'boolean',
+      description: 'Mostra lo stato di errore.',
+    },
+    oneIdentityCdnBaseUrl: {
+      control: 'radio',
+      options: ['https://assets.uat.oneid.pagopa.it', 'https://assets.oneid.pagopa.it'],
+      description: 'URL base del CDN usato per caricare i loghi degli IDP.',
+    },
+    useCustomDisplayNames: {
+      control: 'boolean',
+      description:
+        'Controllo Storybook: con `false` la prop `spidDisplayNames` non viene passata e la modale usa i nomi predefiniti (es. "Lepida ID"). Con `true` viene passata la mappa `spidDisplayNames` modificabile qui sotto: sostituisce quella predefinita, quindi i provider non presenti mostrano il loro `friendlyName`.',
+      table: {
+        category: 'Controlli Storybook',
+      },
+    },
+    spidDisplayNames: {
+      control: 'object',
+      description:
+        'Mappa `entityID` → nome mostrato, passata al componente quando `useCustomDisplayNames` è `true`. Un nome vuoto o composto solo da spazi viene ignorato e si usa `friendlyName`.',
+      if: { arg: 'useCustomDisplayNames' },
+    },
+    idps: { control: false, table: { disable: true } },
+    onClose: { control: false, table: { disable: true } },
+    handleSelectIDP: { control: false, table: { disable: true } },
+    onUnavailableIdpClick: { control: false, table: { disable: true } },
+    translationsMap: { control: false, table: { disable: true } },
+  },
+  render: (args) => (
+    <MISpidSelectOIDialog
+      show={args.show}
+      idps={args.idps}
+      loading={args.loading}
+      error={args.error}
+      oneIdentityCdnBaseUrl={args.oneIdentityCdnBaseUrl}
+      onClose={args.onClose}
+      handleSelectIDP={args.handleSelectIDP}
+      onUnavailableIdpClick={args.onUnavailableIdpClick}
+      translationsMap={args.translationsMap}
+      spidDisplayNames={getStoryDisplayNames(args)}
+    />
+  ),
+};
+
+export default meta;
+
+type Story = StoryObj<StoryArgs>;
+
+export const Playground: Story = {
+  tags: ['dev'],
+};
+
+export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Default state showing the full list of available Identity Providers.',
+        story: 'Stato iniziale con l’elenco dei provider di identità e i nomi predefiniti.',
       },
     },
   },
@@ -63,14 +128,13 @@ export const Default: Story = {
 
 export const Loading: Story = {
   args: {
-    ...Default.args,
     idps: [],
     loading: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Loading state shown while the provider list is being fetched.',
+        story: 'Stato mostrato durante il caricamento dell’elenco dei provider di identità.',
       },
     },
   },
@@ -78,73 +142,86 @@ export const Loading: Story = {
 
 export const UnavailableIdp: Story = {
   args: {
-    ...Default.args,
     idps: [...IDPS_MOCK, MOCK_IDP_UNAVAILABLE],
   },
   parameters: {
     docs: {
       description: {
         story:
-          'Selecting an inactive or non-`OK` provider surfaces a warning alert instead of starting authentication.',
+          'Selezionando un provider non attivo o con stato diverso da `OK`, viene mostrato un avviso e non viene avviata l’autenticazione.',
       },
     },
   },
 };
 
 export const Authorizing: Story = {
-  args: {
-    ...Default.args,
+  render: function RenderAuthorizing(args) {
+    useEffect(() => {
+      const btn = document.getElementById(`spid-select-${IDPS_MOCK[0].entityID}`);
+      btn?.click();
+    }, []);
+
+    return (
+      <MISpidSelectOIDialog
+        show={args.show}
+        idps={args.idps}
+        loading={args.loading}
+        error={args.error}
+        oneIdentityCdnBaseUrl={args.oneIdentityCdnBaseUrl}
+        onClose={args.onClose}
+        handleSelectIDP={args.handleSelectIDP}
+        onUnavailableIdpClick={args.onUnavailableIdpClick}
+        translationsMap={args.translationsMap}
+        spidDisplayNames={getStoryDisplayNames(args)}
+      />
+    );
   },
   parameters: {
     docs: {
       description: {
         story:
-          'Once a provider is selected the dialog locks (close button disabled) while the authentication request is in flight.',
+          'Dopo la selezione di un provider, la modale impedisce la chiusura e mostra il caricamento durante l’autenticazione.',
       },
     },
   },
-  render: function RenderWithState(args) {
-    useEffect(() => {
-      const btn = document.getElementById(`spid-select-${IDPS_MOCK[0].entityID}`);
-      if (btn) {
-        btn.click();
-      }
-    }, []);
-    return <MISpidSelectOIDialog {...args} />;
+};
+
+export const CustomDisplayNames: Story = {
+  args: {
+    useCustomDisplayNames: true,
+  },
+  parameters: {
+    controls: {
+      disable: true,
+    },
+    docs: {
+      description: {
+        story:
+          'La mappa passata a `spidDisplayNames` sostituisce quella predefinita: Lepida mostra il nome personalizzato; gli altri provider usano `friendlyName`.',
+      },
+    },
   },
 };
 
 export const CustomTranslations: Story = {
   args: {
-    ...Default.args,
     translationsMap: {
-      title: 'Login with SPID',
-      closeButtonAriaLabel: 'Close',
+      title: 'Scegli il tuo provider SPID',
+      closeButtonAriaLabel: 'Chiudi modale',
     },
   },
   parameters: {
     docs: {
       description: {
         story:
-          'All visible copy can be localized by passing a partial `translationsMap`; omitted keys fall back to the Italian defaults.',
+          'Le stringhe mostrate dalla modale possono essere localizzate passando una `translationsMap` parziale.',
       },
     },
   },
 };
 
 export const Interactive: Story = {
-  args: {
-    ...Default.args,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'End-to-end example wiring the dialog to a trigger button and managing its open state.',
-      },
-    },
-  },
-  render: function RenderWithState(args) {
+  render: function RenderInteractive(args) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -153,28 +230,42 @@ export const Interactive: Story = {
           Accedi con SPID
         </Button>
         <MISpidSelectOIDialog
-          {...args}
           show={open}
+          idps={args.idps}
+          loading={args.loading}
+          error={args.error}
+          oneIdentityCdnBaseUrl={args.oneIdentityCdnBaseUrl}
           onClose={() => {
             setOpen(false);
           }}
-          handleSelectIDP={() => {}}
+          handleSelectIDP={args.handleSelectIDP}
+          onUnavailableIdpClick={args.onUnavailableIdpClick}
+          translationsMap={args.translationsMap}
+          spidDisplayNames={getStoryDisplayNames(args)}
         />
       </>
     );
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Esempio interattivo con un pulsante che apre la modale e ne controlla lo stato di visibilità.',
+      },
+    },
   },
 };
 
 export const NoIdpsError: Story = {
   args: {
-    ...Default.args,
     idps: [],
     error: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Error state shown when the provider list cannot be loaded or comes back empty.',
+        story:
+          'Stato di errore mostrato quando non è possibile caricare la lista oppure quando la lista è vuota.',
       },
     },
   },
