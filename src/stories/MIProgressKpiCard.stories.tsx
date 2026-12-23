@@ -1,9 +1,9 @@
-import type { ComponentProps } from 'react';
+import { MIProgressKpiCard } from '@components/MIProgressKpiCard';
 import { SendOutlined } from '@mui/icons-material';
 import { Stack } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MIProgressKpiCard } from '@components/MIProgressKpiCard';
 import { breakpointsChromaticValues, pxToRem } from '@theme';
+import type { ComponentProps } from 'react';
 
 const componentMaxWidth = 400;
 
@@ -61,7 +61,8 @@ const meta: Meta<MIProgressKpiCardStoryArgs> = {
   argTypes: {
     title: {
       control: 'text',
-      description: 'Titolo della card. Viene usato anche come nome accessibile delle barre senza label.',
+      description:
+        'Titolo della card. Viene usato anche come nome accessibile delle barre senza label.',
       table: { category: 'MIProgressKpiCard', type: { summary: 'string' } },
     },
     denominator: {
@@ -72,7 +73,8 @@ const meta: Meta<MIProgressKpiCardStoryArgs> = {
     },
     tooltipText: {
       control: 'text',
-      description: 'Testo del tooltip informativo. Se vuoto, l’icona informativa non viene mostrata.',
+      description:
+        'Testo del tooltip informativo. Se vuoto, l’icona informativa non viene mostrata.',
       table: { category: 'MIProgressKpiCard', type: { summary: 'string' } },
     },
     tooltipAriaLabel: {
@@ -162,7 +164,7 @@ export const Simple: Story = {
 export const BarVariants: Story = {
   parameters: staticParameters,
   render: () => (
-    <Stack direction="row" spacing={2} alignItems="flex-start">
+    <Stack direction="row" spacing={2} sx={{ alignItems: 'flex-start' }}>
       <MIProgressKpiCard
         title="Inviate"
         denominator={10000}
@@ -239,7 +241,7 @@ export const ZeroDenominator: Story = {
 export const LocaleFormats: Story = {
   parameters: staticParameters,
   render: () => (
-    <Stack direction="row" spacing={2} alignItems="flex-start">
+    <Stack direction="row" spacing={2} sx={{ alignItems: 'flex-start' }}>
       <MIProgressKpiCard
         title="Inviate"
         denominator={30000}

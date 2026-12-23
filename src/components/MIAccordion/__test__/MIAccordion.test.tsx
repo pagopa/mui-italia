@@ -138,8 +138,7 @@ describe('MIAccordion', () => {
     const button = screen.getByRole('button', { name: `${TITLE} Attivo` });
     fireEvent.click(button);
 
-    expect(button).toHaveAttribute('aria-disabled', 'true');
-    expect(button).toHaveAttribute('tabindex', '-1');
+    expect(button).toBeDisabled();
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getByText('Attivo').closest('.MuiChip-root')).toHaveClass('MuiChip-outlined');
   });

@@ -1,5 +1,4 @@
 import '@mui/material/styles';
-import '@mui/system';
 
 import { colors } from '../theme/colors';
 
@@ -16,7 +15,7 @@ declare module '@mui/material/styles' {
     colors: typeof colors;
   }
 
-    interface Palette {
+  interface Palette {
     pagoPA: Palette['primary'];
     europeanUnion: Palette['primary'];
     checkIban: Palette['primary'];
@@ -65,9 +64,7 @@ declare module '@mui/material/styles' {
     contrastText?: string;
     extraLight?: string;
   }
-}
 
-declare module '@mui/system' {
   interface ShapeOptions {
     radius?: {
       4: string;

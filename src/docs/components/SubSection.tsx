@@ -9,11 +9,11 @@ type Props = {
 
 const SubSection: FC<Props> = ({ title, description, children }) => (
   <Box sx={{ mt: 2 }}>
-    <Typography variant="h3" gutterBottom fontSize={22} fontWeight={500}>
+    <Typography variant="h3" gutterBottom sx={{ fontSize: 22, fontWeight: 500 }}>
       {title}
     </Typography>
     {description && (
-      <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
+      <Typography variant="body1" sx={{ mb: 2, color: 'text.secondary' }}>
         {description}
       </Typography>
     )}

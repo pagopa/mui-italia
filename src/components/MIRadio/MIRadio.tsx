@@ -1,16 +1,14 @@
 'use client';
 
-import { Report, RadioButtonUnchecked, CheckCircle } from '@mui/icons-material';
+import { CheckCircle, RadioButtonUnchecked, Report } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
 import { type RadioProps } from '@mui/material/Radio';
-import { forwardRef, useId, type AriaAttributes } from 'react';
 import { pxToRem } from '@theme';
+import { forwardRef, useId, type AriaAttributes } from 'react';
 
 import { StyledFormControlLabel, StyledRadio } from './styles';
 
-type MIRadioContentProps =
-  | { label: string; error?: string }
-  | { label?: undefined; error?: never };
+type MIRadioContentProps = { label: string; error?: string } | { label?: undefined; error?: never };
 
 export type MIRadioProps = Omit<
   RadioProps,
@@ -27,7 +25,8 @@ export type MIRadioProps = Omit<
   MIRadioContentProps;
 
 export const MIRadio = forwardRef<HTMLButtonElement, MIRadioProps>(
-  ({ error, inputProps, label, sx, ...props }, ref) => {
+  ({ error, slotProps, label, sx, ...props }, ref) => {
+    const inputSlotProps = slotProps?.input;
     const ariaProps = Object.fromEntries(
       Object.entries(props).filter(([key]) => key.startsWith('aria-'))
     ) as AriaAttributes;
@@ -37,12 +36,6 @@ export const MIRadio = forwardRef<HTMLButtonElement, MIRadioProps>(
     const id = useId();
     const labelId = label ? `${id}-label` : undefined;
     const errorId = error && label ? `${id}-error` : undefined;
-    const describedBy = [ariaProps['aria-describedby'], inputProps?.['aria-describedby'], errorId]
-      .filter(Boolean)
-      .join(' ');
-    const labelledBy = [ariaProps['aria-labelledby'], inputProps?.['aria-labelledby'], labelId]
-      .filter(Boolean)
-      .join(' ');
 
     const radio = (
       <StyledRadio
@@ -51,11 +44,34 @@ export const MIRadio = forwardRef<HTMLButtonElement, MIRadioProps>(
         {...radioProps}
         icon={<RadioButtonUnchecked />}
         checkedIcon={<CheckCircle />}
-        inputProps={{
-          ...inputProps,
-          ...ariaProps,
-          ...(labelledBy ? { 'aria-labelledby': labelledBy } : {}),
-          ...(describedBy ? { 'aria-describedby': describedBy } : {}),
+        slotProps={{
+          ...slotProps,
+          input: (ownerState) => {
+            const inputProps =
+              typeof inputSlotProps === 'function' ? inputSlotProps(ownerState) : inputSlotProps;
+
+            const describedBy = [
+              ariaProps['aria-describedby'],
+              inputProps?.['aria-describedby'],
+              errorId,
+            ]
+              .filter(Boolean)
+              .join(' ');
+            const labelledBy = [
+              ariaProps['aria-labelledby'],
+              inputProps?.['aria-labelledby'],
+              labelId,
+            ]
+              .filter(Boolean)
+              .join(' ');
+
+            return {
+              ...inputProps,
+              ...ariaProps,
+              ...(labelledBy ? { 'aria-labelledby': labelledBy } : {}),
+              ...(describedBy ? { 'aria-describedby': describedBy } : {}),
+            };
+          },
         }}
       />
     );
@@ -64,7 +80,7 @@ export const MIRadio = forwardRef<HTMLButtonElement, MIRadioProps>(
       <Stack sx={[{ paddingY: (theme) => theme.spacing(1) }, ...(Array.isArray(sx) ? sx : [sx])]}>
         <StyledFormControlLabel
           control={radio}
-          label={ 
+          label={
             label ? (
               <Typography
                 id={labelId}
@@ -84,12 +100,12 @@ export const MIRadio = forwardRef<HTMLButtonElement, MIRadioProps>(
           <Stack
             id={errorId}
             direction="row"
-            alignItems="center"
-            gap={0.5}
             sx={{
               color: (theme) => theme.palette.error.main,
               marginLeft: (theme) => theme.spacing(4),
               marginTop: (theme) => theme.spacing(0.25),
+              alignItems: 'center',
+              gap: 0.5,
             }}
           >
             <Report color="inherit" fontSize="small" aria-hidden="true" />

@@ -91,7 +91,7 @@ export const MIAlert: React.FC<MIAlertProps> = ({
         title,
       }}
     >
-      <Stack direction="row" flex={1} columnGap={8} rowGap={2} flexWrap="wrap">
+      <Stack direction="row" sx={{ flex: 1, columnGap: 8, rowGap: 2, flexWrap: 'wrap' }}>
         <Box
           sx={{
             flex: {

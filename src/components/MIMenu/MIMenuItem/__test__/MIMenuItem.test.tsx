@@ -1,16 +1,21 @@
+import { MenuList } from '@mui/material';
+import { ReactNode } from 'react';
 import { fireEvent, render, screen } from '../../../../test-utils';
 import MIMenuItem from '../MIMenuItem';
 
+const renderMenuItem = (ui: ReactNode) => render(<MenuList>{ui}</MenuList>);
+
 describe('MIMenuItem', () => {
   it('renders the label', () => {
-    render(<MIMenuItem label="Profile" onClick={vi.fn()} />);
+    renderMenuItem(<MIMenuItem id="test" label="Profile" onClick={vi.fn()} />);
 
     expect(screen.getByRole('menuitem', { name: 'Profile' })).toBeInTheDocument();
   });
 
   it('renders the icon when startIcon is provided', () => {
-    render(
+    renderMenuItem(
       <MIMenuItem
+        id="test"
         label="Profile"
         startIcon={<span data-testid="profile-icon" />}
         onClick={vi.fn()}
@@ -21,14 +26,14 @@ describe('MIMenuItem', () => {
   });
 
   it('does not render an icon when startIcon is omitted', () => {
-    render(<MIMenuItem label="Logout" onClick={vi.fn()} />);
+    renderMenuItem(<MIMenuItem id="test" label="Logout" onClick={vi.fn()} />);
 
     expect(document.querySelector('.MuiListItemIcon-root')).not.toBeInTheDocument();
   });
 
   it('calls onClick when clicked', () => {
     const handleClick = vi.fn();
-    render(<MIMenuItem label="Settings" onClick={handleClick} />);
+    renderMenuItem(<MIMenuItem id="test" label="Settings" onClick={handleClick} />);
 
     fireEvent.click(screen.getByRole('menuitem', { name: 'Settings' }));
 
@@ -36,7 +41,7 @@ describe('MIMenuItem', () => {
   });
 
   it('forwards standard MenuItem props', () => {
-    render(<MIMenuItem label="Disabled item" onClick={vi.fn()} disabled />);
+    renderMenuItem(<MIMenuItem id="test" label="Disabled item" onClick={vi.fn()} disabled />);
 
     expect(screen.getByRole('menuitem', { name: 'Disabled item' })).toHaveAttribute(
       'aria-disabled',
