@@ -1,1 +1,0 @@
-import{d as m}from"./styled-jv3iL8k4.js";import{T as o}from"./iframe-BD5rYopZ.js";import{u as s}from"./useThemeProps-QCAPmva2.js";function a({props:e,name:r}){return s({props:e,name:r,defaultTheme:m,themeId:o})}export{a as u};

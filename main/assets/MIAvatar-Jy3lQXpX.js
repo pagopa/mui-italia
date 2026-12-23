@@ -1,0 +1,21 @@
+import{j as e}from"./iframe-C9QLQE5L.js";import{u as s,M as l,T as c,P as d,b as p,c as n}from"./blocks-Dhj6yTbk.js";import{O as m}from"./Overview-kHcbvk9R.js";import{S as r,a as o}from"./SubSection-38kk8_Vg.js";import{M as x,D as h,S as j,G as u,L as g}from"./MIAvatar.stories-BCS_7Qrg.js";import"./preload-helper-PPVm8Dsz.js";import"./index--0ENwKNM.js";import"./index-D2Gu7Viy.js";import"./Box-BM_tk0BS.js";import"./Typography-B5hoEpRd.js";import"./DefaultPropsProvider-A8ogrnBQ.js";import"./styled-BWdhoFOS.js";import"./MIAvatar-DK5mkN_2.js";import"./AccountBalanceRounded-ejVnNh2a.js";import"./createSvgIcon-Deb2KAWD.js";import"./SvgIcon-CEFlps1a.js";import"./Avatar-Qhbj9s3k.js";import"./useSlot-eGZ2loOy.js";import"./resolveComponentProps-DsHmSIGP.js";import"./isHostComponent-DVu5iVWx.js";import"./useForkRef-BIilCzBb.js";import"./Skeleton-Cep46OgP.js";import"./Stack-Cbf5ZVgQ.js";import"./createStack-ChOWg85S.js";import"./useThemeProps-DiAN40b0.js";function t(a){const i={code:"code",p:"p",pre:"pre",...s(),...a.components};return e.jsxs(e.Fragment,{children:[e.jsx(l,{of:x}),`
+`,e.jsx(c,{}),`
+`,e.jsx(m,{children:e.jsxs(i.p,{children:[e.jsx("strong",{children:"MIAvatar"}),` mostra un logo o un placeholder. Si possono avere due dimensioni: small e big.
+Un'altra variante è il gravatar, un avatar circolare con iniziali.`]})}),`
+`,e.jsxs(r,{title:"Riferimenti",children:[e.jsx("ul",{children:e.jsx("li",{children:e.jsxs(i.p,{children:[`🎨
+`,e.jsx("a",{href:"https://www.figma.com/design/pvhsJpPGQbEwNLiyP7BOIw/MUI-Italia-Next---Design-System?node-id=160-1341&m=dev",children:"Figma"})]})})}),e.jsx("ul",{children:e.jsx("li",{children:e.jsx("a",{href:"https://raw.githubusercontent.com/pagopa/mui-italia/refs/heads/develop/src/components/MIAvatar/MIAvatar.tsx",children:"GitHub"})})})]}),`
+`,e.jsxs(r,{title:"Playground",description:"Usa i controlli per confrontare le configurazioni principali.",children:[e.jsx(d,{}),e.jsx(p,{})]}),`
+`,e.jsxs(r,{title:"Varianti e dimensioni",children:[e.jsxs(o,{title:"Placeholder",children:[e.jsx(i.p,{children:"Senza immagine, oppure se il caricamento fallisce, viene mostrata l’icona predefinita."}),e.jsx(n,{of:h})]}),e.jsxs(o,{title:"Logo",children:[e.jsx(i.p,{children:`Le dimensioni small e big misurano rispettivamente 44px e 66px
+(44 e 66 pixel con una dimensione del carattere radice di 16 pixel).`}),e.jsx(n,{of:j})]}),e.jsxs(o,{title:"Gravatar",children:[e.jsxs(i.p,{children:["La variante gravatar misura 32 pixel e mostra la stringa passata tramite ",e.jsx("code",{children:"label"}),". E' bene che la label sia formata esclusivamente da due caratteri."]}),e.jsx(n,{of:u})]}),e.jsxs(o,{title:"Caricamento",children:[e.jsxs(i.p,{children:["La prop ",e.jsx("code",{children:"isLoading"}),` mostra uno skeleton delle dimensioni e della forma
+dell’avatar, al posto del logo, del placeholder o delle iniziali.`]}),e.jsx(n,{of:g})]})]}),`
+`,e.jsx(r,{title:"Note per gli sviluppatori",children:e.jsxs(i.p,{children:["La variante standard accetta ",e.jsx("code",{children:"src"}),", ",e.jsx("code",{children:"srcSet"})," e ",e.jsx("code",{children:"alt"}),`.
+La variante `,e.jsx("code",{children:"gravatar"})," richiede le iniziali come stringa tramite ",e.jsx("code",{children:"label"}),`;
+non recupera immagini da un indirizzo email. La prop `,e.jsx("code",{children:"sx"}),` consente
+personalizzazioni MUI. Lo sfondo del logo usa `,e.jsx("code",{children:"palette.background.paper"}),` del tema.
+Durante il caricamento, la root espone `,e.jsx("code",{children:"aria-busy"}),`; il nome accessibile
+può essere configurato tramite `,e.jsx("code",{children:"aria-label"}),"."]})}),`
+`,e.jsxs(r,{title:"Accessibilità",children:[e.jsxs(i.p,{children:["La prop ",e.jsx("code",{children:"alt"}),` è obbligatoria per gli avatar standard: descrive un logo informativo
+o il relativo placeholder.
+Se le iniziali non identificano sufficientemente la persona, usa un nome accessibile
+sull’avatar:`]}),e.jsx(i.pre,{children:e.jsx(i.code,{className:"language-tsx",children:`<MIAvatar variant="gravatar" label="MR" role="img" aria-label="Mario Rossi" />
+`})})]})]})}function B(a={}){const{wrapper:i}={...s(),...a.components};return i?e.jsx(i,{...a,children:e.jsx(t,{...a})}):t(a)}export{B as default};
