@@ -1,3 +1,18 @@
+# [2.9.1-RC.0](https://github.com/pagopa/mui-italia/releases/tag/v2.9.1-RC.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **PN-22754:** resolved lint issue ([5c5af5a](https://github.com/pagopa/mui-italia/commit/5c5af5aa1bb9ac4fc1501d861ff25bd75c4062de))
+* **PN-22754:** resolved lint issue ([621932d](https://github.com/pagopa/mui-italia/commit/621932df83545bc8ccfc405963fbeed84e1400c1))
+* **PN-22754:** use custom display names for SPID identity providers ([#831](https://github.com/pagopa/mui-italia/issues/831)) ([c1f1fbe](https://github.com/pagopa/mui-italia/commit/c1f1fbebc8135b335975ed2a37174602014d7f6d))
+* **PN-16906:** replace the current code when a full code is pasted in CodeInput ([#829](https://github.com/pagopa/mui-italia/issues/829)) ([fddca8c](https://github.com/pagopa/mui-italia/commit/fddca8c2a1fe926dff68befc3321c3496f4d9d26))
+
+
+### Chores
+
+* revert "[MAIN] Release 2.9.0" ([#841](https://github.com/pagopa/mui-italia/issues/841)) ([23b2554](https://github.com/pagopa/mui-italia/commit/23b255459c70b4404a8071a02aebd33b9e55390d))
+* **M20DS-157:** reorg Storybook stories ([#828](https://github.com/pagopa/mui-italia/issues/828)) ([175e2bb](https://github.com/pagopa/mui-italia/commit/175e2bbd62c154186dfc266ea8948ca45abd5e44))
 # [2.9.0](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0) (2026-12-18)
 
 
