@@ -144,7 +144,6 @@ const MITable = <RowData,>({
                 <TableRow>
                   {contentColumns.map((column) => {
                     const isSortable = Boolean(column.sortable);
-                    const direction = column.sortDirection ?? 'asc';
 
                     return (
                       <StyledHeaderCell
@@ -155,8 +154,9 @@ const MITable = <RowData,>({
                       >
                         {isSortable ? (
                           <StyledSortLabel
-                            active
-                            direction={direction}
+                            component="button"
+                            active={column.sortDirection !== undefined}
+                            direction={column.sortDirection ?? 'asc'}
                             onClick={column.onSort}
                             IconComponent={ArrowDownwardIcon}
                           >
