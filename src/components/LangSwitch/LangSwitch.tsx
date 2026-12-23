@@ -26,16 +26,12 @@ export type LangSwitchProps = {
   currentLangCode?: LangCode;
   languages: Languages;
   onLanguageChanged: (newLang: LangCode) => void;
-  /** Accessible name of the language button, in the current language (e.g. "Select language").
-   * It is followed by the current language label, that is the visible text of the button. */
-  langSwitchAriaLabel?: string;
 };
 
 export function LangSwitch({
   currentLangCode = 'it',
   languages,
   onLanguageChanged,
-  langSwitchAriaLabel = 'Seleziona lingua',
 }: LangSwitchProps) {
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
   const open = Boolean(anchorEl);
@@ -76,7 +72,7 @@ export function LangSwitch({
           height: 'auto',
           display: 'flex',
         }}
-        aria-label={`${langSwitchAriaLabel}: ${getLabel(currentLangCode)}`}
+        aria-label={`Seleziona lingua: ${getLabel(currentLangCode)}`}
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={open ? 'lang-menu' : undefined}

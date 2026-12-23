@@ -54,8 +54,8 @@ export const AccountDropdown = ({ user, userActions }: AccountDropdownProps) => 
       <ButtonNaked
         size="small"
         aria-label={`Area utente ${user.name || ''} ${user.surname || ''}`}
-        aria-haspopup={userActions?.length ? 'menu' : undefined}
-        aria-expanded={open}
+        aria-haspopup="true"
+        aria-expanded={open ? 'true' : undefined}
         onClick={handleClick}
         startIcon={<AccountCircleRoundedIcon />}
         endIcon={open ? <ArrowDropUpRoundedIcon /> : <ArrowDropDownRoundedIcon />}
@@ -66,7 +66,6 @@ export const AccountDropdown = ({ user, userActions }: AccountDropdownProps) => 
       </ButtonNaked>
       <IconButton
         aria-label={`Area utente ${user.name || ''} ${user.surname || ''}`}
-        aria-haspopup={userActions?.length ? 'menu' : undefined}
         size="small"
         sx={{ display: ['flex', 'none'], color: 'text.primary' }}
         onClick={handleClick}
