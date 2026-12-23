@@ -21,5 +21,6 @@ export const getSpidDisplayName = (
   displayNames: Record<string, string> = SPID_DISPLAY_NAME
 ): string => {
   const displayName = displayNames[idp.entityID];
-  return displayName.trim() ? displayName : idp.friendlyName;
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  return displayName?.trim() ? displayName : idp.friendlyName;
 };
