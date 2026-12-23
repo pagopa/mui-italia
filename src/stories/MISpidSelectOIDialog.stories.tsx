@@ -13,8 +13,10 @@ type StoryArgs = MISpidSelectOIDialogProps & {
 
 const customDisplayNames = {
   'https://id.lepida.it/idp/shibboleth': 'Lepida personalizzato',
-  'https://identity.sieltecloud.it': 'Sielte personalizzato',
 };
+
+const getStoryDisplayNames = ({ useCustomDisplayNames, spidDisplayNames }: StoryArgs) =>
+  useCustomDisplayNames ? spidDisplayNames : undefined;
 
 const meta: Meta<StoryArgs> = {
   title: 'MI Components/MISpidSelectOIDialog',
@@ -22,7 +24,10 @@ const meta: Meta<StoryArgs> = {
   tags: ['!dev'],
   parameters: {
     controls: {
-      include: ['show', 'loading', 'error', 'oneIdentityCdnBaseUrl', 'useCustomDisplayNames'],
+      include: ['show', 'loading', 'error', 'oneIdentityCdnBaseUrl',
+        'useCustomDisplayNames',
+        'spidDisplayNames',
+      ],
     },
     chromatic: {
       viewports: breakpointsChromaticValues,
@@ -47,6 +52,7 @@ const meta: Meta<StoryArgs> = {
     onClose: () => {},
     handleSelectIDP: () => {},
     useCustomDisplayNames: false,
+    spidDisplayNames: customDisplayNames,
   },
   argTypes: {
     show: {
@@ -69,41 +75,35 @@ const meta: Meta<StoryArgs> = {
     useCustomDisplayNames: {
       control: 'boolean',
       description:
-        'Controllo Storybook: passa una mappa personalizzata per Lepida e Sielte al posto della mappa predefinita.',
+        'Controllo Storybook: con `false` la prop `spidDisplayNames` non viene passata e la modale usa i nomi predefiniti (es. "Lepida ID"). Con `true` viene passata la mappa `spidDisplayNames` modificabile qui sotto: sostituisce quella predefinita, quindi i provider non presenti mostrano il loro `friendlyName`.',
       table: {
         category: 'Controlli Storybook',
       },
+    },
+    spidDisplayNames: {
+      control: 'object',
+      description:
+        'Mappa `entityID` → nome mostrato, passata al componente quando `useCustomDisplayNames` è `true`. Un nome vuoto o composto solo da spazi viene ignorato e si usa `friendlyName`.',
+      if: { arg: 'useCustomDisplayNames' },
     },
     idps: { control: false, table: { disable: true } },
     onClose: { control: false, table: { disable: true } },
     handleSelectIDP: { control: false, table: { disable: true } },
     onUnavailableIdpClick: { control: false, table: { disable: true } },
     translationsMap: { control: false, table: { disable: true } },
-    spidDisplayNames: { control: false, table: { disable: true } },
   },
-  render: ({
-    show,
-    idps,
-    loading,
-    error,
-    oneIdentityCdnBaseUrl,
-    onClose,
-    handleSelectIDP,
-    onUnavailableIdpClick,
-    translationsMap,
-    useCustomDisplayNames,
-  }) => (
+  render: (args) => (
     <MISpidSelectOIDialog
-      show={show}
-      idps={idps}
-      loading={loading}
-      error={error}
-      oneIdentityCdnBaseUrl={oneIdentityCdnBaseUrl}
-      onClose={onClose}
-      handleSelectIDP={handleSelectIDP}
-      onUnavailableIdpClick={onUnavailableIdpClick}
-      translationsMap={translationsMap}
-      spidDisplayNames={useCustomDisplayNames ? customDisplayNames : undefined}
+      show={args.show}
+      idps={args.idps}
+      loading={args.loading}
+      error={args.error}
+      oneIdentityCdnBaseUrl={args.oneIdentityCdnBaseUrl}
+      onClose={args.onClose}
+      handleSelectIDP={args.handleSelectIDP}
+      onUnavailableIdpClick={args.onUnavailableIdpClick}
+      translationsMap={args.translationsMap}
+      spidDisplayNames={getStoryDisplayNames(args)}
     />
   ),
 };
@@ -112,7 +112,9 @@ export default meta;
 
 type Story = StoryObj<StoryArgs>;
 
-export const Playground: Story = {};
+export const Playground: Story = {
+  tags: ['dev'],
+};
 
 export const Default: Story = {
   parameters: {
@@ -170,7 +172,7 @@ export const Authorizing: Story = {
         handleSelectIDP={args.handleSelectIDP}
         onUnavailableIdpClick={args.onUnavailableIdpClick}
         translationsMap={args.translationsMap}
-        spidDisplayNames={args.useCustomDisplayNames ? customDisplayNames : undefined}
+        spidDisplayNames={getStoryDisplayNames(args)}
       />
     );
   },
@@ -195,7 +197,7 @@ export const CustomDisplayNames: Story = {
     docs: {
       description: {
         story:
-          'La mappa passata a `spidDisplayNames` sostituisce quella predefinita: Lepida e Sielte mostrano i nomi personalizzati; gli altri provider usano `friendlyName`.',
+          'La mappa passata a `spidDisplayNames` sostituisce quella predefinita: Lepida mostra il nome personalizzato; gli altri provider usano `friendlyName`.',
       },
     },
   },
@@ -204,7 +206,7 @@ export const CustomDisplayNames: Story = {
 export const CustomTranslations: Story = {
   args: {
     translationsMap: {
-      title: 'Accedi con SPID',
+      title: 'Scegli il tuo provider SPID',
       closeButtonAriaLabel: 'Chiudi modale',
     },
   },
@@ -239,7 +241,7 @@ export const Interactive: Story = {
           handleSelectIDP={args.handleSelectIDP}
           onUnavailableIdpClick={args.onUnavailableIdpClick}
           translationsMap={args.translationsMap}
-          spidDisplayNames={args.useCustomDisplayNames ? customDisplayNames : undefined}
+          spidDisplayNames={getStoryDisplayNames(args)}
         />
       </>
     );

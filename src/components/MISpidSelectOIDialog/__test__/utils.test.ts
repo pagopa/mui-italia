@@ -64,4 +64,10 @@ describe('getSpidDisplayName', () => {
       'Custom ID'
     );
   });
+
+  it.each(['', '   '])('should fallback to friendlyName when the custom name is blank', (name) => {
+    const idp = createMockIDP({ entityID: 'https://custom.it' });
+
+    expect(getSpidDisplayName(idp, { 'https://custom.it': name })).toBe('Original Fallback Name');
+  });
 });

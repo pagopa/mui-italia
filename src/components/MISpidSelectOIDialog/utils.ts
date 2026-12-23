@@ -19,4 +19,7 @@ export const SPID_DISPLAY_NAME = {
 export const getSpidDisplayName = (
   idp: IDP,
   displayNames: Record<string, string> = SPID_DISPLAY_NAME
-): string => displayNames[idp.entityID] ?? idp.friendlyName;
+): string => {
+  const displayName = displayNames[idp.entityID];
+  return displayName?.trim() ? displayName : idp.friendlyName;
+};
