@@ -1,3 +1,5 @@
+'use client';
+
 import { ClickAwayListener, Tooltip, TooltipProps, useMediaQuery } from '@mui/material';
 import { theme } from '@theme';
 import {

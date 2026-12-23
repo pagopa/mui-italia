@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Dialog as MuiDialog,
   DialogActions as MuiDialogActions,

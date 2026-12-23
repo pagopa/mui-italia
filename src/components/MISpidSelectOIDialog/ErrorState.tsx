@@ -1,3 +1,5 @@
+'use client';
+
 import { IllusMIError } from '@illustrations/MIError';
 import { Box, Button, Stack, Typography, useTheme } from '@mui/material';
 import React from 'react';

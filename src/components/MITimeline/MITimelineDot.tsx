@@ -1,3 +1,5 @@
+'use client';
+
 import { TimelineDot } from '@mui/lab';
 import { alpha, styled } from '@mui/material/styles';
 import { getItemVariantColor } from './styles';

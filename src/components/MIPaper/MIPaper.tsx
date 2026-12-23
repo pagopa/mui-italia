@@ -1,3 +1,5 @@
+'use client';
+
 import { FC } from 'react';
 import MuiPaper, { PaperProps as MuiPaperProps } from '@mui/material/Paper';
 import { styled } from '@mui/material/styles';

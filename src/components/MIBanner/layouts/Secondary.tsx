@@ -1,3 +1,5 @@
+'use client';
+
 import { Stack } from '@mui/material';
 import type { BannerTitleComponent } from '../model';
 import { BannerCTAWithId, BannerModel, ViewState } from '../model';

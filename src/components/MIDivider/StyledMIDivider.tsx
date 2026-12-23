@@ -1,3 +1,5 @@
+'use client';
+
 import { Divider as MUIDivider, DividerProps, styled } from '@mui/material';
 
 export const StyledMIDivider = styled(MUIDivider)<DividerProps>(({ theme }) => ({

@@ -1,3 +1,5 @@
+'use client';
+
 import { Illustration, IllustrationProps } from "@components/Illustration";
 
 export const IllusLogin = ({ title = "Login", ...rest }: IllustrationProps) => (

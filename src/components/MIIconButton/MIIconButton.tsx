@@ -1,3 +1,5 @@
+'use client';
+
 import { IconButton, IconButtonProps } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { FC } from 'react';

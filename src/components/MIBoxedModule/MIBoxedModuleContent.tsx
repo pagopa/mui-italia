@@ -1,3 +1,5 @@
+'use client';
+
 import { Box, Stack, useMediaQuery, useTheme } from '@mui/material';
 import { FC, ReactNode } from 'react';
 

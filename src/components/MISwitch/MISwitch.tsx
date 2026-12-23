@@ -1,3 +1,5 @@
+'use client';
+
 import { Report } from '@mui/icons-material';
 import { FormControlLabel, Stack, Typography } from '@mui/material';
 import MuiSwitch, { type SwitchProps } from '@mui/material/Switch';
