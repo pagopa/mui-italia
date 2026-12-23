@@ -3,7 +3,7 @@ import { Meta, StoryObj } from '@storybook/react-vite';
 import { MIStepper } from '@components/MIStepper';
 
 const meta = {
-  title: 'Components/MIStepper',
+  title: 'MI Components/MIStepper',
 } satisfies Meta;
 
 export default meta;

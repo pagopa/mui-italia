@@ -94,7 +94,7 @@ type MITableStoryArgs = {
 };
 
 const meta: Meta<MITableStoryArgs> = {
-  title: 'Components/MITable',
+  title: 'MI Components/MITable',
   component: MITable as unknown as ComponentType<MITableStoryArgs>,
   tags: ['!dev'],
   parameters: {

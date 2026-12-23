@@ -7,7 +7,7 @@ import { MISpidSelectOIDialog } from '@components/MISpidSelectOIDialog';
 import { IDPS_MOCK, MOCK_IDP_UNAVAILABLE } from './__mocks__/IDPS.mock';
 
 const meta: Meta<typeof MISpidSelectOIDialog> = {
-  title: 'Components/MISpidSelectOIDialog',
+  title: 'MI Components/MISpidSelectOIDialog',
   component: MISpidSelectOIDialog,
   parameters: {
     chromatic: {
