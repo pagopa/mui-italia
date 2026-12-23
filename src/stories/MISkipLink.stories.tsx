@@ -3,7 +3,7 @@ import { Box, Typography } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta: Meta<typeof MISkipLink> = {
-  title: 'MI Components/MISkipLink',
+  title: 'Components/MISkipLink',
   component: MISkipLink,
   parameters: {
     layout: 'fullscreen',

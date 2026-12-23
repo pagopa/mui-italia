@@ -298,7 +298,7 @@ const actionsByOption: Record<ActionsOption, DrawerDemoProps['renderActions']> =
 };
 
 const meta: Meta<MIDrawerStoryArgs> = {
-  title: 'MI Components/MIDrawer',
+  title: 'Components/MIDrawer',
   component: MIDrawer,
   tags: ['!dev'],
   parameters: {

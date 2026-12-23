@@ -1,5 +1,5 @@
-import { MIAvatar } from '@components/MIAvatar';
 import logoCgn from '@assets/raster/logo-cgn.png';
+import { MIAvatar } from '@components/MIAvatar';
 import { Stack } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { breakpointsChromaticValues } from '@theme';
@@ -12,7 +12,7 @@ type MIAvatarStoryArgs = ComponentProps<typeof MIAvatar> & {
 };
 
 const meta: Meta<MIAvatarStoryArgs> = {
-  title: 'MI Components/MIAvatar',
+  title: 'Components/MIAvatar',
   component: MIAvatar,
   tags: ['!dev'],
   parameters: {
@@ -93,18 +93,34 @@ export const Sizes: Story = {
 
 export const Gravatar: Story = {
   parameters: { controls: { disable: true } },
-  render: () => (
-    <MIAvatar variant="gravatar" label="MR" role="img" aria-label="Mario Rossi" />
-  ),
+  render: () => <MIAvatar variant="gravatar" label="MR" role="img" aria-label="Mario Rossi" />,
 };
 
 export const Loading: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Stack direction="row" spacing={2} alignItems="center">
-      <MIAvatar isLoading size="small" alt="Logo del servizio" role="img" aria-label="Caricamento logo" />
-      <MIAvatar isLoading size="big" alt="Logo del servizio" role="img" aria-label="Caricamento logo" />
-      <MIAvatar variant="gravatar" label="MR" isLoading role="img" aria-label="Caricamento avatar" />
+      <MIAvatar
+        isLoading
+        size="small"
+        alt="Logo del servizio"
+        role="img"
+        aria-label="Caricamento logo"
+      />
+      <MIAvatar
+        isLoading
+        size="big"
+        alt="Logo del servizio"
+        role="img"
+        aria-label="Caricamento logo"
+      />
+      <MIAvatar
+        variant="gravatar"
+        label="MR"
+        isLoading
+        role="img"
+        aria-label="Caricamento avatar"
+      />
     </Stack>
   ),
 };

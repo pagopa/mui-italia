@@ -4,10 +4,10 @@ import { breakpointsChromaticValues } from '@theme';
 import { useState, type ComponentProps } from 'react';
 import { useArgs } from 'storybook/preview-api';
 
+import { CopyToClipboardButton } from '@components/CopyToClipboardButton';
 import { MIButton } from '@components/MIButton';
 import { MIDialog } from '@components/MIDialog';
 import { MITextField } from '@components/MITextField';
-import { CopyToClipboardButton } from '@components/CopyToClipboardButton';
 import successCheckIcon from '../assets/MIDialogSuccessCheck.svg';
 
 const componentMaxWidth = 800;
@@ -235,7 +235,7 @@ function DelegationRevokedSuccessExample() {
 }
 
 const meta: Meta<MIDialogStoryArgs> = {
-  title: 'MI Components/MIDialog',
+  title: 'Components/MIDialog',
   component: MIDialog,
   tags: ['!dev'],
   parameters: {

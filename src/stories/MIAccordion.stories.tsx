@@ -97,7 +97,7 @@ const SampleContent = ({
 );
 
 const meta: Meta<MIAccordionStoryArgs> = {
-  title: 'MI Components/MIAccordion',
+  title: 'Components/MIAccordion',
   component: MIAccordion,
   tags: ['!dev'],
   parameters: {

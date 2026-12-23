@@ -1,11 +1,11 @@
-import { ReactNode } from 'react';
+import type { BannerCTA } from '@components/MIBanner';
+import { MIBanner } from '@components/MIBanner';
+import { IllusEmail } from '@illustrations/Email';
 import { InfoOutlined as InfoOutlinedIcon } from '@mui/icons-material';
 import { Box, Stack, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { breakpointsChromaticValues } from '@theme';
-import { MIBanner } from '@components/MIBanner';
-import type { BannerCTA } from '@components/MIBanner';
-import { IllusEmail } from '@illustrations/Email';
+import { ReactNode } from 'react';
 
 const componentMaxWidth = 900;
 
@@ -42,7 +42,7 @@ type MIBannerStoryArgs = React.ComponentProps<typeof MIBanner> & {
 };
 
 const meta: Meta<MIBannerStoryArgs> = {
-  title: 'MI Components/MIBanner',
+  title: 'Components/MIBanner',
   component: MIBanner,
   tags: ['!dev'],
   parameters: {

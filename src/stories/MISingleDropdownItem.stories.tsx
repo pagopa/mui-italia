@@ -1,3 +1,8 @@
+import { MIChip } from '@components/MIChip';
+import {
+  MISingleDropdownItem,
+  type MISingleDropdownItemProps,
+} from '@components/MISingleDropdownItem';
 import {
   AccountBalance as AccountBalanceIcon,
   LocationOn as LocationOnIcon,
@@ -5,13 +10,8 @@ import {
 } from '@mui/icons-material';
 import { Box, type Theme, Typography } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
-import { MIChip } from '@components/MIChip';
-import {
-  MISingleDropdownItem,
-  type MISingleDropdownItemProps,
-} from '@components/MISingleDropdownItem';
-import { breakpointsChromaticValues } from '@theme';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { breakpointsChromaticValues } from '@theme';
 import type { ReactNode } from 'react';
 
 const componentMaxWidth = 400;
@@ -117,7 +117,7 @@ const warningChip = (
 );
 
 const meta: Meta<MISingleDropdownItemStoryArgs> = {
-  title: 'MI Components/MISingleDropdownItem',
+  title: 'Components/MISingleDropdownItem',
   component: MISingleDropdownItem,
   tags: ['!dev'],
   args: {

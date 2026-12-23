@@ -2,13 +2,13 @@ import { FormControl, FormLabel, Stack } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useArgs } from 'storybook/preview-api';
 
-import { breakpointsChromaticValues } from '@theme';
 import { MICheckbox, type MICheckboxProps } from '@components/MICheckbox';
+import { breakpointsChromaticValues } from '@theme';
 
 const componentMaxWidth = 400;
 
 const meta: Meta<typeof MICheckbox> = {
-  title: 'MI Components/MICheckbox',
+  title: 'Components/MICheckbox',
   component: MICheckbox,
   tags: ['!dev'],
   parameters: {
@@ -16,8 +16,8 @@ const meta: Meta<typeof MICheckbox> = {
       include: ['checked', 'disabled', 'label', 'error'],
     },
     chromatic: {
-         viewports: breakpointsChromaticValues.filter((resolution) => resolution <= componentMaxWidth),
-       },   
+      viewports: breakpointsChromaticValues.filter((resolution) => resolution <= componentMaxWidth),
+    },
   },
   args: {
     checked: false,
@@ -64,7 +64,6 @@ const meta: Meta<typeof MICheckbox> = {
 
     return (
       <MICheckbox
-        
         checked={checked}
         onChange={(event) => updateArgs({ checked: event.target.checked })}
         disabled={disabled}
@@ -131,7 +130,7 @@ export const CheckboxGroup: Story = {
   render: () => (
     <FormControl component="fieldset">
       <FormLabel component="legend">Quali aggiornamenti desideri ricevere?</FormLabel>
-      <Stack spacing={1} sx={{ mt: 3}}>
+      <Stack spacing={1} sx={{ mt: 3 }}>
         <MICheckbox label="Novità e funzionalità" />
         <MICheckbox label="Avvisi di manutenzione" />
         <MICheckbox label="Aggiornamenti sul servizio" />

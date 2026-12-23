@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useArgs } from 'storybook/preview-api';
 import { useId } from 'react';
+import { useArgs } from 'storybook/preview-api';
 
-import { breakpointsChromaticValues } from '@theme';
 import { MIRadio, type MIRadioProps } from '@components/MIRadio';
 import { FormControl, FormLabel, RadioGroup } from '@mui/material';
 import type { RadioGroupProps } from '@mui/material/RadioGroup';
+import { breakpointsChromaticValues } from '@theme';
 
 const componentMaxWidth = 400;
 
@@ -15,9 +15,7 @@ const UpdatesRadioGroup = ({ children, ...props }: RadioGroupProps) => {
 
   return (
     <FormControl>
-      <FormLabel id={labelId}>
-        Come desideri ricevere gli aggiornamenti?
-      </FormLabel>
+      <FormLabel id={labelId}>Come desideri ricevere gli aggiornamenti?</FormLabel>
       <RadioGroup {...props} aria-labelledby={labelId} name={groupId}>
         {children}
       </RadioGroup>
@@ -26,7 +24,7 @@ const UpdatesRadioGroup = ({ children, ...props }: RadioGroupProps) => {
 };
 
 const meta: Meta<typeof MIRadio> = {
-  title: 'MI Components/MIRadio',
+  title: 'Components/MIRadio',
   component: MIRadio,
   tags: ['!dev'],
   parameters: {
@@ -34,9 +32,7 @@ const meta: Meta<typeof MIRadio> = {
       include: ['value', 'disabled', 'label', 'error'],
     },
     chromatic: {
-      viewports: breakpointsChromaticValues.filter(
-        (resolution) => resolution <= componentMaxWidth
-      ),
+      viewports: breakpointsChromaticValues.filter((resolution) => resolution <= componentMaxWidth),
     },
   },
   args: {

@@ -2,8 +2,8 @@ import { MoreVert as MoreVertIcon } from '@mui/icons-material';
 import { IconButton, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { breakpointsChromaticValues } from '@theme';
-import { useState } from 'react';
 import type { ChangeEvent, ComponentType } from 'react';
+import { useState } from 'react';
 
 import { MIButton } from '@components/MIButton';
 import { MITable, type MITableColumn } from '@components/MITable';
@@ -47,7 +47,7 @@ const columns: Array<MITableColumn<TableRow>> = [
   },
   {
     id: 'date',
-    header: 'Date', 
+    header: 'Date',
     renderCell: (row) => row.date,
   },
   {
@@ -94,7 +94,7 @@ type MITableStoryArgs = {
 };
 
 const meta: Meta<MITableStoryArgs> = {
-  title: 'MI Components/MITable',
+  title: 'Components/MITable',
   component: MITable as unknown as ComponentType<MITableStoryArgs>,
   tags: ['!dev'],
   parameters: {

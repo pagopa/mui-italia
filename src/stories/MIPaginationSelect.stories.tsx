@@ -18,7 +18,7 @@ type StoryArgs = React.ComponentProps<typeof MIPaginationSelect> & {
 };
 
 const meta: Meta<StoryArgs> = {
-  title: 'MI Components/MIPaginationSelect',
+  title: 'Components/MIPaginationSelect',
   component: MIPaginationSelect,
   tags: ['!dev'],
   parameters: {
