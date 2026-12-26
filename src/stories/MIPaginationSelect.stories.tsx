@@ -35,7 +35,7 @@ const meta: Meta<StoryArgs> = {
     labelText: {
       control: 'text',
       description:
-        'Controllo Storybook: testo della label, che è anche il nome della select; vuoto usa «Rows per page».',
+        'Controllo Storybook: testo della label, che è anche il nome della select; vuoto usa «Items per page».',
     },
     label: { control: false },
     options: { control: false },

@@ -1,9 +1,7 @@
 import { MISelect } from '@components/MISelect';
-import { MIChip } from '@components/MIChip';
 import { MISingleDropdownItem } from '@components/MISingleDropdownItem';
 import {
   AccountBalance as AccountBalanceIcon,
-  CheckBoxOutlineBlank as CheckBoxOutlineBlankIcon,
   LocationOn as LocationOnIcon,
 } from '@mui/icons-material';
 import { visuallyHidden } from '@mui/utils';
@@ -64,6 +62,7 @@ const meta: Meta<MISelectStoryArgs> = {
         'selectedValue',
         'selectedValues',
         'multiple',
+        'showSelectionCountOnly',
         'disabled',
         'error',
         'required',
@@ -78,6 +77,7 @@ const meta: Meta<MISelectStoryArgs> = {
     selectedValue: '2',
     selectedValues: ['1'],
     multiple: false,
+    showSelectionCountOnly: false,
     disabled: false,
     error: false,
     required: false,
@@ -118,6 +118,15 @@ const meta: Meta<MISelectStoryArgs> = {
     multiple: {
       control: { type: 'boolean' },
       description: 'Abilita la selezione multipla.',
+      table: {
+        category: 'MISelect',
+      },
+    },
+    showSelectionCountOnly: {
+      control: { type: 'boolean' },
+      description:
+        'Con due o più valori scelti mostra una sola chip con il numero al posto di una chip per valore.',
+      if: { arg: 'multiple', eq: true },
       table: {
         category: 'MISelect',
       },
@@ -172,6 +181,24 @@ const meta: Meta<MISelectStoryArgs> = {
         type: { summary: '(option: MISelectOption) => string' },
       },
     },
+    getSelectionCountLabel: {
+      control: false,
+      description:
+        'Testo letto dallo screen reader per la chip del contatore (predefinito «N selected»): da tradurre.',
+      table: {
+        category: 'MISelect',
+        type: { summary: '(count: number) => string' },
+      },
+    },
+    getSelectionCountDeleteAriaLabel: {
+      control: false,
+      description:
+        'Nome accessibile della X che toglie tutti i valori dalla chip del contatore (predefinito «Delete»): da tradurre.',
+      table: {
+        category: 'MISelect',
+        type: { summary: '(count: number) => string' },
+      },
+    },
     options: {
       control: false,
       table: {
@@ -196,6 +223,7 @@ const meta: Meta<MISelectStoryArgs> = {
       selectedValue,
       selectedValues,
       multiple,
+      showSelectionCountOnly,
       disabled,
       error,
       required,
@@ -234,6 +262,7 @@ const meta: Meta<MISelectStoryArgs> = {
         options={BASIC_OPTIONS}
         label={labelText}
         multiple={multiple}
+        showSelectionCountOnly={showSelectionCountOnly}
         disabled={disabled}
         error={error}
         required={required}
@@ -407,7 +436,7 @@ export const SingleAndMultiple: Story = {
     docs: {
       description: {
         story:
-          'Confronto tra selezione singola e multipla. In modalità multipla, i valori selezionati vengono mostrati come MIChip.',
+          'Confronto tra selezione singola e multipla. Nel menu, la selezione singola segna l’opzione scelta con una spunta, la multipla ha un riquadro pieno o vuoto su ogni opzione. In modalità multipla, i valori selezionati vengono mostrati come MIChip.',
       },
     },
   },
@@ -434,6 +463,49 @@ export const SingleAndMultiple: Story = {
           onChange={(event) => setMultipleValue(event.target.value)}
           // Translated name of each chip's remove button; the default is "Delete"
           getChipDeleteAriaLabel={(option) => `Rimuovi ${String(option.label)}`}
+        />
+      </Stack>
+    );
+  },
+};
+
+export const SelectedValuesDisplay: Story = {
+  name: 'Valori scelti',
+  parameters: {
+    controls: { hideNoControlsWarning: true },
+    docs: {
+      description: {
+        story:
+          'Due modi di mostrare i valori scelti, a scelta del prodotto, come nell’Autocomplete. Predefinito: una chip per valore, e il campo cresce in altezza quando non stanno su una riga. Con showSelectionCountOnly: da due valori in su una sola chip con il numero, e il campo resta alto 48px; lo screen reader legge il testo di getSelectionCountLabel.',
+      },
+    },
+  },
+  render: function RenderSelectedValuesDisplay() {
+    const [chipsValue, setChipsValue] = useState<unknown>(STATUS_OPTIONS.map(({ value }) => value));
+    const [countValue, setCountValue] = useState<unknown>(STATUS_OPTIONS.map(({ value }) => value));
+
+    return (
+      <Stack spacing={3} sx={{ width: '100%', maxWidth: 360 }}>
+        <MISelect
+          fullWidth
+          label="Una chip per valore"
+          options={STATUS_OPTIONS}
+          multiple
+          value={chipsValue}
+          onChange={(event) => setChipsValue(event.target.value)}
+          getChipDeleteAriaLabel={(option) => `Rimuovi ${String(option.label)}`}
+        />
+        <MISelect
+          fullWidth
+          label="Contatore"
+          options={STATUS_OPTIONS}
+          multiple
+          showSelectionCountOnly
+          value={countValue}
+          onChange={(event) => setCountValue(event.target.value)}
+          getChipDeleteAriaLabel={(option) => `Rimuovi ${String(option.label)}`}
+          getSelectionCountLabel={(count) => `${count} stati selezionati`}
+          getSelectionCountDeleteAriaLabel={(count) => `Rimuovi i ${count} stati selezionati`}
         />
       </Stack>
     );
@@ -477,7 +549,7 @@ export const WithSingleDropdownItems: Story = {
     docs: {
       description: {
         story:
-          'Menu multi-selezione di enti composto con MISingleDropdownItem, con contenuti e stati ispirati al riferimento Figma.',
+          'Menu multi-selezione di enti composto con MISingleDropdownItem: il riquadro pieno o vuoto su ogni opzione lo disegna il componente. Nel campo, con showSelectionCountOnly, da due enti in su una sola chip con il numero.',
       },
     },
   },
@@ -498,21 +570,13 @@ export const WithSingleDropdownItems: Story = {
           const nextValue = event.target.value;
           setSelectedValues(Array.isArray(nextValue) ? nextValue.map(String) : [String(nextValue)]);
         }}
-        // A count alone ("3") doesn't say what it counts: the chip says what is selected
-        renderValue={() => (
-          <MIChip
-            label={
-              selectedValues.length === 1
-                ? '1 ente selezionato'
-                : `${selectedValues.length} enti selezionati`
-            }
-            deleteIconAriaLabel="Rimuovi tutti gli enti"
-            onDelete={() => setSelectedValues([])}
-          />
-        )}
+        // Counter, as in the Autocomplete: from two values one chip with the number; screen
+        // readers read the translated text
+        showSelectionCountOnly
+        getSelectionCountLabel={(count) => `${count} enti selezionati`}
+        getSelectionCountDeleteAriaLabel={(count) => `Rimuovi i ${count} enti selezionati`}
         renderOptions={(option) => {
           const organization = ORGANIZATION_OPTIONS.find((item) => item.value === option.value);
-          const isSelected = selectedValues.includes(String(option.value));
 
           return (
             <MISingleDropdownItem
@@ -567,13 +631,6 @@ export const WithSingleDropdownItems: Story = {
                 >
                   <AccountBalanceIcon fontSize="small" />
                 </Box>
-              }
-              // Decorative empty box for the unselected options: no form control inside an
-              // option (aria-selected already tells screen readers the state)
-              rightSlot={
-                isSelected ? undefined : (
-                  <CheckBoxOutlineBlankIcon aria-hidden="true" sx={{ color: 'text.primary' }} />
-                )
               }
             />
           );

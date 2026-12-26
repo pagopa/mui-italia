@@ -1,7 +1,7 @@
 import { createRef } from 'react';
 import { MenuItem } from '@mui/material';
 
-import { fireEvent, render, screen, within } from '../../../test-utils';
+import { act, fireEvent, render, screen, within } from '../../../test-utils';
 
 import MISelect, { type MISelectOption } from '../MISelect';
 
@@ -719,6 +719,20 @@ describe('MISelect', () => {
     expect(ref.current).toHaveStyle({ minHeight: '48px', padding: '11px 12px' });
   });
 
+  it('puts the label of an empty field where the value goes, centered in the 48px field', () => {
+    const { rerender } = render(
+      <MISelect label="Select" options={options} value="" onChange={vi.fn()} />
+    );
+    const label = screen.getByText('Select', { selector: 'label' });
+
+    expect(label).toHaveStyle({ transform: 'translate(12px, 12px) scale(1)' });
+
+    rerender(<MISelect label="Select" options={options} value="1" onChange={vi.fn()} />);
+
+    // With a value the label moves onto the border, as MUI does
+    expect(label).toHaveStyle({ transform: 'translate(14px, -9px) scale(0.75)' });
+  });
+
   it('colors only the border and the message in error, as in the Figma', () => {
     const { container } = render(
       <MISelect
@@ -738,18 +752,323 @@ describe('MISelect', () => {
     });
   });
 
-  it('shows a dark arrow, primary when the field is open, focused or in error', () => {
-    // jsdom doesn't resolve these selectors against MUI's own icon color: check the rules
-    render(<MISelect label="Select" options={options} value="1" onChange={vi.fn()} />);
-    const emotionStyles = Array.from(document.head.querySelectorAll('style[data-emotion]'))
+  // jsdom doesn't resolve these selectors against MUI's own styles: check the emitted rules
+  const emittedStyles = () =>
+    Array.from(document.head.querySelectorAll('style[data-emotion]'))
       .map((style) => style.textContent)
       .join('')
       .replace(/\s+/g, '');
 
-    expect(emotionStyles).toMatch(/\.MuiSelect-icon\{color:#0E0F13;?\}/);
-    expect(emotionStyles).toMatch(
-      /&?\.Mui-focused\.MuiSelect-icon,[^{]*\.MuiSelect-iconOpen,[^{]*\.Mui-error\.MuiSelect-icon\{color:#0B3EE3;?\}/
+  it('shows a dark arrow, primary when focused or open, and dark in error until it opens', () => {
+    render(<MISelect label="Select" options={options} value="1" onChange={vi.fn()} />);
+    const styles = emittedStyles();
+
+    expect(styles).toMatch(/\.MuiSelect-icon\{color:#0E0F13;?\}/);
+    // Focused (not in error) or open: primary. In error the arrow is primary only when open.
+    expect(styles).toMatch(
+      /\.Mui-focused:not\(\.Mui-error\)\.MuiSelect-icon,[^{]*\.MuiSelect-iconOpen\{color:#0B3EE3;?\}/
     );
+    expect(styles).not.toMatch(/\.Mui-error\.MuiSelect-icon\{color:#0B3EE3/);
+  });
+
+  it('keeps the label grey in error, also with the focus', () => {
+    render(<MISelect label="Select" options={options} error value="1" onChange={vi.fn()} />);
+
+    expect(emittedStyles()).toMatch(
+      /\.MuiInputLabel-root\.Mui-error,[^{]*\.MuiInputLabel-root\.Mui-error\.Mui-focused\{color:#555C70;?\}/
+    );
+  });
+
+  it('darkens the border on hover, except in error, focus and disabled', () => {
+    render(<MISelect label="Select" options={options} value="1" onChange={vi.fn()} />);
+
+    expect(emittedStyles()).toMatch(
+      /:hover:not\(\.Mui-focused\):not\(\.Mui-error\):not\(\.Mui-disabled\)\.MuiOutlinedInput-notchedOutline\{border-color:#2B2E38;?\}/
+    );
+  });
+
+  it('shows a focus ring only with the keyboard focus and the menu closed', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<MISelect ref={ref} label="Select" options={options} value="1" onChange={vi.fn()} />);
+    const combobox = screen.getByRole('combobox');
+
+    // Focus from the keyboard: ring. (No ring after a click: jsdom matches :focus-visible on
+    // every focus, so that case is checked in the browser, in Storybook.)
+    fireEvent.keyDown(document.body, { key: 'Tab' });
+    act(() => combobox.focus());
+    expect(ref.current).toHaveClass('MISelect-focusVisible');
+
+    // Menu open: the focus moves to the list, no ring
+    fireEvent.keyDown(combobox, { key: 'ArrowDown' });
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    expect(ref.current).not.toHaveClass('MISelect-focusVisible');
+
+    // Closed with Esc: the focus is back on the field, with the ring
+    fireEvent.keyDown(screen.getByRole('listbox'), { key: 'Escape' });
+    expect(combobox).toHaveFocus();
+    expect(ref.current).toHaveClass('MISelect-focusVisible');
+
+    const styles = emittedStyles();
+    expect(styles).toMatch(
+      /\.MISelect-focusVisible\{outline:2pxsolid#3C65E9;outline-offset:2px;?\}/
+    );
+    expect(styles).toMatch(/\.MISelect-focusVisible\.Mui-error\{outline-color:#FF4040;?\}/);
+  });
+
+  it('hides the focus ring when the focus comes back after choosing an option with the mouse', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<MISelect ref={ref} label="Select" options={options} value="1" onChange={vi.fn()} />);
+    const combobox = screen.getByRole('combobox');
+
+    fireEvent.keyDown(document.body, { key: 'Tab' });
+    act(() => combobox.focus());
+    fireEvent.keyDown(combobox, { key: 'ArrowDown' });
+
+    // The browser doesn't match :focus-visible when the focus comes back after a click
+    const { matches: originalMatches } = Element.prototype;
+    const matches = vi.spyOn(Element.prototype, 'matches').mockImplementation(function (
+      this: Element,
+      selector: string
+    ) {
+      return selector !== ':focus-visible' && originalMatches.call(this, selector);
+    });
+    try {
+      fireEvent.mouseDown(document.body);
+      fireEvent.click(screen.getByRole('option', { name: 'option-2' }));
+    } finally {
+      matches.mockRestore();
+    }
+
+    expect(combobox).toHaveFocus();
+    expect(ref.current).not.toHaveClass('MISelect-focusVisible');
+  });
+
+  it('leaves the focus ring to the X when a chip is focused from the keyboard', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <MISelect
+        ref={ref}
+        label="Select"
+        options={options}
+        multiple
+        value={['1', '2']}
+        onChange={vi.fn()}
+        getChipDeleteAriaLabel={(option) => `Remove ${String(option.label)}`}
+      />
+    );
+    const combobox = screen.getByRole('combobox');
+
+    fireEvent.keyDown(document.body, { key: 'Tab' });
+    act(() => combobox.focus());
+    expect(ref.current).toHaveClass('MISelect-focusVisible');
+
+    fireEvent.keyDown(combobox, { key: 'Tab' });
+    act(() => screen.getByRole('button', { name: 'Remove option-1' }).focus());
+    expect(ref.current).not.toHaveClass('MISelect-focusVisible');
+  });
+
+  it('calls the onFocus and onBlur passed by the product', () => {
+    const onFocus = vi.fn();
+    const onBlur = vi.fn();
+    render(
+      <MISelect
+        label="Select"
+        options={options}
+        value="1"
+        onChange={vi.fn()}
+        onFocus={onFocus}
+        onBlur={onBlur}
+      />
+    );
+    const combobox = screen.getByRole('combobox');
+
+    act(() => combobox.focus());
+    act(() => combobox.blur());
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
+  it('marks the selected default option with a check mark, or with boxes in a multiple selection', () => {
+    const { unmount } = render(
+      <MISelect label="Select" options={options} value="2" onChange={vi.fn()} open />
+    );
+
+    const selectedOption = screen.getByRole('option', { name: 'option-2' });
+    expect(within(selectedOption).getByTestId('CheckIcon')).toHaveAttribute('aria-hidden', 'true');
+    expect(
+      within(screen.getByRole('option', { name: 'option-1' })).queryByTestId('CheckIcon')
+    ).not.toBeInTheDocument();
+    unmount();
+
+    render(
+      <MISelect label="Select" options={options} value={['2']} multiple onChange={vi.fn()} open />
+    );
+
+    expect(
+      within(screen.getByRole('option', { name: 'option-2' })).getByTestId('CheckBoxIcon')
+    ).toHaveAttribute('aria-hidden', 'true');
+    expect(
+      within(screen.getByRole('option', { name: 'option-1' })).getByTestId(
+        'CheckBoxOutlineBlankIcon'
+      )
+    ).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByRole('listbox').querySelector('input')).not.toBeInTheDocument();
+  });
+
+  describe('showSelectionCountOnly', () => {
+    const statusOptions: Array<MISelectOption> = [
+      { value: 'delivered', label: 'Consegnata' },
+      { value: 'deposited', label: 'Depositata' },
+      { value: 'cancelled', label: 'Annullata' },
+    ];
+
+    it('shows the chip of the only selected value', () => {
+      render(
+        <MISelect
+          label="Stato"
+          multiple
+          showSelectionCountOnly
+          options={statusOptions}
+          value={['delivered']}
+          onChange={vi.fn()}
+        />
+      );
+
+      expect(within(screen.getByRole('combobox')).getByText('Consegnata')).toBeInTheDocument();
+    });
+
+    it('shows one chip with the count from two values, read with a translatable text', () => {
+      const { rerender } = render(
+        <MISelect
+          label="Stato"
+          multiple
+          showSelectionCountOnly
+          options={statusOptions}
+          value={['delivered', 'deposited', 'cancelled']}
+          onChange={vi.fn()}
+        />
+      );
+      const combobox = screen.getByRole('combobox');
+
+      expect(within(combobox).queryByText('Consegnata')).not.toBeInTheDocument();
+      expect(within(combobox).getByText('3')).toHaveAttribute('aria-hidden', 'true');
+      expect(within(combobox).getByText('3 selected')).toBeInTheDocument();
+
+      rerender(
+        <MISelect
+          label="Stato"
+          multiple
+          showSelectionCountOnly
+          options={statusOptions}
+          value={['delivered', 'deposited', 'cancelled']}
+          onChange={vi.fn()}
+          getSelectionCountLabel={(count) => `${count} stati selezionati`}
+          getSelectionCountDeleteAriaLabel={(count) => `Rimuovi i ${count} stati selezionati`}
+        />
+      );
+
+      expect(within(combobox).getByText('3 stati selezionati')).toBeInTheDocument();
+      expect(within(combobox).getByTestId('CloseRoundedIcon')).toHaveAttribute(
+        'aria-label',
+        'Rimuovi i 3 stati selezionati'
+      );
+    });
+
+    it('removes every selected value with the X of the count chip', () => {
+      const onChange = vi.fn();
+      render(
+        <MISelect
+          label="Stato"
+          name="status"
+          multiple
+          showSelectionCountOnly
+          options={statusOptions}
+          defaultValue={['delivered', 'deposited']}
+          onChange={onChange}
+        />
+      );
+      const combobox = screen.getByRole('combobox');
+
+      fireEvent.click(within(combobox).getByTestId('CloseRoundedIcon'));
+
+      expect(onChange.mock.calls[0][0].target).toEqual({ name: 'status', value: [] });
+      expect(within(combobox).queryByTestId('CloseRoundedIcon')).not.toBeInTheDocument();
+    });
+
+    it('names the X "Delete" when the product gives no name', () => {
+      render(
+        <MISelect
+          label="Stato"
+          multiple
+          showSelectionCountOnly
+          options={statusOptions}
+          value={['delivered', 'deposited']}
+          onChange={vi.fn()}
+        />
+      );
+
+      expect(screen.getByRole('button', { name: 'Delete' })).toBeInTheDocument();
+    });
+
+    it('has no X when the field is disabled', () => {
+      render(
+        <MISelect
+          label="Stato"
+          multiple
+          disabled
+          showSelectionCountOnly
+          options={statusOptions}
+          value={['delivered', 'deposited']}
+          onChange={vi.fn()}
+        />
+      );
+
+      expect(within(screen.getByRole('combobox')).getByText('2 selected')).toBeInTheDocument();
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    });
+
+    it('moves the focus back to the field when the X removes every value from the keyboard', () => {
+      const onChange = vi.fn();
+      render(
+        <MISelect
+          label="Stato"
+          multiple
+          showSelectionCountOnly
+          options={statusOptions}
+          defaultValue={['delivered', 'deposited']}
+          onChange={onChange}
+          getSelectionCountDeleteAriaLabel={(count) => `Rimuovi i ${count} stati selezionati`}
+        />
+      );
+      const removeAll = screen.getByRole('button', { name: 'Rimuovi i 2 stati selezionati' });
+
+      act(() => removeAll.focus());
+      fireEvent.keyDown(removeAll, { key: 'Enter' });
+
+      expect(onChange.mock.calls[0][0].target.value).toEqual([]);
+      expect(screen.getByRole('combobox')).toHaveFocus();
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    });
+  });
+
+  it("moves the focus back to the field when a chip's X removes it from the keyboard", () => {
+    render(
+      <MISelect
+        label="Select"
+        options={options}
+        multiple
+        defaultValue={['1', '2']}
+        onChange={vi.fn()}
+        getChipDeleteAriaLabel={(option) => `Remove ${String(option.label)}`}
+      />
+    );
+    const remove = screen.getByRole('button', { name: 'Remove option-1' });
+
+    act(() => remove.focus());
+    fireEvent.keyDown(remove, { key: 'Enter' });
+
+    expect(screen.queryByRole('button', { name: 'Remove option-1' })).not.toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toHaveFocus();
   });
 
   it('forwards the name and required props to the native input', () => {
