@@ -218,7 +218,7 @@ export async function commitChanges(octokit, branchName, sha, files, message) {
   }
 }
 
-export async function updateRef(octokit, ref, commitSha) {
+export async function updateRef(octokit, ref, commitSha, force = false) {
   const type = isTagOrBranch(ref);
   info(`Updating ${type} ${ref}`);
   try {
@@ -227,10 +227,25 @@ export async function updateRef(octokit, ref, commitSha) {
       repo: github.context.repo.repo,
       ref: `${type === 'tag' ? 'tag' : 'heads'}/${ref}`,
       sha: commitSha,
+      force,
     });
     info(`${toSentenceCase(type)} ${ref} updated`);
   } catch (error) {
     throw new Error(`Error during ${type} ${ref} updating: ${error}`);
+  }
+}
+
+export async function deleteRef(octokit, ref) {
+  const type = isTagOrBranch(ref);
+  info(`Deleting ${type} ${ref}`);
+  try {
+    await octokit.rest.git.deleteRef({
+      owner: github.context.repo.owner,
+      repo: github.context.repo.repo,
+      ref: `${type === 'tag' ? 'tags' : 'heads'}/${ref}`,
+    });
+  } catch (error) {
+    throw new Error(`Error during ${type} ${ref} deletion: ${error}`);
   }
 }
 
@@ -255,10 +270,23 @@ export async function createRelease(octokit, tag, commitSha, name, body, isPrere
   }
 }
 
+export async function deleteRelease(octokit, releaseId) {
+  info(`Deleting release ${releaseId}`);
+  try {
+    await octokit.rest.repos.deleteRelease({
+      owner: github.context.repo.owner,
+      repo: github.context.repo.repo,
+      release_id: releaseId,
+    });
+  } catch (error) {
+    throw new Error(`Error during release deletion: ${error}`);
+  }
+}
+
 export async function createPullRequest(octokit, from, to, title, body) {
   info(`Creating pull request from ${from} to ${to}`);
   try {
-    octokit.rest.pulls.create({
+    const { data: pullRequest } = await octokit.rest.pulls.create({
       owner: github.context.repo.owner,
       repo: github.context.repo.repo,
       head: from,
@@ -266,7 +294,22 @@ export async function createPullRequest(octokit, from, to, title, body) {
       title,
       body,
     });
+    return pullRequest;
   } catch (error) {
     throw new Error(`Error during pull request creation: ${error}`);
+  }
+}
+
+export async function closePullRequest(octokit, pullRequestNumber) {
+  info(`Closing pull request #${pullRequestNumber}`);
+  try {
+    await octokit.rest.pulls.update({
+      owner: github.context.repo.owner,
+      repo: github.context.repo.repo,
+      pull_number: pullRequestNumber,
+      state: 'closed',
+    });
+  } catch (error) {
+    throw new Error(`Error during pull request closing: ${error}`);
   }
 }
