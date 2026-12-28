@@ -1,4 +1,4 @@
-import { debug, getInput, info, setFailed, setOutput } from '@actions/core';
+import { debug, getInput, info, error as logError, setFailed, setOutput } from '@actions/core';
 import { getOctokit } from '@actions/github';
 
 import {
@@ -142,14 +142,11 @@ async function run() {
     }
     throw new Error(`No GitHub token specified`);
   } catch (error) {
-    // rollback
-    const rollbackErrors = [];
-
     if (octokit && pullRequest) {
       try {
         await closePullRequest(octokit, pullRequest.number);
       } catch (rollbackError) {
-        rollbackErrors.push(`PR cleanup failed: ${rollbackError.message}`);
+        logError(`PR cleanup failed: ${rollbackError.message}`);
       }
     }
 
@@ -157,7 +154,7 @@ async function run() {
       try {
         await deleteRelease(octokit, release.id);
       } catch (rollbackError) {
-        rollbackErrors.push(`Release cleanup failed: ${rollbackError.message}`);
+        logError(`Release cleanup failed: ${rollbackError.message}`);
       }
     }
 
@@ -165,7 +162,7 @@ async function run() {
       try {
         await deleteRef(octokit, `v${nextTag}`);
       } catch (rollbackError) {
-        rollbackErrors.push(`Tag cleanup failed: ${rollbackError.message}`);
+        logError(`Tag cleanup failed: ${rollbackError.message}`);
       }
     }
 
@@ -177,14 +174,11 @@ async function run() {
           await updateRef(octokit, releaseBranch, releaseBranchSha, true);
         }
       } catch (rollbackError) {
-        rollbackErrors.push(`Branch cleanup failed: ${rollbackError.message}`);
+        logError(`Branch cleanup failed: ${rollbackError.message}`);
       }
     }
 
-    const rollbackDetails =
-      rollbackErrors.length > 0 ? ` Rollback errors: ${rollbackErrors.join('; ')}` : '';
-
-    setFailed(`${error.message}${rollbackDetails}`);
+    setFailed(error.message);
   }
 }
 
