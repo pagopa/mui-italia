@@ -70,7 +70,7 @@ const renderItems = () => [
 ];
 
 const meta: Meta<MITableListStoryArgs> = {
-  title: 'Components/MITableList',
+  title: 'MI Components/MITableList',
   component: MITableList,
   parameters: {
     layout: 'padded',

@@ -126,7 +126,13 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ['Foundation', ['Colors', 'Breakpoints'], 'Components', 'MUI Components'],
+        order: [
+          'Foundation',
+          ['Colors', 'Breakpoints'],
+          'MI Components',
+          'Components',
+          'MUI Components',
+        ],
       },
     },
   },

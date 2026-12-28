@@ -183,7 +183,7 @@ Chiedere, se non già disponibili:
 | Link Figma | Richiesto ma non bloccante | Chiederlo; se non disponibile, usare un TODO |
 | Link GitHub del sorgente | Facoltativo | Non inventarlo; usare un TODO |
 | `componentMaxWidth` | Facoltativo | Cercare una convenzione analoga, poi applicare l’euristica |
-| Gerarchia Storybook | Facoltativa | Usare `Components/ComponentName` |
+| Gerarchia Storybook | Facoltativa | Usare `MI Components/MIComponentName` per i componenti `MI*`, altrimenti `Components/ComponentName` |
 | Accesso a Figma MCP | Facoltativo | Procedere comunque usando il solo codice |
 
 Il link Figma deve essere richiesto, ma la sua assenza non deve bloccare la generazione se
@@ -256,6 +256,7 @@ Leggere integralmente i file trovati.
 | Meta tipizzato | `Meta<typeof Component>` oppure `Meta<ComponentStoryArgs>` |
 | Tipo delle stories | Coerente con il tipo usato dal meta |
 | Tag di progetto | `tags: ['!dev']` presente nel meta |
+| Titolo | Componenti `MI*` sotto `MI Components/MIComponentName` |
 | Playground | Export `Playground` presente |
 | Controls espliciti | `parameters.controls.include` definito |
 | `argTypes` | Controlli, descrizioni e opzioni coerenti con le props |
@@ -661,7 +662,7 @@ import { ComponentName } from '@components/ComponentName';
 const componentMaxWidth = 600;
 
 const meta: Meta<typeof ComponentName> = {
-  title: 'Components/ComponentName',
+  title: 'MI Components/MIComponentName',
   component: ComponentName,
   tags: ['!dev'],
   parameters: {
@@ -727,7 +728,7 @@ type ComponentStoryArgs = React.ComponentProps<typeof ComponentName> & {
 };
 
 const meta: Meta<ComponentStoryArgs> = {
-  title: 'Components/ComponentName',
+  title: 'MI Components/MIComponentName',
   component: ComponentName,
   tags: ['!dev'],
   parameters: {
@@ -1419,6 +1420,7 @@ Prima di consegnare l’output, verificare e riportare:
 
 - [x] Import da `@storybook/react-vite`
 - [x] `tags: ['!dev']` presente
+- [x] Titolo `MI Components/MI...` per i componenti `MI*`
 - [x] `breakpointsChromaticValues` configurato
 - [x] `componentMaxWidth` fornito o motivato
 - [x] Nessun ThemeProvider ridondante
@@ -1483,6 +1485,7 @@ Se una voce non è soddisfatta:
 - Conservare le parti già conformi.
 - Importare Storybook da `@storybook/react-vite`.
 - Usare `tags: ['!dev']` nel meta.
+- Usare `title: 'MI Components/MIComponentName'` per ogni componente `MI*`; i componenti non `MI*` restano sotto `Components/`.
 - Usare `Meta<typeof Component>` quando non esistono custom args.
 - Usare `Meta<ComponentStoryArgs>` quando esistono custom args.
 - Usare un tipo `StoryObj` coerente con il tipo del meta.

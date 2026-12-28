@@ -40,7 +40,7 @@ const noControlsParameters = {
 };
 
 const meta: Meta<MITextFieldStoryArgs> = {
-  title: 'Components/MITextField',
+  title: 'MI Components/MITextField',
   component: MITextField,
   tags: ['!dev'],
   parameters: {

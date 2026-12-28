@@ -1,3 +1,190 @@
+# [2.9.0](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0) (2026-12-18)
+
+
+### Features
+
+* **A2-5309:** add MISkipLink component ([#827](https://github.com/pagopa/mui-italia/issues/827)) ([3a38d90](https://github.com/pagopa/mui-italia/commit/3a38d90466efa21eeca97d27a218b801e63a8c3c))
+
+
+### Bug Fixes
+
+* **A2-5292:** LangSwitch: add prop langSwitchAriaLabel to translate the button accessible name ([#825](https://github.com/pagopa/mui-italia/issues/825)) ([c33ae1d](https://github.com/pagopa/mui-italia/commit/c33ae1d833a6e3b3fbf60d028b896a1833dc8734))
+# [2.9.0-RC.4](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* **M20DS-129:** fix build about MIButton V2 ([#824](https://github.com/pagopa/mui-italia/issues/824)) ([76bf5a4](https://github.com/pagopa/mui-italia/commit/76bf5a4ab17da950de6a1b1f74f89e2a469f9345))
+# [2.9.0-RC.3](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **M20DS-129:** update button and chip in MIBanner ([#768](https://github.com/pagopa/mui-italia/issues/768)) ([9c8415f](https://github.com/pagopa/mui-italia/commit/9c8415f14df8d606ead5581ad8f6f2bae302d061))
+* **A2-5901:** improve HTML semantics in shared components to address heading a11y issues ([#817](https://github.com/pagopa/mui-italia/issues/817)) ([d7b5286](https://github.com/pagopa/mui-italia/commit/d7b52861c2175462265a101a3867b237da00795b))
+* **M20DS-178:** MISelect accessibility, width and Figma alignment ([#816](https://github.com/pagopa/mui-italia/issues/816)) ([34231e4](https://github.com/pagopa/mui-italia/commit/34231e4b31e2bddbf04e20532b8f7f93f9b14c32))
+* **A2-5301:** set aria-haspopup on desktop and mobile AccountDropdown buttons ([#815](https://github.com/pagopa/mui-italia/issues/815)) ([3174713](https://github.com/pagopa/mui-italia/commit/3174713337a68b91b3b2f97fce7395495147121e))
+* **A2-3523:** expose collapsed state in AccountDropdown ([#812](https://github.com/pagopa/mui-italia/issues/812)) ([de490cc](https://github.com/pagopa/mui-italia/commit/de490ccfbecbdbcdb69a26dd205b2ef3d29e6049))
+
+
+### Build System
+
+* **deps:** bump @fontsource/dm-mono from 4.5.10 to 5.3.0 ([#801](https://github.com/pagopa/mui-italia/issues/801)) ([b018e1c](https://github.com/pagopa/mui-italia/commit/b018e1c251f042da431a3c0753b27896fa57e749))
+# [2.9.0-RC.2](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.2) (2026-11-26)
+
+
+### Features
+
+* **M20DS-16:** MIAvatar component ([#811](https://github.com/pagopa/mui-italia/issues/811)) ([6eaed26](https://github.com/pagopa/mui-italia/commit/6eaed26f2f5744a6d322d34c38e28cf7c6f84d4e))
+# [2.9.0-RC.1](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.1) (2026-11-25)
+
+
+### Features
+
+* **M20DS-158:** Update MISelect and add MIPaginationSelect  ([#813](https://github.com/pagopa/mui-italia/issues/813)) ([31344ea](https://github.com/pagopa/mui-italia/commit/31344eae303ef479bdabe1f4167a35533ab4bf4d))
+* **M20DS-22:** add MIRadio and MICheckbox components ([#805](https://github.com/pagopa/mui-italia/issues/805)) ([d7f1c27](https://github.com/pagopa/mui-italia/commit/d7f1c2728ec51d2a58cf1efbb392b508d148304d))
+* **M20DS-69:** add MIDrawer component ([#808](https://github.com/pagopa/mui-italia/issues/808)) ([090c770](https://github.com/pagopa/mui-italia/commit/090c770fc26bcb256f9e4cd4eaaab54bd553e3b3))
+
+
+### Chores
+
+* **M20DS-175:** add properties maxWidth in MITable ([#814](https://github.com/pagopa/mui-italia/issues/814)) ([2f4b998](https://github.com/pagopa/mui-italia/commit/2f4b99897a8fe61ab2fe290b4cae63cbc0338c3b))
+# [2.9.0-RC.0](https://github.com/pagopa/mui-italia/releases/tag/v2.9.0-RC.0) (2026-11-13)
+
+
+### Features
+
+* **M20DS-95:** introducing MIProgressKpiCard component ([#766](https://github.com/pagopa/mui-italia/issues/766)) ([1d213ec](https://github.com/pagopa/mui-italia/commit/1d213ecf2f03f41974042a46a58febf1691dcb51))
+* **M20DS-31:** add MIAccordion component ([#782](https://github.com/pagopa/mui-italia/issues/782)) ([29cd135](https://github.com/pagopa/mui-italia/commit/29cd135977811c13992e19cae4a769c4cd236943))
+* **M20DS-48:** add MIDialog component ([#752](https://github.com/pagopa/mui-italia/issues/752)) ([7021d1a](https://github.com/pagopa/mui-italia/commit/7021d1a45b127e9c7601824a3441709066e4f3e8))
+
+
+### Chores
+
+* **M20DS-156:** update bundle size limits to 900 KB (raw) and 360 KB (gzip) ([#809](https://github.com/pagopa/mui-italia/issues/809)) ([bb5eeba](https://github.com/pagopa/mui-italia/commit/bb5eebab916309c26c8227213bd76d288cbfcdfb))
+
+
+### Documentation
+
+* **M20DS-136:** add MIBoxedModule action story and align icon layout with Figma ([#806](https://github.com/pagopa/mui-italia/issues/806)) ([26b18e9](https://github.com/pagopa/mui-italia/commit/26b18e96406ab4c8fa64f73af2721a9a3ba48029))
+# [2.8.2](https://github.com/pagopa/mui-italia/releases/tag/v2.8.2) (2026-10-29)
+
+
+### Chores
+
+* Bump version to v2.8.2
+# [2.8.1](https://github.com/pagopa/mui-italia/releases/tag/v2.8.1) (2026-10-29)
+
+
+### Build System
+
+* replaced NodeJS type to fix build ([#797](https://github.com/pagopa/mui-italia/issues/797)) ([d8e35bb](https://github.com/pagopa/mui-italia/commit/d8e35bb4ad65aef705dd85fb45e0e416605a93ce))
+# [2.8.0](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0) (2026-10-29)
+
+
+### Features
+
+* **M20DS-151:** Storybook build for Githubpages ([#794](https://github.com/pagopa/mui-italia/issues/794)) ([a1589a0](https://github.com/pagopa/mui-italia/commit/a1589a0658f4aeda38e9016302c8b58ffb6e8f9b))
+
+
+### Chores
+
+* updated dependencies for security issues ([#795](https://github.com/pagopa/mui-italia/issues/795)) ([494f5f6](https://github.com/pagopa/mui-italia/commit/494f5f63ad81f755d27b16e8531dc9c6f124b559))
+# [2.8.0-RC.8](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0-RC.8) (2026-10-28)
+
+
+### Bug Fixes
+
+* **M20DS-152:** MiSnackbar updated min and maxWitdh and update storybooks  ([#793](https://github.com/pagopa/mui-italia/issues/793)) ([e7bd277](https://github.com/pagopa/mui-italia/commit/e7bd27737f232c0732269d0208c25da937512ffc))
+# [2.8.0-RC.7](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0-RC.7) (2026-10-27)
+
+
+### Bug Fixes
+
+* **A2-6109:** replace %s in Autocomplete chip delete aria-label ([#789](https://github.com/pagopa/mui-italia/issues/789)) ([43dacca](https://github.com/pagopa/mui-italia/commit/43dacca58f5e9d87e51c280080bbcfd867add035))
+
+
+### Chores
+
+* updated dependencies for security issues ([#792](https://github.com/pagopa/mui-italia/issues/792)) ([1b1a87c](https://github.com/pagopa/mui-italia/commit/1b1a87cb33151a6ed632aaea2b7f8577b6c36a95))
+* **M20DS-151:** add GitHub Actions workflow for publishing Storybook ([#791](https://github.com/pagopa/mui-italia/issues/791)) ([654791e](https://github.com/pagopa/mui-italia/commit/654791e42ca681cbb921cae8cf28140b119e942a))
+
+
+### Build System
+
+* **deps-dev:** bump eslint-plugin-import from 2.27.5 to 2.32.0 ([#623](https://github.com/pagopa/mui-italia/issues/623)) ([4a8f138](https://github.com/pagopa/mui-italia/commit/4a8f1385d4cfe6c89728891a77028c65c113c88a))
+
+
+### Documentation
+
+* **MUI-249:** enhanced skill for automated documentation ([#781](https://github.com/pagopa/mui-italia/issues/781)) ([c1da2b7](https://github.com/pagopa/mui-italia/commit/c1da2b75f228b343fc5edb4445cbab530c3f3b19))
+# [2.8.0-RC.6](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0-RC.6) (2026-10-16)
+
+
+### Bug Fixes
+
+* **M20DS-148:** update MiTextField style (Minor on switch) ([#787](https://github.com/pagopa/mui-italia/issues/787)) ([59c4ba5](https://github.com/pagopa/mui-italia/commit/59c4ba5ca0c7831f761b3475c8a624f9933b5b2f))
+# [2.8.0-RC.5](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0-RC.5) (2026-10-12)
+
+
+### Bug Fixes
+
+* **M20DS-147:** renamed prop in MIPagination and fix spacing ([#786](https://github.com/pagopa/mui-italia/issues/786)) ([e7f84ee](https://github.com/pagopa/mui-italia/commit/e7f84ee70c77d35a4c5ae14169633e1529bc91be))
+
+
+### Code Refactoring
+
+* **M20DS-146:** update MiSwitch with label and description props ([#785](https://github.com/pagopa/mui-italia/issues/785)) ([500581a](https://github.com/pagopa/mui-italia/commit/500581afea1288a83386485bac23130cccdc30ec))
+# [2.8.0-RC.4](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0-RC.4) (2026-10-06)
+
+
+### Features
+
+* **M20DS-141:** implemented MIMenuDropdown component ([#779](https://github.com/pagopa/mui-italia/issues/779)) ([08f9f35](https://github.com/pagopa/mui-italia/commit/08f9f352c62bf37c2d8cf543578aaf6311544854))
+# [2.8.0-RC.3](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0-RC.3) (2026-10-06)
+
+
+### Features
+
+* **M20DS-1:** Update MIButton borderRadius to 8px ([#783](https://github.com/pagopa/mui-italia/issues/783)) ([3fd4936](https://github.com/pagopa/mui-italia/commit/3fd4936bf8bb5983bde39ecc09e5601f670ca127))
+* **M20DS-9:** add  pagination component  ([#747](https://github.com/pagopa/mui-italia/issues/747)) ([3d44248](https://github.com/pagopa/mui-italia/commit/3d442486a0a3937755a64c7004e3dff9bedf1f01))
+* **M20DS-38:** add MISelect component ([#777](https://github.com/pagopa/mui-italia/issues/777)) ([d9cc557](https://github.com/pagopa/mui-italia/commit/d9cc557a8fde9fd682fb6ef7bf9319bd8322d788))
+# [2.8.0-RC.2](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0-RC.2) (2026-09-28)
+
+
+### Bug Fixes
+
+* **M20DS-143:** fix 'SX'  CopyToCliboardButton ([#780](https://github.com/pagopa/mui-italia/issues/780)) ([e85689a](https://github.com/pagopa/mui-italia/commit/e85689a1eb047db2be922a4664262edcb172232b))
+# [2.8.0-RC.1](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0-RC.1) (2026-09-25)
+
+
+### Features
+
+* **M20DS-37:** add MITextField component ([#776](https://github.com/pagopa/mui-italia/issues/776)) ([a0510f4](https://github.com/pagopa/mui-italia/commit/a0510f44a8f63dbd1f7d617d24bdbf29e4705d4b))
+* **M20DS-28:** add  switch component  ([#749](https://github.com/pagopa/mui-italia/issues/749)) ([b884175](https://github.com/pagopa/mui-italia/commit/b8841750666123f43b9b62415a9283ba59461fe6))
+
+
+### Bug Fixes
+
+* **M20DS-142:** MIAlert extends standard div HTML attributes ([#778](https://github.com/pagopa/mui-italia/issues/778)) ([400f16a](https://github.com/pagopa/mui-italia/commit/400f16ac166900412e2063c7c1d1284efc7bf46e))
+* **M20DS-138:** add null values to AutocompleteValue type definition ([#759](https://github.com/pagopa/mui-italia/issues/759)) ([38863cb](https://github.com/pagopa/mui-italia/commit/38863cb3804bf91b014de7bf36ca418bd6d6f911))
+
+
+### Chores
+
+* **M20DS-123:** Update Autocomplete component with multiSelect counter ([#771](https://github.com/pagopa/mui-italia/issues/771)) ([41a16fe](https://github.com/pagopa/mui-italia/commit/41a16fe1545bb36905ca9035623447f279f1b885))
+* add copilot instructions for automatic review ([#756](https://github.com/pagopa/mui-italia/issues/756)) ([edd6920](https://github.com/pagopa/mui-italia/commit/edd69206b2d703d34e2116367e7e727a7480dfc0))
+# [2.8.0-RC.0](https://github.com/pagopa/mui-italia/releases/tag/v2.8.0-RC.0) (2026-09-15)
+
+
+### Features
+
+* **M20DS-94:** Add MITableList component ([#769](https://github.com/pagopa/mui-italia/issues/769)) ([85dbcc4](https://github.com/pagopa/mui-italia/commit/85dbcc4ea8fb43c95aff299a87394c6ae8d4f352))
+
+
+### Bug Fixes
+
+* **M20DS-94:** update MITableList stories after MITableListItem API changes ([#774](https://github.com/pagopa/mui-italia/issues/774)) ([f33cfaa](https://github.com/pagopa/mui-italia/commit/f33cfaa1294a41cbe15826902e266c65b3ba4434))
 # [2.7.0](https://github.com/pagopa/mui-italia/releases/tag/v2.7.0) (2026-09-14)
 
 

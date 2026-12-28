@@ -97,7 +97,7 @@ const buildItems = (scenario: MenuScenario, closeMenu: () => void): Array<MIMenu
 };
 
 const meta: Meta<MIMenuStoryArgs> = {
-  title: 'Components/MIMenu',
+  title: 'MI Components/MIMenu',
   component: MIMenu,
   tags: ['!dev'],
   parameters: {

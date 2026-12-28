@@ -20,7 +20,7 @@ const iconMap = {
 };
 
 const meta: Meta<MIIconButtonStoryArgs> = {
-  title: 'Components/MIIconButton',
+  title: 'MI Components/MIIconButton',
   component: MIIconButton,
   parameters: {
     layout: 'centered',

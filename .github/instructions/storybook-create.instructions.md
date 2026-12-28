@@ -18,7 +18,7 @@ Raccogli sempre questi dati (chiedendo esplicitamente ciò che manca):
 - path della stories target (`ComponentName.stories.tsx`);
 - link Figma del componente (opzionale, ma consigliato);
 - link GitHub sorgente (opzionale, non inventarlo se manca);
-- titolo Storybook desiderato (default: `Components/ComponentName`);
+- titolo Storybook desiderato (default: `MI Components/MIComponentName` per i componenti `MI*`, altrimenti `Components/ComponentName`);
 - eventuale `componentMaxWidth` per Chromatic (se assente, inferiscilo e dichiaralo nelle note);
 - conferma finale dell'utente prima di creare/modificare file.
 
@@ -36,7 +36,7 @@ Per `*.stories.tsx`:
 
 - preferisci `@storybook/react-vite`;
 - importa `breakpointsChromaticValues` da `@theme` quando serve il filtro viewports;
-- usa titolo gerarchico coerente (`Components/...` o se presente nel contesto locale altra gerarchia gia adottata);
+- usa titolo gerarchico coerente (`MI Components/MI...` per i componenti `MI*`, `Components/...` per gli altri, o se presente nel contesto locale altra gerarchia gia adottata);
 - preferisci `Meta` + `satisfies Meta<typeof ComponentName>`;
 - preferisci `StoryObj<typeof ComponentName>`;
 - se il file esistente nella stessa area usa `StoryFn` come convenzione consolidata, puoi mantenerla per coerenza locale, documentando la scelta nelle note;

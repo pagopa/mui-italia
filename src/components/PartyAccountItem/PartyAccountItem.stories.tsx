@@ -177,8 +177,9 @@ NoWrap.args = {
   noWrap: true,
 };
 
-export const WithParentName: StoryFn<typeof PartyAccountItem> = () => (
+export const WithParentName: StoryFn<typeof PartyAccountItem> = (args) => (
   <PartyAccountItem
+    {...args}
     image={itemWithParentName.image}
     partyName={itemWithParentName.name}
     partyRole={itemWithParentName.role}

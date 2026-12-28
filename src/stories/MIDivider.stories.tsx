@@ -16,7 +16,7 @@ const noControlsParameters = {
 };
 
 const meta: Meta<MIDividerStoryArgs> = {
-  title: 'Components/MIDivider',
+  title: 'MI Components/MIDivider',
   component: MIDivider,
   tags: ['!dev'],
   parameters: {

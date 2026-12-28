@@ -21,6 +21,7 @@ type Props = {
   authorizingEntityId: string | null;
   oneIdentityCdnBaseUrl: string;
   onSelect: (idp: IDP) => void;
+  spidDisplayNames?: Record<string, string>;
 };
 
 const ListItemSx = {
@@ -39,6 +40,7 @@ const SpidList: React.FC<Props> = ({
   authorizingEntityId,
   oneIdentityCdnBaseUrl,
   onSelect,
+  spidDisplayNames,
 }) => {
   const theme = useTheme();
   const shuffledIDPS = useMemo(() => shuffleList<IDP>(idps), [idps]);
@@ -67,7 +69,7 @@ const SpidList: React.FC<Props> = ({
   return (
     <List>
       {shuffledIDPS.map((idp) => {
-        const displayName = getSpidDisplayName(idp);
+        const displayName = getSpidDisplayName(idp, spidDisplayNames);
 
         return (
           <ListItem key={idp.entityID} disablePadding>

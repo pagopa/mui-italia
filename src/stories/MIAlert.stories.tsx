@@ -19,7 +19,7 @@ const LONG_UNBROKEN =
   'Looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong';
 
 const meta: Meta<MIAlertStoryArgs> = {
-  title: 'Components/MIAlert',
+  title: 'MI Components/MIAlert',
   component: MIAlert,
   parameters: {
     layout: 'padded',

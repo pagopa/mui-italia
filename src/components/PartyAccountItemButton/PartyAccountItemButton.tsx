@@ -105,11 +105,12 @@ export const PartyAccountItemButton = ({
             <Tooltip arrow title={maxCharacter ? parentPartyName : ''}>
               <Typography
                 variant="caption"
-                component="h6"
+                component="span"
                 color="inherit"
                 sx={{
                   fontWeight: theme.typography.fontWeightMedium,
                   lineHeight: 1.25,
+                  display: 'block',
                   ...(maxCharacter && {
                     ...truncatedText,
                     WebkitLineClamp: 1,
@@ -124,11 +125,12 @@ export const PartyAccountItemButton = ({
             <Tooltip arrow title={maxCharacter ? partyName : ''}>
               <Typography
                 variant="body1"
-                component="h6"
+                component="span"
                 color="inherit"
                 sx={{
                   fontWeight: theme.typography.fontWeightMedium,
                   lineHeight: 1.25,
+                  display: 'block',
                   ...(maxCharacter && {
                     ...truncatedText,
                     WebkitLineClamp: 2,

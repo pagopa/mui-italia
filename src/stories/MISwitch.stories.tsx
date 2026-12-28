@@ -5,7 +5,7 @@ import { Meta, StoryObj } from '@storybook/react-vite';
 import { MISwitch } from '@components/MISwitch';
 
 const meta: Meta<typeof MISwitch> = {
-  title: 'components/MISwitch',
+  title: 'MI Components/MISwitch',
   component: MISwitch,
   tags: ['!dev'],
   parameters: {
