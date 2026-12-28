@@ -7,7 +7,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { breakpointsChromaticValues } from '@theme';
 import { useState } from 'react';
 
-import { MIMenu, type MIMenuItemProps, type MIMenuProps } from '@components/MIMenu';
+import { MIMenu, type MIMenuProps } from '@components/MIMenu';
 
 const componentMaxWidth = 400;
 
@@ -18,7 +18,7 @@ type MIMenuStoryArgs = MIMenuProps & {
   scenario: MenuScenario;
 };
 
-const buildItems = (scenario: MenuScenario, closeMenu: () => void): Array<MIMenuItemProps> => {
+const buildItems = (scenario: MenuScenario, closeMenu: () => void): MIMenuProps['items'] => {
   if (scenario === 'withIcons') {
     return [
       {
@@ -102,13 +102,7 @@ const meta: Meta<MIMenuStoryArgs> = {
   tags: ['!dev'],
   parameters: {
     controls: {
-      include: [
-        'triggerLabel',
-        'scenario',
-        'keepMounted',
-        'disablePortal',
-        'disableAutoFocusItem',
-      ],
+      include: ['triggerLabel', 'scenario', 'keepMounted', 'disablePortal', 'disableAutoFocusItem'],
     },
     chromatic: {
       viewports: breakpointsChromaticValues.filter((resolution) => resolution <= componentMaxWidth),
@@ -248,8 +242,8 @@ const meta: Meta<MIMenuStoryArgs> = {
           items={items}
           keepMounted={keepMounted}
           disablePortal={disablePortal}
-          MenuListProps={{
-            'aria-labelledby': triggerId,
+          slotProps={{
+            list: { 'aria-labelledby': triggerId },
           }}
         />
       </>
@@ -330,4 +324,3 @@ export const WithLongLabels: Story = {
     },
   },
 };
-

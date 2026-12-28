@@ -41,8 +41,8 @@ describe('MIPagination', () => {
 
   it('marks the current page as selected via aria-current', () => {
     const { getByText } = render(<MIPagination page={3} count={5} />);
-    expect(getByText('3')).toHaveAttribute('aria-current', 'true');
-    expect(getByText('2')).not.toHaveAttribute('aria-current', 'true');
+    expect(getByText('3')).toHaveAttribute('aria-current', 'page');
+    expect(getByText('2')).not.toHaveAttribute('aria-current');
   });
 
   it('disables the previous button on the first page and the next button on the last page', () => {

@@ -1,4 +1,4 @@
-import { MailOutline as MailOutlineIcon } from '@mui/icons-material';
+import { MailOutlineOutlined as MailOutlineIcon } from '@mui/icons-material';
 
 import { MIButton } from '@components/MIButton';
 import { MIIconButton } from '@components/MIIconButton';

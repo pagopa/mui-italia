@@ -51,7 +51,7 @@ const EditorialContent = () => (
       modifiche non sono più possibili.
     </Typography>
     <Typography>
-      <Link href="#manuale" fontWeight={600}>
+      <Link href="#manuale" sx={{ fontWeight: 600 }}>
         Dubbi? Vai al manuale
       </Link>
     </Typography>
@@ -138,16 +138,18 @@ const SearchContent = () => {
 
   return (
     <>
-      <Stack spacing={2} alignItems="flex-start">
+      <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
         <MITextField
           label="Cerca ente"
           fullWidth
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon />
-              </InputAdornment>
-            ),
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon />
+                </InputAdornment>
+              ),
+            },
           }}
         />
         <MIButton
@@ -176,14 +178,16 @@ const SearchContent = () => {
               control={<Checkbox checked={selected.includes(name)} onChange={() => toggle(name)} />}
               label={
                 <span>
-                  <Typography component="span" display="block" fontWeight={600}>
+                  <Typography component="span" sx={{ display: 'block', fontWeight: 600 }}>
                     {name}
                   </Typography>
                   <Typography
                     component="span"
-                    display="block"
                     variant="body2"
-                    color="text.secondary"
+                    sx={{
+                      display: 'block',
+                      color: 'text.secondary',
+                    }}
                   >
                     {fiscalCode}
                   </Typography>
@@ -205,16 +209,18 @@ const FiltersContent = () => {
       <MITextField
         label="Cerca codice fiscale"
         fullWidth
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <SearchIcon />
-            </InputAdornment>
-          ),
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            ),
+          },
         }}
       />
-      <MITextField label="Dal" type="date" fullWidth InputLabelProps={{ shrink: true }} />
-      <MITextField label="Al" type="date" fullWidth InputLabelProps={{ shrink: true }} />
+      <MITextField label="Dal" type="date" fullWidth slotProps={{ inputLabel: { shrink: true } }} />
+      <MITextField label="Al" type="date" fullWidth slotProps={{ inputLabel: { shrink: true } }} />
       <MISelect
         fullWidth
         label="Stato"

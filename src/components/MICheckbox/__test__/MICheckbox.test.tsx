@@ -94,7 +94,7 @@ describe('MICheckbox', () => {
         label="Checkbox label"
         error="A translated error."
         aria-describedby="additional-help"
-        inputProps={{ 'aria-describedby': 'input-help' }}
+        slotProps={{ input: { 'aria-describedby': 'input-help' } }}
       />
     );
     const checkbox = getByRole('checkbox', { name: 'Checkbox label' });

@@ -1,7 +1,6 @@
 import { vi } from 'vitest';
 
-import { fireEvent, render } from '../../../test-utils';
-import { createMatchMedia } from '../../../test-utils';
+import { createMatchMedia, fireEvent, render } from '../../../test-utils';
 import { MITextField } from '../MITextField';
 
 describe('MITextField', () => {
@@ -68,7 +67,9 @@ describe('MITextField', () => {
       <MITextField
         success
         onDelete={vi.fn()}
-        InputProps={{ endAdornment: <span data-testid="custom-end-adornment">custom</span> }}
+        slotProps={{
+          input: { endAdornment: <span data-testid="custom-end-adornment">custom</span> },
+        }}
       />
     );
 

@@ -1,3 +1,5 @@
+'use client';
+
 export const SvgOutline = () => (
   <>
     <path d="M385.699 260.089H7.563V7.996h378.136V260.09ZM0 .673V267.72h393.26V.673H0Z" />

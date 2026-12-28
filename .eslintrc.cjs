@@ -13,7 +13,7 @@ module.exports = {
   // so we need to set a typescript parser
   parser: '@typescript-eslint/parser',
   parserOptions: {
-    project: ['tsconfig.json'],
+    project: ['tsconfig.eslint.json'],
     sourceType: 'module',
     ecmaVersion: 'es2020',
     lib: ['es2020'],

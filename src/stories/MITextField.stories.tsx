@@ -131,15 +131,6 @@ const meta: Meta<MITextFieldStoryArgs> = {
         category: 'Storybook controls',
       },
     },
-    InputProps: {
-      control: false,
-    },
-    onDelete: {
-      control: false,
-      table: {
-        type: { summary: '() => void' },
-      },
-    },
   },
   render: ({
     label,
@@ -186,9 +177,11 @@ const meta: Meta<MITextFieldStoryArgs> = {
           minRows={multiline ? minRows : undefined}
           defaultValue={endAdornmentMode === 'copy' ? copyValue : undefined}
           onDelete={onDelete}
-          InputProps={{
-            startAdornment,
-            endAdornment,
+          slotProps={{
+            input: {
+              startAdornment,
+              endAdornment,
+            },
           }}
         />
       </Box>
@@ -218,12 +211,14 @@ export const WithStartAdornment: Story = {
         placeholder="nome.cognome@example.it"
         helperText="Inserisci un indirizzo email valido"
         fullWidth
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <EmailOutlinedIcon />
-            </InputAdornment>
-          ),
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <EmailOutlinedIcon />
+              </InputAdornment>
+            ),
+          },
         }}
       />
     </Box>
@@ -248,12 +243,14 @@ export const ValidationStates: Story = {
         success
         helperText="Indirizzo email valido"
         placeholder="nome.cognome@example.it"
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <EmailOutlinedIcon />
-            </InputAdornment>
-          ),
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <EmailOutlinedIcon />
+              </InputAdornment>
+            ),
+          },
         }}
       />
       <MITextField
@@ -262,12 +259,14 @@ export const ValidationStates: Story = {
         fullWidth
         helperText="Formato email non valido"
         placeholder="nome.cognome@example.it"
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <EmailOutlinedIcon />
-            </InputAdornment>
-          ),
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <EmailOutlinedIcon />
+              </InputAdornment>
+            ),
+          },
         }}
       />
     </Stack>
@@ -339,7 +338,9 @@ export const EndAdornmentPriority: Story = {
         defaultValue="nome.cognome@example.it"
         helperText="Con endAdornment custom vengono sostituiti clear e validazione."
         onDelete={() => alert('Non visibile: sovrascritto da endAdornment custom')}
-        InputProps={{ endAdornment: <CopyToClipboardButton value="nome.cognome@example.it" /> }}
+        slotProps={{
+          input: { endAdornment: <CopyToClipboardButton value="nome.cognome@example.it" /> },
+        }}
       />
     </Stack>
   ),

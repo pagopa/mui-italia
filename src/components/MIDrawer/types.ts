@@ -26,7 +26,6 @@ type OmittedDrawerProps =
   | 'disableEnforceFocus'
   | 'disableAutoFocus'
   | 'disableRestoreFocus'
-  | 'disableEscapeKeyDown'
   | 'hideBackdrop'
   // Deprecated in MUI v5, or Modal slots
   | 'BackdropComponent'

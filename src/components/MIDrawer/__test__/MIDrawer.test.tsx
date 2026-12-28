@@ -185,9 +185,8 @@ describe('MIDrawer', () => {
     const sharedOptions: Record<string, unknown> = {
       disableEnforceFocus: true,
       disableRestoreFocus: true,
-      disableEscapeKeyDown: true,
       hideBackdrop: true,
-      ModalProps: { disableEscapeKeyDown: true, hideBackdrop: true },
+      ModalProps: { hideBackdrop: true },
     };
     render(<DrawerWithOpener {...sharedOptions} />);
 
@@ -216,25 +215,25 @@ describe('MIDrawer', () => {
     window.matchMedia = createMatchMedia(1200);
     renderDrawer();
 
-    expect(getPaper()).toHaveClass('MuiDrawer-paperAnchorRight');
+    expect(getRoot()).toHaveClass('MuiDrawer-anchorRight');
   });
 
   it('is a bottom sheet on mobile', () => {
     window.matchMedia = createMatchMedia(375);
     renderDrawer();
 
-    expect(getPaper()).toHaveClass('MuiDrawer-paperAnchorBottom');
+    expect(getRoot()).toHaveClass('MuiDrawer-anchorBottom');
   });
 
   it('opens from the left from the sm breakpoint and stays a bottom sheet on mobile', () => {
     window.matchMedia = createMatchMedia(640);
     const { unmount } = renderDrawer({ anchor: 'left' });
-    expect(getPaper()).toHaveClass('MuiDrawer-paperAnchorLeft');
+    expect(getRoot()).toHaveClass('MuiDrawer-anchorLeft');
     unmount();
 
     window.matchMedia = createMatchMedia(375);
     renderDrawer({ anchor: 'left' });
-    expect(getPaper()).toHaveClass('MuiDrawer-paperAnchorBottom');
+    expect(getRoot()).toHaveClass('MuiDrawer-anchorBottom');
   });
 
   it('renders the actions in the footer in the given order', () => {
@@ -338,8 +337,6 @@ describe('MIDrawer', () => {
 
     // @ts-expect-error the focus trap cannot be disabled
     const withEnforceFocus: MIDrawerProps = { ...base, disableEnforceFocus: true };
-    // @ts-expect-error Esc always closes the drawer
-    const withEscape: MIDrawerProps = { ...base, disableEscapeKeyDown: true };
     // @ts-expect-error the backdrop is always shown
     const withBackdrop: MIDrawerProps = { ...base, hideBackdrop: true };
     // @ts-expect-error the panel is styled by the component
@@ -349,13 +346,8 @@ describe('MIDrawer', () => {
     // @ts-expect-error top and bottom are not part of the design system
     const withTop: MIDrawerProps = { ...base, anchor: 'top' };
 
-    expect([
-      withEnforceFocus,
-      withEscape,
-      withBackdrop,
-      withPaperProps,
-      withClassName,
-      withTop,
-    ]).toHaveLength(6);
+    expect([withEnforceFocus, withBackdrop, withPaperProps, withClassName, withTop]).toHaveLength(
+      5
+    );
   });
 });

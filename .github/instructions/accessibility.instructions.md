@@ -2,81 +2,83 @@
 applyTo: '**/*.tsx,**/*.jsx,**/*.mdx'
 ---
 
-# Istruzioni per la review di accessibilità
+# Regole di accessibilità
 
-Considera l’accessibilità un requisito funzionale, non un miglioramento opzionale.
+L'accessibilità è un requisito funzionale, non un miglioramento opzionale. Le regole
+valgono quando si **scrive o modifica** un componente e quando lo si **rivede**.
+In review segnala solo problemi concreti introdotti dalla modifica, con il formato
+descritto nell'ultima sezione.
 
-## Semantica HTML
+## 1. Semantica HTML
 
-Verifica:
+- Usa l'elemento HTML semanticamente corretto, preferendo gli elementi nativi ai ruoli
+  ARIA equivalenti. Non aggiungere ARIA dove l'HTML nativo risolve già il problema.
+- Link per navigare, pulsanti per azioni. Nessun elemento interattivo annidato in un altro.
+- Gerarchia delle intestazioni corretta e markup valido.
+- Con la prop `component`, la semantica dell'elemento risultante resta corretta.
 
-- uso dell’elemento HTML semanticamente corretto;
-- preferenza per elementi nativi rispetto a ruoli ARIA equivalenti;
-- gerarchia corretta delle intestazioni;
-- uso appropriato di link e pulsanti;
-- markup valido, senza elementi interattivi annidati;
-- conservazione della semantica quando viene usata la prop `component`.
+## 2. Tastiera e focus
 
-Non suggerire attributi ARIA quando un elemento HTML nativo risolve già il problema.
+- Ogni controllo è raggiungibile e azionabile da tastiera, con i tasti previsti dal
+  pattern del componente. Mouse e tastiera sono equivalenti.
+- Ordine del focus logico e focus sempre visibile. Nessun `tabIndex` positivo e nessuna
+  focus trap involontaria.
+- Dialog, menu, modali e contenuti dinamici gestiscono il focus. Alla chiusura di un
+  overlay il focus torna all'elemento che lo ha aperto.
 
-## Tastiera e focus
+## 3. Nome, ruolo e stato
 
-Controlla:
+- Pulsanti, link, campi e controlli con sola icona hanno un nome accessibile.
+- Label, input, messaggi di errore e descrizioni sono associati
+  (`aria-labelledby`, `aria-describedby`, `aria-label` usati correttamente).
+- Gli stati (`expanded`, `selected`, `checked`, `pressed`, `invalid`, `disabled`) sono
+  esposti e aggiornati in base allo stato reale.
+- Nessun attributo ARIA non valido, ridondante o in conflitto con la semantica nativa.
+- Le label e i messaggi accessibili sono **configurabili dall'esterno**, anche quando
+  non sono visibili. Una label accessibile fissa nel componente è anche un problema di
+  internazionalizzazione (vedi `react.instructions.md` §7): il consumatore deve poterla
+  tradurre e il componente non deve sovrascriverla.
 
-- raggiungibilità e attivazione da tastiera di tutti i controlli;
-- supporto dei tasti previsti dal pattern del componente;
-- ordine logico e visibilità del focus;
-- assenza di focus trap involontarie;
-- assenza di `tabIndex` positivi;
-- gestione del focus per dialog, menu, modali e contenuti dinamici;
-- ripristino del focus alla chiusura di overlay;
-- equivalenza tra interazioni da mouse e tastiera.
+## 4. Contenuti dinamici e screen reader
 
-## Nome, ruolo e stato accessibili
+- Errori e aggiornamenti dinamici sono annunciati, con live region usate con prudenza.
+  I messaggi annunciati sono configurabili.
+- I contenuti nascosti lo sono anche per le tecnologie assistive.
+- Immagini e icone informative hanno un testo alternativo appropriato. Le icone
+  decorative sono escluse dall'accessibility tree.
+- Le istruzioni non dipendono solo dalla percezione visiva.
 
-Verifica:
+## 5. Aspetto visivo
 
-- nome accessibile per pulsanti, link, campi e controlli icon-only;
-- associazione tra label, input, messaggi di errore e descrizioni;
-- uso corretto di `aria-describedby`, `aria-labelledby` e `aria-label`;
-- aggiornamento degli attributi ARIA in base allo stato;
-- esposizione corretta di stati come expanded, selected, checked, pressed, invalid e disabled;
-- assenza di attributi ARIA non validi, ridondanti o in conflitto con la semantica nativa;
-- configurabilità dall’esterno delle label e dei messaggi accessibili rivolti all’utente.
+- Contrasto sufficiente (almeno WCAG AA) per testo e componenti.
+- Focus distinguibile e stati interattivi riconoscibili.
+- Nessuna informazione comunicata solo dal colore.
+- Il contenuto resta leggibile con zoom e ridimensionamento del testo, senza parti
+  essenziali tagliate ai breakpoint supportati.
+- Target interattivi di dimensione ragionevole.
+- Rispetta `prefers-reduced-motion` per le animazioni.
 
-Una label accessibile hard-coded è anche un problema di internazionalizzazione, pur non essendo visibile. Verifica che possa essere tradotta dal consumatore e che non venga sovrascritta internamente.
+## 6. Come verificare
 
-## Contenuti dinamici e screen reader
+I controlli automatici non bastano. Per ogni componente nuovo o modificato:
 
-Controlla:
+- **Automatico:** il pannello a11y di Storybook (`@storybook/addon-a11y`) senza
+  violazioni.
+- **Manuale:** percorso completo da tastiera, nomi accessibili sensati, focus visibile in
+  ogni stato, stati ARIA aggiornati.
+- **Test:** ruoli, nomi e attributi ARIA verificati con Testing Library, comprese le
+  label personalizzate.
 
-- annunci necessari per errori e aggiornamenti dinamici;
-- uso prudente delle live region;
-- configurabilità dei messaggi annunciati dalle tecnologie assistive;
-- contenuti nascosti correttamente alle tecnologie assistive;
-- testo alternativo appropriato per immagini e icone informative;
-- esclusione delle icone decorative dall’accessibility tree;
-- istruzioni che non dipendano esclusivamente dalla percezione visiva.
+La skill `new-component` include questa verifica come passo obbligatorio
+(`references/review.md`).
 
-## Aspetto visivo accessibile
-
-Verifica:
-
-- contrasto sufficiente;
-- focus distinguibile;
-- riconoscibilità degli stati interattivi;
-- assenza di informazioni comunicate solo tramite colore;
-- leggibilità con zoom e ridimensionamento del testo;
-- assenza di contenuti essenziali tagliati ai breakpoint supportati;
-- target interattivi ragionevolmente utilizzabili.
-
-## Commenti di review
+## 7. Commenti di review
 
 Collega ogni rilievo a un comportamento concreto:
 
-- identifica l’interazione coinvolta;
-- indica gli utenti interessati;
+- indica l'interazione coinvolta e gli utenti interessati;
 - descrivi il risultato atteso;
 - suggerisci, quando possibile, una soluzione basata sulla semantica nativa.
 
-Non segnalare genericamente una violazione WCAG senza spiegare come si manifesta nella modifica.
+Non segnalare genericamente una violazione WCAG senza spiegare come si manifesta nella
+modifica.

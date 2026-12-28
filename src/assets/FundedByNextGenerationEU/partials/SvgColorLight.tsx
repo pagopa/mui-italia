@@ -1,3 +1,5 @@
+'use client';
+
 export const SvgColorLight = () => (
   <>
     <g clipPath="url(#EUMask)">

@@ -1,5 +1,7 @@
+'use client';
+
 import { Illustration } from '@components/Illustration';
-import { useIllustrationColors, MIIllustrationProps } from 'utils/useIllustrations';
+import { MIIllustrationProps, useIllustrationColors } from '../utils/useIllustrations';
 
 export const IllusMIAccess = ({ title = 'MIAccess', mode, ...rest }: MIIllustrationProps) => {
   const { colorPrimary, colorSecondary } = useIllustrationColors(mode);

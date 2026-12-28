@@ -1,3 +1,5 @@
+'use client';
+
 import { Menu as MUIMenu, styled } from '@mui/material';
 
 export const StyledMenu = styled(MUIMenu)(({ theme }) => ({

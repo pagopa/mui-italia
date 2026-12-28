@@ -1,3 +1,5 @@
+'use client';
+
 import { styled } from '@mui/material';
 import TextField from '@mui/material/TextField';
 
@@ -42,6 +44,11 @@ export const StyledTextField = styled(TextField, {
     padding: '0.60rem',
     '&.MuiInputBase-adornedEnd': {
       paddingRight: theme.spacing(0),
+    },
+    // MUI 9 removed height: 0.01em: without it adornments add to the field height
+    '& .MuiInputAdornment-root': {
+      height: '0.01em',
+      maxHeight: '2em',
     },
     '& .MuiInputAdornment-positionStart': {
       color: theme.palette.decorativeIcon,
