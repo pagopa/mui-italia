@@ -1,4 +1,4 @@
-import { debug, getInput, info, setFailed, setOutput } from '@actions/core';
+import { debug, getInput, info, error as logError, setFailed, setOutput } from '@actions/core';
 import { getOctokit } from '@actions/github';
 
 import {
@@ -9,10 +9,13 @@ import {
 import { checkout, log } from './git-helper.js';
 import { checkInputs } from './input-helper.js';
 import {
+  closePullRequest,
   commitChanges,
   createPullRequest,
   createRef,
   createRelease,
+  deleteRef,
+  deleteRelease,
   getLatestRelease,
   getRef,
   mergeBranch,
@@ -21,12 +24,20 @@ import {
 import { calcNextTag, toSentenceCase } from './utility-helper.js';
 
 async function run() {
+  let octokit;
+  let release;
+  let pullRequest;
+  let releaseBranch;
+  let releaseBranchSha;
+  let releaseBranchCreated = false;
+  let nextTag;
+
   try {
     debug(`Init octokit client`);
     // initialize Octokit client
     const token = getInput('token');
     if (token) {
-      const octokit = getOctokit(token);
+      octokit = getOctokit(token);
       // get user inputs
       const { ref, type, finalRelease, mainBranch } = checkInputs();
       info(
@@ -48,8 +59,8 @@ async function run() {
       // for hotfix we will have hotfix/{tag_final}
       // for release we will have release/{tag_final}
       // first check if we are already on the release branch
-      const releaseBranch = `${type}/${nextFinalTag}`;
-      let releaseBranchSha = null;
+      releaseBranch = `${type}/${nextFinalTag}`;
+      releaseBranchSha = null;
       if (releaseBranch === ref) {
         releaseBranchSha = startingRef.object.sha;
       } else {
@@ -70,12 +81,13 @@ async function run() {
           latestRelease = await getLatestRelease(octokit, releaseBranch);
         } else {
           releaseBranchSha = await createRef(octokit, startingRef.object.sha, releaseBranch);
+          releaseBranchCreated = true;
         }
       }
       // checkout to release branch
       await checkout(releaseBranch);
       // calc the new tag
-      const nextTag = await calcNextTag(latestRelease.tag_name, type, finalRelease);
+      nextTag = await calcNextTag(latestRelease.tag_name, type, finalRelease);
       // update package
       const packageJson = updatePackageVersion(nextTag);
       // generate changelog and commit changes
@@ -106,7 +118,7 @@ async function run() {
         '--abbrev-commit',
         '--no-merges'
       );
-      const release = await createRelease(
+      release = await createRelease(
         octokit,
         `v${nextTag}`,
         commit.sha,
@@ -116,7 +128,7 @@ async function run() {
       );
       // if it is a final release, we create the pr from the release branch to the main branch
       if (finalRelease) {
-        createPullRequest(
+        pullRequest = await createPullRequest(
           octokit,
           releaseBranch,
           mainBranch,
@@ -130,6 +142,42 @@ async function run() {
     }
     throw new Error(`No GitHub token specified`);
   } catch (error) {
+    if (octokit && pullRequest) {
+      try {
+        await closePullRequest(octokit, pullRequest.number);
+      } catch (rollbackError) {
+        logError(`PR cleanup failed: ${rollbackError.message}`);
+      }
+    }
+
+    if (octokit && release) {
+      try {
+        await deleteRelease(octokit, release.id);
+      } catch (rollbackError) {
+        logError(`Release cleanup failed: ${rollbackError.message}`);
+      }
+    }
+
+    if (octokit && nextTag) {
+      try {
+        await deleteRef(octokit, `v${nextTag}`);
+      } catch (rollbackError) {
+        logError(`Tag cleanup failed: ${rollbackError.message}`);
+      }
+    }
+
+    if (octokit && releaseBranch && releaseBranchSha) {
+      try {
+        if (releaseBranchCreated) {
+          await deleteRef(octokit, releaseBranch);
+        } else {
+          await updateRef(octokit, releaseBranch, releaseBranchSha, true);
+        }
+      } catch (rollbackError) {
+        logError(`Branch cleanup failed: ${rollbackError.message}`);
+      }
+    }
+
     setFailed(error.message);
   }
 }
