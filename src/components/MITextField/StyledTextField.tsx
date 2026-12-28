@@ -43,6 +43,11 @@ export const StyledTextField = styled(TextField, {
     '&.MuiInputBase-adornedEnd': {
       paddingRight: theme.spacing(0),
     },
+    // MUI 9 removed height: 0.01em: without it adornments add to the field height
+    '& .MuiInputAdornment-root': {
+      height: '0.01em',
+      maxHeight: '2em',
+    },
     '& .MuiInputAdornment-positionStart': {
       color: theme.palette.decorativeIcon,
       '& .MuiSvgIcon-root': {

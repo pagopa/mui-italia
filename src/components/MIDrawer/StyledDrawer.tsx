@@ -35,18 +35,18 @@ export const StyledDrawer = styled(MuiDrawer)(({ theme }) => {
       fontFamily: theme.typography.fontFamily,
     },
 
-    '& .MuiDrawer-paperAnchorRight, & .MuiDrawer-paperAnchorLeft': {
+    '&.MuiDrawer-anchorRight .MuiDrawer-paper, &.MuiDrawer-anchorLeft .MuiDrawer-paper': {
       width: PANEL_WIDTH,
       maxWidth: '100%',
     },
-    '& .MuiDrawer-paperAnchorRight': {
+    '&.MuiDrawer-anchorRight .MuiDrawer-paper': {
       '--MIDrawer-padding-right': `max(${theme.spacing(3)}, env(safe-area-inset-right))`,
     },
-    '& .MuiDrawer-paperAnchorLeft': {
+    '&.MuiDrawer-anchorLeft .MuiDrawer-paper': {
       '--MIDrawer-padding-left': `max(${theme.spacing(3)}, env(safe-area-inset-left))`,
     },
     // Bottom sheet: as tall as its content, then it scrolls. 100% is the viewport (fixed position): no dvh, unsupported by the browsers targeted in .babelrc.mjs
-    '& .MuiDrawer-paperAnchorBottom': {
+    '&.MuiDrawer-anchorBottom .MuiDrawer-paper': {
       maxHeight: `calc(100% - ${BOTTOM_SHEET_TOP_GAP})`,
       borderTopLeftRadius: theme.shape.radius[16],
       borderTopRightRadius: theme.shape.radius[16],

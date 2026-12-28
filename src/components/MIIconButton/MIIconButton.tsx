@@ -1,8 +1,7 @@
 import { IconButton, IconButtonProps } from '@mui/material';
 import { styled } from '@mui/material/styles';
+import { focusWidth, pxToRem } from '@theme';
 import { FC } from 'react';
-import { focusWidth } from 'theme/theme';
-import { pxToRem } from 'theme/utility';
 
 export interface MIIconButtonProps extends Pick<
   IconButtonProps,

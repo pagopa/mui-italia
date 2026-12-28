@@ -1,10 +1,11 @@
 'use client';
 
+import { MIChip } from '@components/MIChip';
+import { MITextField } from '@components/MITextField';
 import { Close, KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material';
 import { Box, IconButton, Paper, Popper } from '@mui/material';
 import type { Theme } from '@mui/material/styles';
 import { visuallyHidden } from '@mui/utils';
-import { MIChip } from '@components/MIChip';
 import {
   ChangeEvent,
   FocusEvent,
@@ -15,9 +16,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import { filterOptionsInternal } from 'utils/autocomplete';
-import { isMobileDevice } from 'utils/device';
-import { MITextField } from '@components/MITextField';
+import { filterOptionsInternal } from '../../utils/autocomplete';
+import { isMobileDevice } from '../../utils/device';
 import { AutocompleteProps, AutocompleteValue, InputChangeReason } from './Autocomplete.types';
 import AutocompleteContent from './AutocompleteContent';
 import DefaultEmptyState from './DefaultEmptyState';
@@ -421,7 +421,7 @@ const Autocomplete = <T, M extends boolean | undefined = false>({
 
   return (
     <>
-      <Box position="relative" ref={containerRef} onBlur={handleBlur} sx={sx} {...other}>
+      <Box ref={containerRef} onBlur={handleBlur} sx={{ ...sx, position: 'relative' }} {...other}>
         <MITextField
           id={inputId}
           fullWidth
@@ -438,25 +438,27 @@ const Autocomplete = <T, M extends boolean | undefined = false>({
           required={required}
           error={error}
           helperText={helperText}
-          inputProps={{
-            required: required && !hasSelectedValue,
-            role: 'combobox',
-            'aria-expanded': isOpen,
-            'aria-controls': listboxId,
-            'aria-autocomplete': 'list',
-            'aria-activedescendant':
-              activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined,
-            'aria-haspopup': 'listbox',
-            'aria-disabled': disabled,
-          }}
-          InputProps={{
-            startAdornment: getStartInputAdornment(),
-            endAdornment: getEndInputAdornment(),
+          slotProps={{
+            input: {
+              startAdornment: getStartInputAdornment(),
+              endAdornment: getEndInputAdornment(),
+            },
+            htmlInput: {
+              required: required && !hasSelectedValue,
+              role: 'combobox',
+              'aria-expanded': isOpen,
+              'aria-controls': listboxId,
+              'aria-autocomplete': 'list',
+              'aria-activedescendant':
+                activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined,
+              'aria-haspopup': 'listbox',
+              'aria-disabled': disabled,
+            },
           }}
           sx={(theme) => ({
             '& .MuiInputBase-root': {
               padding: theme.spacing(0.625),
-              
+
               paddingLeft: theme.spacing(1.5),
               display: 'flex',
               flexWrap: 'wrap',

@@ -1,18 +1,18 @@
 'use client';
 
-import { Fragment } from 'react';
-import { Box, Skeleton, TableRow, Typography } from '@mui/material';
 import { MIDivider } from '@components/MIDivider';
+import { Box, Skeleton, TableRow, Typography } from '@mui/material';
+import { Fragment } from 'react';
 
-import type { MITableProps } from './types';
 import { StyledActionStack, StyledBodyCell } from './style/commonStyle';
 import {
-  StyledMobileRow,
-  StyledMobileCell,
-  StyledMobileHeaderText,
-  StyledMobileCellText,
   StyledMobileActions,
+  StyledMobileCell,
+  StyledMobileCellText,
+  StyledMobileHeaderText,
+  StyledMobileRow,
 } from './style/mobileStyle';
+import type { MITableProps } from './types';
 
 type MITableSkeletonProps<RowData> = Pick<MITableProps<RowData>, 'columns'> & {
   isMobile: boolean;
@@ -37,7 +37,7 @@ const MITableSkeleton = <RowData,>({ columns, isMobile }: MITableSkeletonProps<R
                     key={column.id}
                     direction="column"
                     spacing={1}
-                    alignItems={column.align === 'right' ? 'flex-end' : 'flex-start'}
+                    sx={{ alignItems: column.align === 'right' ? 'flex-end' : 'flex-start' }}
                   >
                     <Box component="dt">
                       <StyledMobileHeaderText variant="body2">
@@ -53,7 +53,11 @@ const MITableSkeleton = <RowData,>({ columns, isMobile }: MITableSkeletonProps<R
                 ))}
               </Box>
               {actionColumns.length > 0 && (
-                <StyledMobileActions direction="row" justifyContent="flex-end" spacing={1}>
+                <StyledMobileActions
+                  direction="row"
+                  spacing={1}
+                  sx={{ justifyContent: 'flex-end' }}
+                >
                   {actionColumns.map((column) => (
                     <Skeleton key={column.id} width="6ch" />
                   ))}

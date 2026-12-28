@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "include": [
+    "src/**/*",
+    "vitest.setup.ts",
+    "vite.config.mts"
+  ],
+  "exclude": ["dist", "node_modules"]
+}

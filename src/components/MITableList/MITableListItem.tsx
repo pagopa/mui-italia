@@ -5,7 +5,7 @@ import { Children } from 'react';
 import { MIPaper } from '@components/MIPaper';
 import { Box, ListItem, Stack, styled } from '@mui/material';
 
-import { checkChildren } from 'utils/children.utility';
+import { checkChildren } from '../../utils/children.utility';
 
 import MITableListItemField from './MITableListItemField';
 import type { MITableListItemProps } from './types';
@@ -43,22 +43,26 @@ const MITableListItem = ({ children, columns, action, sx }: MITableListItemProps
     <ListItem disablePadding sx={[{ width: '100%' }, ...(Array.isArray(sx) ? sx : [sx])]}>
       <MIPaper variant="outlined" padding={24} sx={{ width: '100%' }}>
         <ItemContent
-          gridTemplateColumns={{
-            xs: 'minmax(0, 1fr)',
-            md: action ? `${dataColumns} max-content` : dataColumns,
+          sx={{
+            gridTemplateColumns: {
+              xs: 'minmax(0, 1fr)',
+              md: action ? `${dataColumns} max-content` : dataColumns,
+            },
+            gridTemplateRows: { xs: 'auto', md: 'auto auto' },
           }}
-          gridTemplateRows={{ xs: 'auto', md: 'auto auto' }}
         >
           {children}
 
           {action && (
             <Stack
               direction="row"
-              justifyContent="flex-end"
-              gridColumn={{ xs: '1', md: 'auto' }}
-              gridRow={{ xs: 'auto', md: '1 / span 2' }}
-              alignSelf="center"
-              minWidth={0}
+              sx={{
+                justifyContent: 'flex-end',
+                alignSelf: 'center',
+                minWidth: 0,
+                gridColumn: { xs: '1', md: 'auto' },
+                gridRow: { xs: 'auto', md: '1 / span 2' },
+              }}
             >
               {action}
             </Stack>

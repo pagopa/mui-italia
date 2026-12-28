@@ -41,12 +41,8 @@ export const StyledAccordion = styled(MuiAccordion)(({ theme }) => ({
   },
 }));
 
-export const StyledHeading = styled('h3')({
-  margin: 0,
-  font: 'inherit',
-});
-
 export const StyledAccordionSummary = styled(MuiAccordionSummary)(({ theme }) => ({
+  font: 'inherit',
   alignItems: 'flex-start',
   gap: theme.spacing(1.5),
   minHeight: 0,

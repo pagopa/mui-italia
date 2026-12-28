@@ -1,33 +1,33 @@
 'use client';
 
-import { useId } from 'react';
+import { MIDivider } from '@components/MIDivider';
+import { MIPagination } from '@components/MIPagination';
 import { ArrowDownward as ArrowDownwardIcon } from '@mui/icons-material';
 import { Box, Table, TableContainer, TableRow, Typography, useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { MIDivider } from '@components/MIDivider';
-import { MIPagination } from '@components/MIPagination';
+import { useId } from 'react';
 
-import type { MITableProps } from './types';
 import MITableSkeleton from './MITableSkeleton';
 import {
-  StyledRoot,
-  StyledTableHead,
-  StyledHeaderCell,
-  StyledSortLabel,
+  StyledActionStack,
   StyledBody,
   StyledBodyCell,
-  StyledActionStack,
+  StyledHeaderCell,
   StyledPaginationWrapper,
+  StyledRoot,
+  StyledSortLabel,
+  StyledTableHead,
 } from './style/commonStyle';
 import {
-  StyledMobileRows,
-  StyledMobileRow,
+  StyledMobileActions,
   StyledMobileCell,
-  StyledMobileHeaderText,
   StyledMobileCellContent,
   StyledMobileCellText,
-  StyledMobileActions,
+  StyledMobileHeaderText,
+  StyledMobileRow,
+  StyledMobileRows,
 } from './style/mobileStyle';
+import type { MITableProps } from './types';
 
 const MITable = <RowData,>({
   columns,
@@ -88,7 +88,9 @@ const MITable = <RowData,>({
                         key={column.id}
                         direction="column"
                         spacing={1}
-                        alignItems={alignItems}
+                        sx={{
+                          alignItems,
+                        }}
                       >
                         <Box component="dt" id={mobileTermId}>
                           <StyledMobileHeaderText variant="body2">
@@ -121,9 +123,11 @@ const MITable = <RowData,>({
                 {hasActionColumns && (
                   <StyledMobileActions
                     direction="row"
-                    justifyContent="flex-end"
-                    alignItems="center"
                     spacing={1}
+                    sx={{
+                      justifyContent: 'flex-end',
+                      alignItems: 'center',
+                    }}
                   >
                     {actionColumns.map((column) => (
                       <Box key={column.id}>{column.renderCell(row)}</Box>
@@ -160,12 +164,12 @@ const MITable = <RowData,>({
                             onClick={column.onSort}
                             IconComponent={ArrowDownwardIcon}
                           >
-                            <Typography variant="body2" fontWeight={600}>
+                            <Typography variant="body2" sx={{ fontWeight: 600 }}>
                               {column.header}
                             </Typography>
                           </StyledSortLabel>
                         ) : (
-                          <Typography variant="body2" fontWeight={600}>
+                          <Typography variant="body2" sx={{ fontWeight: 600 }}>
                             {column.header}
                           </Typography>
                         )}

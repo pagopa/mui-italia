@@ -1,8 +1,7 @@
 'use client';
 
-import { Typography, Box, SxProps } from '@mui/material';
+import { Box, SxProps, Tooltip, Typography } from '@mui/material';
 import { useMemo } from 'react';
-import { Tooltip } from '@mui/material';
 
 import { PartyAvatar } from '@components/PartyAvatar';
 import { theme } from '@theme';
@@ -103,10 +102,10 @@ export const PartyAccountItem = ({
           {partyName && (
             <Tooltip arrow title={maxCharacter ? partyName : ''}>
               <Typography
-                textAlign="start"
                 variant="body1"
                 component="span"
                 sx={{
+                  textAlign: 'start',
                   display: 'block',
                   fontWeight: theme.typography.fontWeightBold,
                   lineHeight: 1.25,

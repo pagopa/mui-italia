@@ -130,7 +130,7 @@ export default meta;
 type Story = StoryObj<MIChipStoryArgs>;
 
 const ChipGrid = ({ variant }: { variant: 'filled' | 'outlined' }) => (
-  <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+  <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
     {ALL_COLORS.map((color) => (
       <MIChip
         key={`${variant}-${color}`}
@@ -194,7 +194,7 @@ const LONG_LABEL = 'Pratica in attesa di verifica da parte dell’ente competent
 const UNBROKEN_LABEL = 'Codiceidentificativopraticamoltolungosenzaspazi';
 
 const LongLabelGroup = ({ wrapLabel }: { wrapLabel: boolean }) => (
-  <Stack spacing={1} alignItems="flex-start" sx={{ width: 240 }}>
+  <Stack spacing={1} sx={{ width: 240, alignItems: 'flex-start' }}>
     <MIChip label={LONG_LABEL} color="highlight" wrapLabel={wrapLabel} />
     <MIChip label={UNBROKEN_LABEL} color="info" wrapLabel={wrapLabel} />
     <MIChip
@@ -218,7 +218,7 @@ export const LongLabel: Story = {
     },
   },
   render: () => (
-    <Stack direction="row" spacing={4} alignItems="flex-start">
+    <Stack direction="row" spacing={4} sx={{ alignItems: 'flex-start' }}>
       <LongLabelGroup wrapLabel={false} />
       <LongLabelGroup wrapLabel />
     </Stack>

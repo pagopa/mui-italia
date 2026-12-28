@@ -38,22 +38,22 @@ const StyledSwitch = styled(MuiSwitch)(({ theme }) => ({
 }));
 
 export const MISwitch = forwardRef<HTMLButtonElement, MISwitchProps>(
-  ({ description, error, inputProps, label, ...props }, ref) => {
+  ({ description, error, slotProps, label, ...props }, ref) => {
+    const inputSlotProps = slotProps?.input;
     const id = useId();
     const labelId = label ? `${id}-label` : undefined;
     const descriptionId = description ? `${id}-description` : undefined;
     const errorId = error ? `${id}-error` : undefined;
-    const describedBy = [inputProps?.['aria-describedby'], descriptionId, errorId]
-      .filter(Boolean)
-      .join(' ');
-    const labelledBy = [inputProps?.['aria-labelledby'], labelId].filter(Boolean).join(' ');
     const details = (
       <>
         {label && (
           <Typography
             id={labelId}
             variant="body2"
-            sx={{ color: (theme) => theme.colors.neutral.black, fontWeight: (theme) => theme.typography.fontWeightMedium }}
+            sx={{
+              color: (theme) => theme.colors.neutral.black,
+              fontWeight: (theme) => theme.typography.fontWeightMedium,
+            }}
           >
             {label}
           </Typography>
@@ -71,9 +71,7 @@ export const MISwitch = forwardRef<HTMLButtonElement, MISwitchProps>(
           <Stack
             id={errorId}
             direction="row"
-            alignItems="center"
-            gap={0.5}
-            sx={{ color: (theme) => theme.colors.error[600] }}
+            sx={{ color: (theme) => theme.colors.error[600], alignItems: 'center', gap: 0.5 }}
           >
             <Report color="inherit" fontSize="small" aria-hidden="true" />
             <Typography color="inherit" variant="caption">
@@ -91,11 +89,29 @@ export const MISwitch = forwardRef<HTMLButtonElement, MISwitchProps>(
             <StyledSwitch
               ref={ref}
               {...props}
-              inputProps={{
-                ...inputProps,
-                ...(labelledBy ? { 'aria-labelledby': labelledBy } : {}),
-                ...(describedBy ? { 'aria-describedby': describedBy } : {}),
-                ...(error ? { 'aria-invalid': true } : {}),
+              slotProps={{
+                ...slotProps,
+                input: (ownerState) => {
+                  const inputProps =
+                    typeof inputSlotProps === 'function'
+                      ? inputSlotProps(ownerState)
+                      : inputSlotProps;
+
+                  const describedBy = [inputProps?.['aria-describedby'], descriptionId, errorId]
+                    .filter(Boolean)
+                    .join(' ');
+
+                  const labelledBy = [inputProps?.['aria-labelledby'], labelId]
+                    .filter(Boolean)
+                    .join(' ');
+
+                  return {
+                    ...inputProps,
+                    ...(labelledBy ? { 'aria-labelledby': labelledBy } : {}),
+                    ...(describedBy ? { 'aria-describedby': describedBy } : {}),
+                    ...(error ? { 'aria-invalid': true } : {}),
+                  };
+                },
               }}
             />
           }

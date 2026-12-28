@@ -1,13 +1,13 @@
 'use client';
 
-import MuiPaginationItem from '@mui/material/PaginationItem';
+import { MIPaginationSelect, type MIPaginationSelectProps } from '@components/MIPaginationSelect';
+import { InputBaseComponentProps, Stack } from '@mui/material';
 import MuiPagination, { PaginationProps } from '@mui/material/Pagination';
+import MuiPaginationItem from '@mui/material/PaginationItem';
 import { styled } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/system';
-import { InputBaseComponentProps, Stack } from '@mui/material';
 import { useEffect } from 'react';
-import { MIPaginationSelect, type MIPaginationSelectProps } from '@components/MIPaginationSelect';
 
 export type MIPaginationProps = Omit<
   PaginationProps,
@@ -119,11 +119,13 @@ export const MIPagination: React.FC<MIPaginationProps> = ({
     // instead of shrinking to one number per line (WCAG 1.4.10 Reflow)
     <Stack
       direction={'row'}
-      flexWrap="wrap"
-      gap={2}
-      justifyContent={itemsPerPageOptions ? 'space-between' : 'flex-end'}
-      alignItems={'center'}
-      width="100%"
+      sx={{
+        alignItems: 'center',
+        width: '100%',
+        justifyContent: itemsPerPageOptions ? 'space-between' : 'flex-end',
+        gar: 2,
+        flexWrap: 'wrap',
+      }}
     >
       {itemsPerPageOptions && (
         <MIPaginationSelect

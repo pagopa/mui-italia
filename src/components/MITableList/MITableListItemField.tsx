@@ -27,16 +27,18 @@ const renderValue = (content: ReactNode) =>
 
 const MITableListItemField = ({ children, label, icon, sx }: MITableListItemFieldProps) => (
   <Box
-    display="grid"
-    gridTemplateColumns={icon ? 'auto minmax(0, 1fr)' : 'minmax(0, 1fr)'}
-    gridTemplateRows={{ xs: 'auto auto', md: 'subgrid' }}
-    gridRow={{ xs: 'auto', md: '1 / span 2' }}
-    columnGap={1}
-    minWidth={0}
-    sx={sx}
+    sx={{
+      ...sx,
+      display: 'grid',
+      gridTemplateColumns: icon ? 'auto minmax(0, 1fr)' : 'minmax(0, 1fr)',
+      gridTemplateRows: { xs: 'auto auto', md: 'subgrid' },
+      gridRow: { xs: 'auto', md: '1 / span 2' },
+      minWidth: 0,
+      columnGap: 1,
+    }}
   >
     {icon && (
-      <Box gridRow="1 / span 2" alignSelf="center">
+      <Box sx={{ alignSelf: 'center', gridRow: '1 / span 2' }}>
         <ListItemIcon
           sx={{
             minWidth: 0,

@@ -5,7 +5,7 @@ import { Children, cloneElement, isValidElement, type FC } from 'react';
 import { Box, List, styled, Typography } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 
-import { checkChildren } from 'utils/children.utility';
+import { checkChildren } from '../../utils/children.utility';
 
 import MITableListItem from './MITableListItem';
 import MITableListSkeleton from './MITableListSkeleton';

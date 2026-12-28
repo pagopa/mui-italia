@@ -1,9 +1,9 @@
-import { Close as CloseIcon } from '@mui/icons-material';
-import { Box, Typography, styled } from '@mui/material';
-import type { SxProps, Theme } from '@mui/material/styles';
-import { MIIconButton } from '@components/MIIconButton';
-import { MIChip } from '@components/MIChip';
 import { MIButton } from '@components/MIButton';
+import { MIChip } from '@components/MIChip';
+import { MIIconButton } from '@components/MIIconButton';
+import { Close as CloseIcon } from '@mui/icons-material';
+import { Box, BoxProps, styled, Typography } from '@mui/material';
+import type { SxProps, Theme } from '@mui/material/styles';
 import type {
   BannerColorStyle,
   BannerCTA,
@@ -16,9 +16,13 @@ import type {
 const resolveColor = (theme: Theme, value: ThemeColor) =>
   typeof value === 'function' ? value(theme) : value;
 
+type RootProps = BoxProps & {
+  colorStyle: BannerColorStyle;
+};
+
 export const Root = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'colorStyle',
-})<{ colorStyle: BannerColorStyle }>(({ theme, colorStyle }) => ({
+})<RootProps>(({ theme, colorStyle }) => ({
   backgroundColor: resolveColor(theme, colorStyle.background),
   border: `1px solid ${resolveColor(theme, colorStyle.border)}`,
   borderRadius: theme.spacing(1),
@@ -130,12 +134,12 @@ export function Title({
     <Typography
       id={id}
       component={titleComponent}
-      color={(theme) => theme.colors.neutral.black}
       sx={{
         fontWeight: 700,
         fontSize,
         lineHeight: 1.2,
         textAlign,
+        color: (theme) => theme.colors.neutral.black,
         // prevents long unbroken strings from overflowing the banner.
         overflowWrap: 'anywhere',
         wordBreak: 'break-word',

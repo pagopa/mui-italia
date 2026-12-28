@@ -1,8 +1,12 @@
-import { fireEvent, render, screen, within } from '../../../test-utils';
-import { MISelect } from '../../MISelect';
+import { MenuList } from '@mui/material';
+import { ReactNode } from 'react';
 import { MISingleDropdownItem } from '..';
 import * as components from '../..';
 import * as library from '../../..';
+import { fireEvent, render, screen, within } from '../../../test-utils';
+import { MISelect } from '../../MISelect';
+
+const renderMenuItem = (ui: ReactNode) => render(<MenuList>{ui}</MenuList>);
 
 describe('MISingleDropdownItem', () => {
   it('is part of the public API, unlike the internal MIPaginationSelect', () => {
@@ -81,13 +85,13 @@ describe('MISingleDropdownItem', () => {
   });
 
   it('applies the selected state outside a controlled MISelect', () => {
-    render(<MISingleDropdownItem value="pagopa" centralSlot="PagoPA" selected />);
+    renderMenuItem(<MISingleDropdownItem value="pagopa" centralSlot="PagoPA" selected />);
 
     expect(screen.getByRole('menuitem', { name: 'PagoPA' })).toHaveClass('Mui-selected');
   });
 
   it('shows a decorative icon, not a form control, only for a selected option', () => {
-    const { rerender } = render(
+    const { rerender } = renderMenuItem(
       <MISingleDropdownItem
         value="pagopa"
         centralSlot="PagoPA"
@@ -103,7 +107,9 @@ describe('MISingleDropdownItem', () => {
     expect(item).toHaveAccessibleName('PagoPA');
 
     rerender(
-      <MISingleDropdownItem value="pagopa" centralSlot="PagoPA" data-testid="dropdown-item" />
+      <MenuList>
+        <MISingleDropdownItem value="pagopa" centralSlot="PagoPA" data-testid="dropdown-item" />
+      </MenuList>
     );
 
     expect(screen.queryByTestId('CheckBoxIcon')).not.toBeInTheDocument();
@@ -145,7 +151,7 @@ describe('MISingleDropdownItem', () => {
   });
 
   it('omits side slots when they are not provided and forwards DOM attributes', () => {
-    render(
+    renderMenuItem(
       <MISingleDropdownItem value="pagopa" centralSlot="PagoPA" data-testid="dropdown-item" />
     );
 
@@ -157,7 +163,7 @@ describe('MISingleDropdownItem', () => {
   });
 
   it('renders left, central and right slots in order with custom translated content', () => {
-    render(
+    renderMenuItem(
       <MISingleDropdownItem
         value="pagopa"
         leftSlot={<span>Sinistra</span>}
