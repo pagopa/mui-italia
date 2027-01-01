@@ -2816,7 +2816,7 @@ __metadata:
     "@testing-library/jest-dom": ^6.4.0
     "@testing-library/react": ^16.0.0
     "@types/css-mediaquery": ^0.1.4
-    "@types/node": ^24.13.0
+    "@types/node": ^26.6.12
     "@types/react": ^18.3.1
     "@types/react-dom": ^18.3.1
     "@typescript-eslint/eslint-plugin": ^7.18.0
@@ -3517,12 +3517,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^24.13.0":
-  version: 24.13.3
-  resolution: "@types/node@npm:24.13.3"
+"@types/node@npm:^26.6.12":
+  version: 26.6.12
+  resolution: "@types/node@npm:26.6.12"
   dependencies:
-    undici-types: ~7.18.0
-  checksum: e3f2142e02dd7b44885bf16d5438e7d510c5917a272011ac594665fe38f453dea810cb4c8cd989d6cbaf769d46dbaf017eee4bdbf4246737f2b6c6774e093332
+    undici-types: ~8.9.0
+  checksum: 8a60fb9ef2cc2eb47770f5529bfdf13287641417ef86f21162cf98bda8b98558684ac327522ec93647bab6545655587f994bae46b5c4c9359a84e42bf724586a
   languageName: node
   linkType: hard
 
@@ -9186,10 +9186,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici-types@npm:~7.18.0":
-  version: 7.18.2
-  resolution: "undici-types@npm:7.18.2"
-  checksum: 23da306c8366574adec305b06a8519ab5c7d09e3f5d16c1a98709a34fae17da09ec95198f30f86c00055e02efa8bfcc843e84e8aebeb9b8d6bb3e06afccae07a
+"undici-types@npm:~8.9.0":
+  version: 8.9.0
+  resolution: "undici-types@npm:8.9.0"
+  checksum: 78c081bf592406e4bb8bbcbd6baa5c395b5998b9a6a22786e6df4bb5bc90a86aaaaa43a447b455d90589c8b5f36a5827942c20d5c7248efb66675feec1a7bb02
   languageName: node
   linkType: hard
 
