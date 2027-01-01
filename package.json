@@ -43,7 +43,7 @@
     "@storybook/addon-docs": "10.6.2",
     "@storybook/addon-links": "10.6.2",
     "@storybook/builder-vite": "10.6.2",
-    "@storybook/react-vite": "10.6.2",
+    "@storybook/react-vite": "11.1.2",
     "@testing-library/jest-dom": "^6.4.0",
     "@testing-library/react": "^16.0.0",
     "@types/css-mediaquery": "^0.1.4",
